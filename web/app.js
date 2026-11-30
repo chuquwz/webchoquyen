@@ -247,7 +247,7 @@
 
     root.setAttribute('data-theme', resolved);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#060605' : '#F4EFE3');
+    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#030303' : '#ECEAE4');
     const metaApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (metaApple) metaApple.setAttribute('content', 'black-translucent');
 
@@ -10321,19 +10321,19 @@
 
     ctx.save();
     drawRoundedRectPath(ctx, 200, 44, 320, 42, 21);
-    ctx.fillStyle = '#FAF2DC';
+    ctx.fillStyle = '#141310';
     ctx.fill();
-    ctx.strokeStyle = '#DFC06A';
+    ctx.strokeStyle = '#C49E4C';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = '#4A3408';
+    ctx.fillStyle = '#DFC078';
     ctx.font = '700 18px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('VietQR  •  Chuyển nhanh 24/7', W / 2, 65);
     ctx.restore();
 
-    ctx.fillStyle = '#14110B';
+    ctx.fillStyle = '#0E0D0B';
     ctx.font = '800 30px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -10346,7 +10346,7 @@
     drawRoundedRectPath(ctx, boxX, boxY, boxW, boxH, 28);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    ctx.strokeStyle = '#EAE0C6';
+    ctx.strokeStyle = '#E0DAD0';
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -10364,23 +10364,23 @@
       }
     }
 
-    ctx.fillStyle = '#14110B';
+    ctx.fillStyle = '#0E0D0B';
     ctx.font = '800 26px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(acctName, W / 2, 720);
 
     drawRoundedRectPath(ctx, 166, 756, 388, 54, 27);
-    ctx.fillStyle = '#FAF2DC';
+    ctx.fillStyle = '#141310';
     ctx.fill();
-    ctx.strokeStyle = '#DFC06A';
+    ctx.strokeStyle = '#C49E4C';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = '#4A3408';
+    ctx.fillStyle = '#DFC078';
     ctx.font = '800 24px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.fillText(`${BANK_QR_CONFIG.bankShort}  •  ${BANK_QR_CONFIG.accountNo}`, W / 2, 783);
 
-    ctx.fillStyle = '#6B5B3E';
+    ctx.fillStyle = '#595347';
     ctx.font = '600 16px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.fillText('Quét mã bằng ứng dụng Ngân hàng hoặc Ví điện tử', W / 2, 846);
 

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'quyenanh-v125';
+const CACHE_NAME = 'quyenanh-v126';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/style.css?v=125',
-  '/liquid-glass.css?v=125',
-  '/app.js?v=125',
+  '/style.css?v=126',
+  '/liquid-glass.css?v=126',
+  '/app.js?v=126',
   '/manifest.webmanifest',
   '/icons/icon-192.png?v=31',
   '/icons/icon-512.png?v=31'
