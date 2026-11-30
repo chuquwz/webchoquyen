@@ -54,8 +54,8 @@
       } catch (_) { }
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=129">
-  <link rel="stylesheet" href="/liquid-glass.css?v=129">
+  <link rel="stylesheet" href="/style.css?v=130">
+  <link rel="stylesheet" href="/liquid-glass.css?v=130">
 </head>
 
 <body>
@@ -78,7 +78,7 @@
         <span class="welcome-ring welcome-ring--outer"></span>
         <span class="welcome-ring welcome-ring--inner"></span>
         <div class="welcome-medallion">
-          <img src="/assets/imperial-tiger-crest.jpg?v=129" alt="" class="welcome-tiger-img" decoding="sync" fetchpriority="high">
+          <img src="/assets/imperial-tiger-crest.jpg?v=130" alt="" class="welcome-tiger-img" decoding="sync" fetchpriority="high">
           <span class="welcome-glint"></span>
         </div>
       </div>
@@ -166,9 +166,9 @@
     <span class="luxury-orb luxury-orb--imperial"></span>
     <span class="luxury-orb luxury-orb--amber"></span>
     <span class="luxury-orb luxury-orb--champagne"></span>
-    <img class="luxury-tiger-art luxury-tiger-art--1" src="/assets/imperial-tiger-bg.jpg?v=129" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
-    <img class="luxury-tiger-art luxury-tiger-art--2" src="/assets/imperial-tiger-bg-2.jpg?v=129" alt="" aria-hidden="true" decoding="async" loading="lazy">
-    <img class="luxury-tiger-art luxury-tiger-art--3" src="/assets/imperial-tiger-bg-3.jpg?v=129" alt="" aria-hidden="true" decoding="async" loading="lazy">
+    <img class="luxury-tiger-art luxury-tiger-art--1" src="/assets/imperial-tiger-bg.jpg?v=130" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+    <img class="luxury-tiger-art luxury-tiger-art--2" src="/assets/imperial-tiger-bg-2.jpg?v=130" alt="" aria-hidden="true" decoding="async" loading="lazy">
+    <img class="luxury-tiger-art luxury-tiger-art--3" src="/assets/imperial-tiger-bg-3.jpg?v=130" alt="" aria-hidden="true" decoding="async" loading="lazy">
     <span class="luxury-silk-sweep"></span>
     <div class="luxury-motes">
       <span class="luxury-mote luxury-mote--1"></span>
@@ -197,7 +197,7 @@
             <img src="/icons/icon-192.png?v=31" alt="Logo Phùng Văn Quyền" class="app-face-logo">
           </div>
           <div class="tiger-royal-seal" aria-hidden="true">
-            <img class="tiger-seal-img" src="/assets/imperial-tiger-crest.jpg?v=129" alt="" aria-hidden="true" width="22" height="22">
+            <img class="tiger-seal-img" src="/assets/imperial-tiger-crest.jpg?v=130" alt="" aria-hidden="true" width="22" height="22">
             <span>BẢN LĨNH HỔ VƯƠNG</span>
           </div>
           <h1 class="login-heading">Chào mừng trở lại!</h1>
@@ -255,6 +255,7 @@
           <!-- Thẻ Điểm Tuân Thủ Sức Khoẻ Hàng Ngày (Vòng Tròn Gauge SVG + Nền Sống Động) -->
           <div id="daily-score-card" class="daily-score-card">
             <span class="card-theme-bg score-theme-bg" aria-hidden="true">
+              <span class="health-card-sheen sheen-score"></span>
               <span class="score-aurora-orb orb-1"></span>
               <span class="score-aurora-orb orb-2"></span>
               <span id="summary-score-theme-level" class="theme-wave-level score-wave-level">
@@ -263,23 +264,26 @@
               </span>
               <svg class="score-ecg-svg" viewBox="0 0 260 64" fill="none" preserveAspectRatio="none">
                 <path class="score-ecg-base"
-                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#B5903E"
+                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#9B7830"
                   stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="score-ecg-glow"
+                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#C8A24E"
+                  stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
                 <path class="score-ecg-pulse"
-                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#D8B870"
+                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#ECD088"
                   stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span class="score-float-dot dot-1"></span>
               <span class="score-float-dot dot-2"></span>
               <span class="score-float-dot dot-3"></span>
               <svg class="score-sparkle sparkle-1" viewBox="0 0 16 16" width="14" height="14" fill="none">
-                <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#B5903E" />
+                <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#E2C276" />
               </svg>
               <svg class="score-sparkle sparkle-2" viewBox="0 0 16 16" width="11" height="11" fill="none">
-                <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#CCA95C" />
+                <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#C8A24E" />
               </svg>
             </span>
-            <img class="hero-tiger-artwork hero-tiger-artwork--1" src="/assets/imperial-tiger-bg.jpg?v=129" alt="" aria-hidden="true" decoding="async">
+            <img class="hero-tiger-artwork hero-tiger-artwork--1" src="/assets/imperial-tiger-bg.jpg?v=130" alt="" aria-hidden="true" decoding="async">
 
             <div class="daily-score-info">
               <div class="score-title-row">
@@ -298,13 +302,13 @@
             <div class="daily-score-gauge-wrap">
               <span class="score-gauge-halo" aria-hidden="true"></span>
               <svg class="daily-score-svg" viewBox="0 0 100 100" width="92" height="92">
-                <circle class="score-track" cx="50" cy="50" r="40" stroke="#242016" stroke-width="8" fill="none" />
-                <circle id="score-ring-circle" class="score-fill" cx="50" cy="50" r="40" stroke="#B5903E"
+                <circle class="score-track" cx="50" cy="50" r="40" stroke="#1E1A12" stroke-width="8" fill="none" />
+                <circle id="score-ring-circle" class="score-fill" cx="50" cy="50" r="40" stroke="#CCA652"
                   stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"
                   transform="rotate(-90 50 50)" />
               </svg>
               <div class="score-gauge-center-icon">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B5903E" stroke-width="2.2"
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#E4C67E" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
                   <path d="M4 12h2.5l2-3 3 6 2-3h3.5" />
@@ -325,6 +329,7 @@
                 onclick="openWeightModal()" role="button" tabindex="0" aria-label="Cập nhật cân nặng hôm nay"
                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWeightModal();}">
                 <span class="card-theme-bg weight-theme-bg" aria-hidden="true">
+                  <span class="health-card-sheen sheen-weight"></span>
                   <span id="summary-weight-theme-level" class="theme-wave-level weight-wave-level">
                     <span class="water-wave-layer weight-wave-back"></span>
                     <span class="water-wave-layer weight-wave-front"></span>
@@ -333,26 +338,28 @@
                   <span class="weight-scale-dial-wrap">
                     <svg class="theme-decor-svg weight-scale-svg" viewBox="0 0 68 54" width="68" height="54"
                       fill="none">
-                      <path d="M12 44 A24 24 0 0 1 60 44" stroke="#E55B6C" stroke-width="3" stroke-linecap="round"
-                        opacity="0.28" />
-                      <path d="M19 44 A17 17 0 0 1 53 44" stroke="#FB7185" stroke-width="1.5" stroke-dasharray="2.5 3.5"
-                        stroke-linecap="round" opacity="0.34" />
-                      <circle cx="36" cy="44" r="3" fill="#E55B6C" opacity="0.38" />
-                      <circle class="weight-sparkle sparkle-1" cx="15" cy="18" r="2.2" fill="#FB7185" />
-                      <circle class="weight-sparkle sparkle-2" cx="55" cy="14" r="1.8" fill="#E55B6C" />
+                      <path d="M12 44 A24 24 0 0 1 60 44" stroke="#CC7A68" stroke-width="3" stroke-linecap="round"
+                        opacity="0.38" />
+                      <path d="M19 44 A17 17 0 0 1 53 44" stroke="#E4A896" stroke-width="1.5" stroke-dasharray="2.5 3.5"
+                        stroke-linecap="round" opacity="0.44" />
+                      <circle cx="36" cy="44" r="3" fill="#D8B870" opacity="0.58" />
+                      <circle class="weight-sparkle sparkle-1" cx="15" cy="18" r="2.2" fill="#E4A896" />
+                      <circle class="weight-sparkle sparkle-2" cx="55" cy="14" r="1.8" fill="#D8B870" />
                     </svg>
                     <svg class="weight-needle-svg" viewBox="0 0 12 24" width="12" height="24" fill="none">
-                      <line x1="6" y1="20" x2="6" y2="3" stroke="#E11D48" stroke-width="2.3" stroke-linecap="round"
-                        opacity="0.42" />
-                      <circle cx="6" cy="20" r="2.2" fill="#E11D48" opacity="0.32" />
+                      <line x1="6" y1="20" x2="6" y2="3" stroke="#DF927F" stroke-width="2.3" stroke-linecap="round"
+                        opacity="0.72" />
+                      <circle cx="6" cy="20" r="2.2" fill="#E8C27A" opacity="0.68" />
                     </svg>
                   </span>
                 </span>
                 <div class="summary-card-header">
                   <div class="summary-icon-circle icon-pink">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#E55B6C" stroke="#E55B6C" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10" />
-                      <path d="M12 6v6l4 2" />
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 17a7 7 0 1 1 14 0" />
+                      <path d="M12 17l3.5-5" />
+                      <circle cx="12" cy="17" r="1.4" fill="currentColor" stroke="none" />
                     </svg>
                   </div>
                   <span class="summary-card-label">Cân nặng</span>
@@ -369,24 +376,27 @@
                 aria-label="Xem và đánh dấu các lần uống thuốc trong ngày"
                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMedModal();}">
                 <span class="card-theme-bg med-theme-bg" aria-hidden="true">
+                  <span class="health-card-sheen sheen-med"></span>
                   <span id="summary-med-theme-level" class="theme-wave-level med-wave-level">
                     <span class="water-wave-layer med-wave-back"></span>
                     <span class="water-wave-layer med-wave-front"></span>
                   </span>
                   <svg class="theme-decor-svg med-leaf-svg" viewBox="0 0 64 56" width="64" height="56" fill="none">
-                    <path d="M46 48 C46 30, 56 18, 60 12 C48 14, 34 22, 34 38 C34 44, 40 48, 46 48 Z" fill="#B5903E"
-                      opacity="0.22" />
-                    <path d="M45 47 C48 34, 53 23, 59 13" stroke="#947228" stroke-width="1.6" stroke-linecap="round"
-                      opacity="0.32" />
-                    <path d="M35 48 C25 42, 20 31, 22 22 C31 24, 39 32, 38 44 Z" fill="#CCA95C" opacity="0.24" />
-                    <path d="M37 46 C32 38, 27 30, 23 23" stroke="#74581C" stroke-width="1.4" stroke-linecap="round"
-                      opacity="0.26" />
+                    <path d="M46 48 C46 30, 56 18, 60 12 C48 14, 34 22, 34 38 C34 44, 40 48, 46 48 Z" fill="#C8A24E"
+                      opacity="0.30" />
+                    <path d="M45 47 C48 34, 53 23, 59 13" stroke="#9A7830" stroke-width="1.6" stroke-linecap="round"
+                      opacity="0.42" />
+                    <path d="M35 48 C25 42, 20 31, 22 22 C31 24, 39 32, 38 44 Z" fill="#E2C276" opacity="0.28" />
+                    <path d="M37 46 C32 38, 27 30, 23 23" stroke="#7C6022" stroke-width="1.4" stroke-linecap="round"
+                      opacity="0.36" />
                   </svg>
                   <svg class="theme-decor-svg med-pill-svg" viewBox="0 0 36 24" width="36" height="24" fill="none">
                     <g transform="rotate(-24 18 12)">
-                      <rect x="4" y="6" width="28" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.72"
-                        stroke="#B5903E" stroke-width="1.6" stroke-opacity="0.38" />
-                      <path d="M18 6 H26 A6 6 0 0 1 26 18 H18 Z" fill="#B5903E" fill-opacity="0.32" />
+                      <rect x="4" y="6" width="28" height="12" rx="6" fill="#16140F" fill-opacity="0.82"
+                        stroke="#D4B062" stroke-width="1.4" stroke-opacity="0.65" />
+                      <path d="M18 6 H26 A6 6 0 0 1 26 18 H18 Z" fill="#C8A24E" fill-opacity="0.52" />
+                      <line x1="9.5" y1="9.2" x2="15.5" y2="9.2" stroke="#F0D898" stroke-width="1.1"
+                        stroke-linecap="round" opacity="0.55" />
                     </g>
                   </svg>
                   <span class="med-bubble bubble-1"></span>
@@ -395,8 +405,10 @@
                 </span>
                 <div class="summary-card-header">
                   <div class="summary-icon-circle icon-green">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#B5903E" stroke="#B5903E" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
+                      <path d="m8.5 8.5 7 7" />
                     </svg>
                   </div>
                   <span class="summary-card-label">Thuốc bổ gan</span>
@@ -411,13 +423,29 @@
               <div id="water-summary-card" class="summary-stat-card card-blue-tint water-wave-card"
                 onclick="openWaterModal()" role="button" tabindex="0" aria-label="Ghi lượng nước lọc hôm nay"
                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWaterModal();}">
+                <span class="card-theme-bg water-theme-bg" aria-hidden="true">
+                  <span class="health-card-sheen sheen-water"></span>
+                  <svg class="theme-decor-svg water-ripple-svg" viewBox="0 0 72 48" width="72" height="48" fill="none">
+                    <ellipse class="water-ripple-ring ring-1" cx="42" cy="30" rx="10" ry="4.5" stroke="#A8D4EC"
+                      stroke-width="1.3" />
+                    <ellipse class="water-ripple-ring ring-2" cx="42" cy="30" rx="19" ry="8.5" stroke="#7CB6D8"
+                      stroke-width="1.1" />
+                    <ellipse class="water-ripple-ring ring-3" cx="42" cy="30" rx="27" ry="12" stroke="#5E98BC"
+                      stroke-width="0.9" />
+                  </svg>
+                  <span class="water-droplet drop-1"></span>
+                  <span class="water-droplet drop-2"></span>
+                  <span class="water-droplet drop-3"></span>
+                </span>
                 <div id="summary-water-wave-level" class="water-wave-level" aria-hidden="true">
                   <div class="water-wave-layer wave-back"></div>
                   <div class="water-wave-layer wave-front"></div>
                 </div>
                 <div class="summary-card-header">
                   <div class="summary-icon-circle icon-blue">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#38A3A5" stroke="#38A3A5" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" fill-opacity="0.22"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
                       <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
                     </svg>
                   </div>
@@ -434,36 +462,39 @@
                 class="summary-stat-card card-amber-tint summary-themed-card meals-theme-card"
                 onclick="openMealsModal()" aria-label="Ăn uống — Mở danh sách Bữa ăn Healthy hôm nay">
                 <span class="card-theme-bg meals-theme-bg" aria-hidden="true">
+                  <span class="health-card-sheen sheen-meals"></span>
                   <span id="summary-meals-theme-level" class="theme-wave-level meals-wave-level">
                     <span class="water-wave-layer meals-wave-back"></span>
                     <span class="water-wave-layer meals-wave-front"></span>
                   </span>
+                  <span class="meals-ember ember-1"></span>
+                  <span class="meals-ember ember-2"></span>
                   <span class="meals-steam-wrap">
                     <svg class="meals-steam steam-1" viewBox="0 0 12 24" width="10" height="20" fill="none">
-                      <path d="M6 22 C2 16, 10 10, 5 3" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"
-                        opacity="0.46" />
+                      <path d="M6 22 C2 16, 10 10, 5 3" stroke="#E6BC74" stroke-width="1.8" stroke-linecap="round"
+                        opacity="0.55" />
                     </svg>
                     <svg class="meals-steam steam-2" viewBox="0 0 12 24" width="10" height="22" fill="none">
-                      <path d="M6 22 C10 15, 2 9, 7 2" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"
-                        opacity="0.42" />
+                      <path d="M6 22 C10 15, 2 9, 7 2" stroke="#CCA054" stroke-width="1.8" stroke-linecap="round"
+                        opacity="0.50" />
                     </svg>
                     <svg class="meals-steam steam-3" viewBox="0 0 12 24" width="10" height="18" fill="none">
-                      <path d="M6 20 C3 14, 9 9, 5 3" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round"
-                        opacity="0.4" />
+                      <path d="M6 20 C3 14, 9 9, 5 3" stroke="#DFB468" stroke-width="1.6" stroke-linecap="round"
+                        opacity="0.46" />
                     </svg>
                   </span>
                   <svg class="theme-decor-svg meals-bowl-svg" viewBox="0 0 64 42" width="60" height="40" fill="none">
-                    <path d="M22 18 C22 10, 30 7, 34 14 C38 8, 47 10, 46 18 Z" fill="#B5903E" opacity="0.24" />
-                    <circle cx="29" cy="15" r="3" fill="#FB923C" opacity="0.28" />
-                    <circle cx="38" cy="14.5" r="2.6" fill="#F59E0B" opacity="0.3" />
-                    <path d="M12 18 H52 C52 30, 43 37, 32 37 C21 37, 12 30, 12 18 Z" fill="#F59E0B" fill-opacity="0.22"
-                      stroke="#D97706" stroke-width="1.6" stroke-opacity="0.34" />
-                    <path d="M23 37 H41" stroke="#B45309" stroke-width="2" stroke-linecap="round" opacity="0.32" />
+                    <path d="M22 18 C22 10, 30 7, 34 14 C38 8, 47 10, 46 18 Z" fill="#D4A050" opacity="0.28" />
+                    <circle cx="29" cy="15" r="3" fill="#E8C47C" opacity="0.34" />
+                    <circle cx="38" cy="14.5" r="2.6" fill="#C68E3E" opacity="0.36" />
+                    <path d="M12 18 H52 C52 30, 43 37, 32 37 C21 37, 12 30, 12 18 Z" fill="#C68E3E" fill-opacity="0.24"
+                      stroke="#E2B86C" stroke-width="1.5" stroke-opacity="0.52" />
+                    <path d="M23 37 H41" stroke="#B67E32" stroke-width="2" stroke-linecap="round" opacity="0.45" />
                   </svg>
                 </span>
                 <div class="summary-card-header">
                   <div class="summary-icon-circle icon-amber">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
                       <path d="M7 2v20" />
@@ -1031,7 +1062,7 @@
 
           <!-- Thẻ Tổng Kết Ngày & Tháng Tự Động (Bố cục chuẩn App Ngân Hàng - Cố định kết cấu) -->
           <div class="work-summary-hero-card" role="region" aria-label="Tổng kết doanh thu và chi tiêu">
-            <img class="hero-tiger-artwork hero-tiger-artwork--2" src="/assets/imperial-tiger-bg-2.jpg?v=129" alt="" aria-hidden="true" decoding="async">
+            <img class="hero-tiger-artwork hero-tiger-artwork--2" src="/assets/imperial-tiger-bg-2.jpg?v=130" alt="" aria-hidden="true" decoding="async">
             <!-- Hàng 0: Chuyển nhanh chế độ xem Theo Ngày / Cả Tháng + Tổng khách đang nợ -->
             <div class="work-hero-scope-bar">
               <div class="work-hero-scope-toggle" role="group" aria-label="Chế độ xem tổng kết">
@@ -1184,7 +1215,7 @@
 
           <!-- Thẻ Tổng Kết Khoản Nợ -->
           <div class="work-summary-hero-card debt-personal-hero" role="region" aria-label="Tổng hợp khoản nợ của Quyền">
-            <img class="hero-tiger-artwork hero-tiger-artwork--3" src="/assets/imperial-tiger-bg-3.jpg?v=129" alt="" aria-hidden="true" decoding="async">
+            <img class="hero-tiger-artwork hero-tiger-artwork--3" src="/assets/imperial-tiger-bg-3.jpg?v=130" alt="" aria-hidden="true" decoding="async">
             <div class="work-bank-header-row">
               <span class="work-summary-eyebrow">Còn phải trả</span>
             </div>
@@ -2292,7 +2323,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=129"></script>
+  <script src="/app.js?v=130"></script>
 </body>
 
 </html>

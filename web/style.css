@@ -816,23 +816,23 @@ a:focus-visible,
 }
 
 .card-pink-tint {
-  background-color: #FDF4F5;
-  border: 1px solid #FAECEE;
+  background-color: #F9F2F0;
+  border: 1px solid #E6CFC8;
 }
 
 .card-green-tint {
-  background-color: #F6F5F4;
-  border: 1px solid #EEECE9;
+  background-color: #F7F4EC;
+  border: 1px solid #E4D7B8;
 }
 
 .card-blue-tint {
-  background-color: #F2F8FB;
-  border: 1px solid #E5F0F6;
+  background-color: #F0F5F9;
+  border: 1px solid #CFE0EC;
 }
 
 .card-amber-tint {
-  background-color: #FFF8EE;
-  border: 1px solid #E6E2DB;
+  background-color: #FAF4E9;
+  border: 1px solid #E8D5B4;
 }
 
 .summary-card-header {
@@ -844,30 +844,38 @@ a:focus-visible,
 }
 
 .summary-icon-circle {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   border-radius: 50%;
+  border: 1px solid transparent;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .icon-pink {
-  background-color: var(--pink-tint);
+  background-color: rgba(168, 92, 74, 0.12);
+  border-color: rgba(168, 92, 74, 0.24);
+  color: #8E3E2E;
 }
 
 .icon-green {
-  background-color: var(--color-tile-mint);
+  background-color: rgba(166, 130, 52, 0.14);
+  border-color: rgba(166, 130, 52, 0.28);
+  color: #7C5E1C;
 }
 
 .icon-blue {
-  background-color: var(--blue-tint);
+  background-color: rgba(58, 108, 140, 0.12);
+  border-color: rgba(58, 108, 140, 0.24);
+  color: #2B5C78;
 }
 
 .icon-amber {
-  background-color: #FDECD2;
-  color: #B45309;
+  background-color: rgba(176, 118, 46, 0.14);
+  border-color: rgba(176, 118, 46, 0.28);
+  color: #8C5214;
 }
 
 .summary-card-label {
@@ -877,7 +885,7 @@ a:focus-visible,
 }
 
 .card-amber-tint .summary-card-label {
-  color: #595045;
+  color: #664118;
 }
 
 .summary-val-row {
@@ -903,24 +911,24 @@ a:focus-visible,
 }
 
 #summary-med-display[data-status="done"] {
-  color: #312D26;
+  color: #594518;
 }
 
 #summary-med-display[data-status="partial"] {
-  color: #9E4707;
+  color: #8C5A14;
 }
 
 #summary-med-display[data-status="empty"] {
-  color: #B23A09;
+  color: #9A4310;
 }
 
 #summary-meals-display[data-status="done"] {
-  color: #312D26;
+  color: #594518;
 }
 
 #summary-meals-display[data-status="partial"],
 #summary-meals-display[data-status="empty"] {
-  color: #9A4A08;
+  color: #8C5A14;
 }
 
 /* --------------------------------------------------------------------------
@@ -5405,35 +5413,35 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
 }
 
 .water-wave-card .summary-card-label {
-  color: #344E5C;
+  color: #274D64;
 }
 
 .water-wave-card .summary-val-num {
-  color: #0F2937;
+  color: #12202B;
 }
 
 .water-wave-card .summary-val-unit {
-  color: #3D5B6B;
+  color: #355E76;
 }
 
 .weight-theme-card .summary-card-label {
-  color: #6B2C38;
+  color: #733529;
 }
 
 .weight-theme-card .summary-val-num {
-  color: #1A1917;
+  color: #1A1714;
 }
 
 .weight-theme-card .summary-val-unit {
-  color: #743542;
+  color: #7A3C2F;
 }
 
 .med-theme-card .summary-card-label {
-  color: #322E27;
+  color: #5C491E;
 }
 
 .meals-theme-card .summary-card-label {
-  color: #5C3B1E;
+  color: #664118;
 }
 
 .card-theme-bg {
@@ -5443,6 +5451,40 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   pointer-events: none;
   overflow: hidden;
   display: block;
+}
+
+/* Luồng ánh lụa kim loại lướt chéo nhẹ trên 5 thẻ */
+.health-card-sheen {
+  position: absolute;
+  top: -40%;
+  left: -70%;
+  width: 58%;
+  height: 180%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: translate3d(-120%, 0, 0) rotate(22deg);
+  will-change: transform, opacity;
+}
+
+.sheen-score {
+  background: linear-gradient(90deg, rgba(226, 194, 118, 0) 0%, rgba(236, 206, 134, 0.14) 50%, rgba(226, 194, 118, 0) 100%);
+}
+
+.sheen-weight {
+  background: linear-gradient(90deg, rgba(224, 150, 132, 0) 0%, rgba(236, 174, 156, 0.13) 50%, rgba(224, 150, 132, 0) 100%);
+}
+
+.sheen-med {
+  background: linear-gradient(90deg, rgba(212, 176, 98, 0) 0%, rgba(232, 202, 128, 0.14) 50%, rgba(212, 176, 98, 0) 100%);
+}
+
+.sheen-water {
+  background: linear-gradient(90deg, rgba(140, 196, 232, 0) 0%, rgba(168, 212, 236, 0.13) 50%, rgba(140, 196, 232, 0) 100%);
+}
+
+.sheen-meals {
+  background: linear-gradient(90deg, rgba(220, 166, 92, 0) 0%, rgba(240, 198, 128, 0.14) 50%, rgba(220, 166, 92, 0) 100%);
 }
 
 .theme-wave-level {
@@ -5477,7 +5519,6 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   z-index: 1;
   pointer-events: none;
   transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: waterBobUpDown 3.2s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -5485,46 +5526,90 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   position: absolute;
   left: 0;
   top: 0;
-  width: 200%;
+  width: calc(100% + 240px);
   height: 100%;
   display: block;
   background-repeat: repeat-x;
   background-position: 0 top;
-  background-size: 50% 100%;
+  background-size: 240px 100%;
   will-change: transform;
 }
 
+/* Nền Nước lọc: sóng lam ngọc bích ánh trăng + gợn đồng tâm + giọt sáng */
 .water-wave-layer.wave-back {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,10 Q30,0 60,10 T120,10 L120,140 L0,140 Z' fill='%2338BDF8' fill-opacity='0.24'/%3E%3C/svg%3E");
-  animation: waterWaveFlow 5.4s linear infinite reverse;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2368A6CC' stop-opacity='0.26'/%3E%3Cstop offset='100%25' stop-color='%231A3A52' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23A8D4EC' stroke-opacity='0.38' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .water-wave-layer.wave-front {
   top: 3px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,12 Q30,2 60,12 T120,12 L120,140 L0,140 Z' fill='%230EA5E9' fill-opacity='0.26'/%3E%3C/svg%3E");
-  animation: waterWaveFlow 3.8s linear infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%232E668E' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%230F2436' stop-opacity='0.10'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23B8DFF5' stroke-opacity='0.46' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
-/* Nền Cân nặng: sóng lụa hồng + thước chia vạch + đồng hồ kim cân */
+.water-ripple-svg {
+  position: absolute;
+  right: 2px;
+  bottom: 4px;
+  opacity: 0.52;
+  z-index: 2;
+}
+
+.water-ripple-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.45;
+}
+
+.water-droplet {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(212, 238, 252, 0.85), rgba(124, 182, 216, 0.25));
+  border: 1px solid rgba(184, 223, 245, 0.42);
+  z-index: 2;
+}
+
+.water-droplet.drop-1 {
+  width: 6px;
+  height: 6px;
+  right: 22px;
+  bottom: 18px;
+}
+
+.water-droplet.drop-2 {
+  width: 4px;
+  height: 4px;
+  right: 40px;
+  bottom: 12px;
+}
+
+.water-droplet.drop-3 {
+  width: 5px;
+  height: 5px;
+  right: 14px;
+  bottom: 28px;
+}
+
+/* Nền Cân nặng: sóng lụa đồng hồng + thước chia vạch + đồng hồ kim cân */
 .water-wave-layer.weight-wave-back {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,11 Q30,2 60,11 T120,11 L120,140 L0,140 Z' fill='%23FECDD3' fill-opacity='0.26'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D28470' stop-opacity='0.26'/%3E%3Cstop offset='100%25' stop-color='%234A221B' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23EEB6A4' stroke-opacity='0.36' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .water-wave-layer.weight-wave-front {
   top: 3px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,13 Q30,4 60,13 T120,13 L120,140 L0,140 Z' fill='%23FDA4AF' fill-opacity='0.22'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%239A4E3E' stop-opacity='0.32'/%3E%3Cstop offset='100%25' stop-color='%23331510' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23E4A896' stroke-opacity='0.44' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .weight-scale-ruler {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 200%;
+  width: calc(100% + 144px);
   height: 11px;
-  opacity: 0.42;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='11' viewBox='0 0 36 11'%3E%3Cpath d='M2 11V4 M9 11V7 M16 11V7 M23 11V6 M30 11V7' stroke='%23E55B6C' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  opacity: 0.48;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='11' viewBox='0 0 36 11'%3E%3Cpath d='M2 11V4 M9 11V7 M16 11V7 M23 11V6 M30 11V7' stroke='%23D69582' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 bottom;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 
 .weight-scale-dial-wrap {
@@ -5552,14 +5637,14 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   transform-origin: 6px 20px;
 }
 
-/* Nền Thuốc bổ gan: sóng thảo mộc + lá xanh + viên nang + bọt hồi phục */
+/* Nền Thuốc bổ gan: sóng vàng kim dược liệu + lá vàng + viên nang hắc kim + bọt hồi phục */
 .water-wave-layer.med-wave-back {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,10 Q30,0 60,10 T120,10 L120,140 L0,140 Z' fill='%23BBF7D0' fill-opacity='0.28'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23CBA452' stop-opacity='0.26'/%3E%3Cstop offset='100%25' stop-color='%234A3812' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23ECD28E' stroke-opacity='0.38' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .water-wave-layer.med-wave-front {
   top: 3px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,12 Q30,3 60,12 T120,12 L120,140 L0,140 Z' fill='%234ADE80' fill-opacity='0.16'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%238C6A22' stop-opacity='0.32'/%3E%3Cstop offset='100%25' stop-color='%2330240A' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23DFC078' stroke-opacity='0.44' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .med-leaf-svg {
@@ -5573,14 +5658,15 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   position: absolute;
   right: 14px;
   top: 10px;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .med-bubble {
   position: absolute;
   border-radius: 50%;
-  background: rgba(138, 113, 59, 0.24);
-  border: 1px solid rgba(138, 113, 59, 0.28);
+  background: radial-gradient(circle at 35% 35%, rgba(240, 214, 144, 0.65), rgba(182, 140, 56, 0.20));
+  border: 1px solid rgba(226, 194, 118, 0.42);
+  z-index: 2;
 }
 
 .med-bubble.bubble-1 {
@@ -5604,14 +5690,14 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   bottom: 26px;
 }
 
-/* Nền Ăn uống: sóng mật ong ấm + bát healthy + làn khói thơm bốc lên */
+/* Nền Ăn uống: sóng đồng hổ phách ấm + bát sơn mài dát vàng + làn khói thơm bốc lên */
 .water-wave-layer.meals-wave-back {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,10 Q30,1 60,10 T120,10 L120,140 L0,140 Z' fill='%23FDE68A' fill-opacity='0.26'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D49848' stop-opacity='0.26'/%3E%3Cstop offset='100%25' stop-color='%234A2D0C' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23F0CA86' stroke-opacity='0.38' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .water-wave-layer.meals-wave-front {
   top: 3px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,12 Q30,3 60,12 T120,12 L120,140 L0,140 Z' fill='%23FDBA74' fill-opacity='0.20'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23946020' stop-opacity='0.32'/%3E%3Cstop offset='100%25' stop-color='%23321E08' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23E6BC74' stroke-opacity='0.44' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .meals-bowl-svg {
@@ -5647,18 +5733,39 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   left: 26px;
 }
 
-/* Nền Tuân thủ hôm nay: ánh sáng sinh khí + sóng xanh sage + nhịp tim ECG + hạt ánh sáng */
+.meals-ember {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 206, 134, 0.85) 0%, rgba(212, 152, 72, 0) 75%);
+  z-index: 2;
+}
+
+.meals-ember.ember-1 {
+  width: 5px;
+  height: 5px;
+  right: 20px;
+  bottom: 24px;
+}
+
+.meals-ember.ember-2 {
+  width: 4px;
+  height: 4px;
+  right: 42px;
+  bottom: 18px;
+}
+
+/* Nền Tuân thủ hôm nay: ánh sáng sinh khí hoàng kim + sóng vàng ròng + nhịp tim ECG + hạt ánh sáng */
 .score-wave-level {
   height: calc(var(--score-level, 28%) + 14px);
 }
 
 .water-wave-layer.score-wave-back {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,10 Q30,1 60,10 T120,10 L120,140 L0,140 Z' fill='%23BCE7A0' fill-opacity='0.34'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D8B45E' stop-opacity='0.30'/%3E%3Cstop offset='100%25' stop-color='%234A3610' stop-opacity='0.06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23F2DA96' stroke-opacity='0.42' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .water-wave-layer.score-wave-front {
   top: 3px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' preserveAspectRatio='none'%3E%3Cpath d='M0,12 Q30,3 60,12 T120,12 L120,140 L0,140 Z' fill='%2384CC5C' fill-opacity='0.20'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23947024' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%232C2008' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14 L240,140 L0,140 Z' fill='url(%23g)'/%3E%3Cpath d='M0,14 Q60,2 120,14 T240,14' fill='none' stroke='%23E6C87A' stroke-opacity='0.48' stroke-width='1.3'/%3E%3C/svg%3E");
 }
 
 .score-aurora-orb {
@@ -5672,7 +5779,7 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   height: 150px;
   right: -28px;
   top: -46px;
-  background: radial-gradient(circle, rgba(200, 170, 107, 0.36) 0%, rgba(200, 170, 107, 0) 70%);
+  background: radial-gradient(circle, rgba(212, 176, 98, 0.34) 0%, rgba(212, 176, 98, 0) 70%);
 }
 
 .score-aurora-orb.orb-2 {
@@ -5680,7 +5787,7 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   height: 120px;
   left: 34%;
   bottom: -48px;
-  background: radial-gradient(circle, rgba(187, 158, 95, 0.24) 0%, rgba(187, 158, 95, 0) 72%);
+  background: radial-gradient(circle, rgba(188, 150, 74, 0.24) 0%, rgba(188, 150, 74, 0) 72%);
 }
 
 .score-ecg-svg {
@@ -5691,25 +5798,31 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   width: 100%;
   height: 54px;
   z-index: 2;
-  opacity: 0.55;
+  opacity: 0.62;
   pointer-events: none;
 }
 
 .score-ecg-base {
-  opacity: 0.28;
+  opacity: 0.26;
+}
+
+.score-ecg-glow {
+  stroke-dasharray: 95 380;
+  stroke-dashoffset: 95;
+  opacity: 0.34;
 }
 
 .score-ecg-pulse {
   stroke-dasharray: 95 380;
   stroke-dashoffset: 95;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .score-float-dot {
   position: absolute;
   border-radius: 50%;
-  background: rgba(138, 113, 59, 0.26);
-  border: 1px solid rgba(138, 113, 59, 0.32);
+  background: radial-gradient(circle at 35% 35%, rgba(240, 214, 144, 0.72), rgba(184, 142, 58, 0.24));
+  border: 1px solid rgba(226, 194, 118, 0.44);
   z-index: 2;
 }
 
@@ -5737,7 +5850,7 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
 .score-sparkle {
   position: absolute;
   z-index: 2;
-  opacity: 0.28;
+  opacity: 0.36;
 }
 
 .score-sparkle.sparkle-1 {
@@ -5751,26 +5864,58 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
 }
 
 .daily-score-card.is-score-complete .score-sparkle {
-  opacity: 0.45;
+  opacity: 0.56;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .water-wave-level {
+    animation: waterBobUpDown 3.4s ease-in-out infinite;
+  }
+
   .theme-wave-level {
     animation: waterBobUpDown 3.6s ease-in-out infinite;
+  }
+
+  .water-wave-layer.wave-back {
+    animation: waterWaveFlow 7.2s linear infinite reverse;
+  }
+
+  .water-wave-layer.wave-front {
+    animation: waterWaveFlow 4.8s linear infinite;
   }
 
   .water-wave-layer.score-wave-back,
   .water-wave-layer.weight-wave-back,
   .water-wave-layer.med-wave-back,
   .water-wave-layer.meals-wave-back {
-    animation: waterWaveFlow 6.2s linear infinite reverse;
+    animation: waterWaveFlow 7.8s linear infinite reverse;
   }
 
   .water-wave-layer.score-wave-front,
   .water-wave-layer.weight-wave-front,
   .water-wave-layer.med-wave-front,
   .water-wave-layer.meals-wave-front {
-    animation: waterWaveFlow 4.2s linear infinite;
+    animation: waterWaveFlow 5.2s linear infinite;
+  }
+
+  .sheen-score {
+    animation: healthCardSheen 10.5s ease-in-out 0.8s infinite;
+  }
+
+  .sheen-weight {
+    animation: healthCardSheen 11.2s ease-in-out 2.4s infinite;
+  }
+
+  .sheen-med {
+    animation: healthCardSheen 11.2s ease-in-out 4.6s infinite;
+  }
+
+  .sheen-water {
+    animation: healthCardSheen 11.2s ease-in-out 6.8s infinite;
+  }
+
+  .sheen-meals {
+    animation: healthCardSheen 11.2s ease-in-out 8.6s infinite;
   }
 
   .score-aurora-orb.orb-1 {
@@ -5781,6 +5926,7 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
     animation: scoreAuroraDrift 8.6s ease-in-out 1.8s infinite reverse;
   }
 
+  .score-ecg-glow,
   .score-ecg-pulse {
     animation: scoreEcgTrace 3.6s linear infinite;
   }
@@ -5849,6 +5995,30 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
     animation: medBubbleRise 4.2s ease-out 2.3s infinite;
   }
 
+  .water-ripple-ring.ring-1 {
+    animation: waterRippleExpand 4.2s ease-out 0s infinite;
+  }
+
+  .water-ripple-ring.ring-2 {
+    animation: waterRippleExpand 4.2s ease-out 1.2s infinite;
+  }
+
+  .water-ripple-ring.ring-3 {
+    animation: waterRippleExpand 4.2s ease-out 2.4s infinite;
+  }
+
+  .water-droplet.drop-1 {
+    animation: waterDropRise 4.0s ease-out 0.2s infinite;
+  }
+
+  .water-droplet.drop-2 {
+    animation: waterDropRise 4.8s ease-out 1.5s infinite;
+  }
+
+  .water-droplet.drop-3 {
+    animation: waterDropRise 4.4s ease-out 2.7s infinite;
+  }
+
   .meals-bowl-svg {
     animation: mealsBowlBreathe 4.6s ease-in-out infinite;
   }
@@ -5864,6 +6034,14 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   .meals-steam.steam-3 {
     animation: mealsSteamRise 3.2s ease-in-out 2.1s infinite;
   }
+
+  .meals-ember.ember-1 {
+    animation: mealsEmberRise 3.8s ease-out 0.4s infinite;
+  }
+
+  .meals-ember.ember-2 {
+    animation: mealsEmberRise 4.5s ease-out 1.9s infinite;
+  }
 }
 
 @keyframes waterWaveFlow {
@@ -5872,7 +6050,73 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   }
 
   100% {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-240px, 0, 0);
+  }
+}
+
+@keyframes healthCardSheen {
+  0%,
+  55% {
+    transform: translate3d(-120%, 0, 0) rotate(22deg);
+    opacity: 0;
+  }
+
+  70% {
+    opacity: 0.9;
+  }
+
+  92%,
+  100% {
+    transform: translate3d(420%, 0, 0) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes waterRippleExpand {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+
+  22% {
+    opacity: 0.58;
+  }
+
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes waterDropRise {
+  0% {
+    transform: translate3d(0, 5px, 0) scale(0.75);
+    opacity: 0;
+  }
+
+  28% {
+    opacity: 0.78;
+  }
+
+  100% {
+    transform: translate3d(2px, -24px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes mealsEmberRise {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.75);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translate3d(-3px, -22px, 0) scale(1.05);
+    opacity: 0;
   }
 }
 
@@ -7493,62 +7737,66 @@ html[data-theme="dark"] .hero-time-chip.hero-slot-night {
 }
 
 html[data-theme="dark"] .daily-score-card {
-  background: linear-gradient(135deg, #121210 0%, #181714 100%);
-  border-color: #2F2B25;
+  background: linear-gradient(142deg, #0D0C09 0%, #16130B 56%, #0B0A08 100%);
+  border-color: rgba(202, 162, 78, 0.34);
 }
 
 html[data-theme="dark"] .daily-score-card.is-score-complete {
-  border-color: #826B38;
+  border-color: rgba(226, 188, 102, 0.56);
 }
 
 html[data-theme="dark"] .score-label {
-  color: var(--text-sub);
+  color: #DDD4C4;
+}
+
+html[data-theme="dark"] .score-huge-val {
+  color: #FAF6EE;
 }
 
 html[data-theme="dark"] .water-wave-layer {
-  opacity: 0.42;
+  opacity: 0.88;
 }
 
 html[data-theme="dark"] .score-status-row,
 html[data-theme="dark"] .score-status-row[data-score-tier="start"] {
-  color: #E9E7E4;
+  color: #E2C684;
 }
 
 html[data-theme="dark"] .score-status-row .dot-status,
 html[data-theme="dark"] .score-status-row[data-score-tier="start"] .dot-status {
-  background-color: #C0A56B;
+  background-color: #C8A24E;
 }
 
 html[data-theme="dark"] .score-status-row[data-score-tier="improving"] {
-  color: #D4BD8C;
+  color: #E4C886;
 }
 
 html[data-theme="dark"] .score-status-row[data-score-tier="improving"] .dot-status {
-  background-color: #BB9647;
+  background-color: #CCA248;
 }
 
 html[data-theme="dark"] .score-status-row[data-score-tier="fair"] {
-  color: #D8C396;
+  color: #E8CD8E;
 }
 
 html[data-theme="dark"] .score-status-row[data-score-tier="fair"] .dot-status {
-  background-color: #BA9545;
+  background-color: #D4AE58;
 }
 
 html[data-theme="dark"] .score-status-row[data-score-tier="good"] {
-  color: #DECDA8;
+  color: #ECD494;
 }
 
 html[data-theme="dark"] .score-status-row[data-score-tier="good"] .dot-status {
-  background-color: #D0B680;
+  background-color: #DEB866;
 }
 
 html[data-theme="dark"] .score-status-row[data-score-tier="excellent"] {
-  color: #D4BC8A;
+  color: #F0D898;
 }
 
 html[data-theme="dark"] .score-status-row[data-score-tier="excellent"] .dot-status {
-  background-color: #B49450;
+  background-color: #ECC878;
 }
 
 html[data-theme="dark"] .score-track {
@@ -7556,90 +7804,109 @@ html[data-theme="dark"] .score-track {
 }
 
 html[data-theme="dark"] .card-pink-tint {
-  background-color: #26171C;
-  border-color: #462831;
+  background-color: #160E0E;
+  border-color: rgba(204, 122, 104, 0.32);
 }
 
 html[data-theme="dark"] .card-green-tint {
-  background-color: #151412;
-  border-color: #2F2B25;
+  background-color: #14110B;
+  border-color: rgba(200, 160, 76, 0.34);
 }
 
 html[data-theme="dark"] .card-blue-tint {
-  background-color: #142228;
-  border-color: #243E4A;
+  background-color: #0D141B;
+  border-color: rgba(124, 172, 204, 0.32);
 }
 
 html[data-theme="dark"] .card-amber-tint {
-  background-color: #271E14;
-  border-color: #493822;
+  background-color: #17110A;
+  border-color: rgba(208, 148, 68, 0.34);
+}
+
+html[data-theme="dark"] .icon-pink {
+  background-color: rgba(204, 122, 104, 0.18);
+  border-color: rgba(228, 168, 150, 0.34);
+  color: #EBC8BC;
+}
+
+html[data-theme="dark"] .icon-green {
+  background-color: rgba(200, 160, 76, 0.18);
+  border-color: rgba(226, 194, 118, 0.36);
+  color: #E8CC84;
+}
+
+html[data-theme="dark"] .icon-blue {
+  background-color: rgba(104, 166, 204, 0.18);
+  border-color: rgba(168, 212, 236, 0.34);
+  color: #B4DDF2;
 }
 
 html[data-theme="dark"] .icon-amber {
-  background-color: #3D2B16;
-  color: #FDBA74;
+  background-color: rgba(208, 148, 68, 0.18);
+  border-color: rgba(232, 184, 108, 0.36);
+  color: #ECC684;
 }
 
 html[data-theme="dark"] .water-wave-card .summary-card-label {
-  color: #BAE6FD;
+  color: #C8E2F0;
 }
 
 html[data-theme="dark"] .water-wave-card .summary-val-num {
-  color: #F0F9FF;
+  color: #F4F9FC;
 }
 
 html[data-theme="dark"] .water-wave-card .summary-val-unit {
-  color: #BAE6FD;
+  color: #A8D4EC;
 }
 
 html[data-theme="dark"] .weight-theme-card .summary-card-label {
-  color: #FECDD3;
+  color: #EBC8BC;
 }
 
 html[data-theme="dark"] .weight-theme-card .summary-val-num {
-  color: #FFF1F2;
+  color: #FAF6F0;
 }
 
 html[data-theme="dark"] .weight-theme-card .summary-val-unit {
-  color: #FECDD3;
+  color: #DFAFA0;
 }
 
 html[data-theme="dark"] .med-theme-card .summary-card-label {
-  color: #DECDA8;
+  color: #E6D0A4;
 }
 
 html[data-theme="dark"] .meals-theme-card .summary-card-label,
 html[data-theme="dark"] .card-amber-tint .summary-card-label {
-  color: #D4BD8C;
+  color: #E8CFA4;
 }
 
 html[data-theme="dark"] #summary-med-display {
-  color: #F2F1EF;
+  color: #FAF6EE;
 }
 
 html[data-theme="dark"] #summary-med-display[data-status="done"] {
-  color: #D4BC8A;
+  color: #EDD498;
 }
 
 html[data-theme="dark"] #summary-med-display[data-status="partial"] {
-  color: #D4BD8C;
+  color: #E4C480;
 }
 
 html[data-theme="dark"] #summary-med-display[data-status="empty"] {
-  color: #FDBA74;
+  color: #E2B47A;
 }
 
 html[data-theme="dark"] #summary-meals-display {
-  color: #F2F1EF;
+  color: #FAF6EE;
 }
 
 html[data-theme="dark"] #summary-meals-display[data-status="done"] {
-  color: #D4BC8A;
+  color: #F0D69A;
 }
 
 html[data-theme="dark"] #summary-meals-display[data-status="partial"],
 html[data-theme="dark"] #summary-meals-display[data-status="empty"] {
-  color: #D4BD8C;
+  color: #E6C184;
 }
 
 html[data-theme="dark"] .motivation-heading-heart {

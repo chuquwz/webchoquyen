@@ -1322,59 +1322,63 @@ html[data-theme="dark"] .work-debt-group-card {
 
 /* Decorative / semantic tinted glass cards */
 .daily-score-card {
-  background: linear-gradient(135deg, rgba(252, 251, 248, 0.80) 0%, rgba(240, 236, 226, 0.72) 100%);
+  background: linear-gradient(138deg, rgba(252, 249, 242, 0.84) 0%, rgba(242, 234, 218, 0.76) 100%);
   -webkit-backdrop-filter: var(--lg-blur-card);
   backdrop-filter: var(--lg-blur-card);
-  border-color: var(--lg-border);
+  border-color: rgba(176, 138, 56, 0.34);
   box-shadow: var(--lg-shadow-card), var(--lg-specular), var(--lg-inner-glow);
 }
 
 html[data-theme="dark"] .daily-score-card {
-  background: linear-gradient(145deg, rgba(10, 10, 9, 0.86) 0%, rgba(18, 15, 10, 0.82) 100%);
+  background: linear-gradient(142deg, rgba(8, 8, 7, 0.88) 0%, rgba(18, 14, 8, 0.82) 55%, rgba(10, 9, 7, 0.86) 100%);
   -webkit-backdrop-filter: var(--lg-blur-card);
   backdrop-filter: var(--lg-blur-card);
-  border-color: var(--lg-border);
-  box-shadow: var(--lg-shadow-card), var(--lg-specular), var(--lg-inner-glow);
+  border-color: rgba(202, 162, 78, 0.34);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(236, 206, 134, 0.24), inset 0 -1px 0 rgba(166, 130, 52, 0.14);
+}
+
+html[data-theme="dark"] .daily-score-card.is-score-complete {
+  border-color: rgba(226, 188, 102, 0.56);
 }
 
 .card-pink-tint {
-  background-color: rgba(253, 240, 243, 0.62);
-  border-color: rgba(255, 255, 255, 0.78);
+  background: linear-gradient(145deg, rgba(250, 243, 240, 0.78) 0%, rgba(242, 224, 218, 0.72) 100%);
+  border-color: rgba(188, 114, 98, 0.34);
 }
 
 .card-green-tint {
-  background-color: rgba(242, 238, 228, 0.74);
-  border-color: rgba(176, 138, 56, 0.28);
+  background: linear-gradient(145deg, rgba(248, 244, 235, 0.78) 0%, rgba(236, 224, 198, 0.72) 100%);
+  border-color: rgba(176, 138, 56, 0.34);
 }
 
 .card-blue-tint {
-  background-color: rgba(232, 245, 252, 0.62);
-  border-color: rgba(255, 255, 255, 0.78);
+  background: linear-gradient(145deg, rgba(240, 246, 250, 0.78) 0%, rgba(220, 234, 244, 0.72) 100%);
+  border-color: rgba(84, 134, 166, 0.32);
 }
 
 .card-amber-tint {
-  background-color: rgba(255, 246, 230, 0.64);
-  border-color: rgba(255, 255, 255, 0.78);
+  background: linear-gradient(145deg, rgba(251, 245, 234, 0.78) 0%, rgba(242, 224, 194, 0.72) 100%);
+  border-color: rgba(186, 128, 54, 0.34);
 }
 
 html[data-theme="dark"] .card-pink-tint {
-  background-color: rgba(34, 16, 22, 0.72);
-  border-color: rgba(253, 164, 175, 0.22);
+  background: linear-gradient(148deg, rgba(10, 8, 8, 0.86) 0%, rgba(22, 12, 12, 0.80) 100%);
+  border-color: rgba(204, 122, 104, 0.32);
 }
 
 html[data-theme="dark"] .card-green-tint {
-  background-color: rgba(14, 13, 10, 0.82);
-  border-color: rgba(184, 146, 68, 0.24);
+  background: linear-gradient(148deg, rgba(10, 9, 7, 0.86) 0%, rgba(20, 17, 10, 0.80) 100%);
+  border-color: rgba(200, 160, 76, 0.34);
 }
 
 html[data-theme="dark"] .card-blue-tint {
-  background-color: rgba(12, 26, 34, 0.72);
-  border-color: rgba(125, 211, 252, 0.22);
+  background: linear-gradient(148deg, rgba(8, 10, 12, 0.88) 0%, rgba(11, 20, 28, 0.82) 100%);
+  border-color: rgba(124, 172, 204, 0.32);
 }
 
 html[data-theme="dark"] .card-amber-tint {
-  background-color: rgba(30, 22, 12, 0.72);
-  border-color: rgba(253, 186, 116, 0.22);
+  background: linear-gradient(148deg, rgba(11, 9, 7, 0.86) 0%, rgba(24, 16, 9, 0.80) 100%);
+  border-color: rgba(208, 148, 68, 0.34);
 }
 
 .summary-stat-card,
@@ -1385,6 +1389,10 @@ html[data-theme="dark"] .card-amber-tint {
   -webkit-backdrop-filter: var(--lg-blur-card);
   backdrop-filter: var(--lg-blur-card);
   box-shadow: var(--lg-shadow-card), var(--lg-specular), var(--lg-inner-glow);
+}
+
+html[data-theme="dark"] .summary-stat-card {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(232, 204, 140, 0.18);
 }
 
 html[data-theme="dark"] .work-qr-action-card {
@@ -1778,35 +1786,35 @@ html.lg-refract-ok .login-container {
   }
 
   .card-pink-tint {
-    background-color: #FDF4F5;
+    background: #F9F2F0;
   }
 
   .card-green-tint {
-    background-color: #EFECE4;
+    background: #F7F4EC;
   }
 
   .card-blue-tint {
-    background-color: #F2F8FB;
+    background: #F0F5F9;
   }
 
   .card-amber-tint {
-    background-color: #FFF8EE;
+    background: #FAF4E9;
   }
 
   html[data-theme="dark"] .card-pink-tint {
-    background-color: #26171C;
+    background: #140E0E;
   }
 
   html[data-theme="dark"] .card-green-tint {
-    background-color: #11100D;
+    background: #12100B;
   }
 
   html[data-theme="dark"] .card-blue-tint {
-    background-color: #142228;
+    background: #0C141B;
   }
 
   html[data-theme="dark"] .card-amber-tint {
-    background-color: #271E14;
+    background: #16110A;
   }
 
   .btn-fab-plus {
@@ -1819,6 +1827,7 @@ html.lg-refract-ok .login-container {
     background-image: none;
   }
 
+  .health-card-sheen,
   .mockup-bottom-nav::before,
   .mockup-bottom-nav::after,
   .toast::after,
@@ -1870,6 +1879,7 @@ html.lg-refract-ok .login-container {
     opacity: 0.15;
   }
 
+  .health-card-sheen,
   .mockup-bottom-nav::before,
   .mockup-bottom-nav::after,
   .toast::after,
@@ -1891,7 +1901,13 @@ html.lg-refract-ok .login-container {
   .luxury-orb,
   .luxury-tiger-art,
   .luxury-silk-sweep,
-  .luxury-mote {
+  .luxury-mote,
+  .water-wave-level,
+  .theme-wave-level,
+  .water-wave-layer,
+  .water-ripple-ring,
+  .water-droplet,
+  .meals-ember {
     animation: none !important;
     will-change: auto;
   }
@@ -1904,6 +1920,7 @@ html.lg-refract-ok .login-container {
   .luxury-tiger-art--3,
   .luxury-silk-sweep,
   .luxury-motes,
+  .health-card-sheen,
   .welcome-sparks,
   .welcome-silk-beam {
     display: none;
