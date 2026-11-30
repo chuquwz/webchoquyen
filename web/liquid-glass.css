@@ -7,25 +7,23 @@
    ========================================================================== */
 
 :root {
-  --lg-ambient-base: #E7F1E6;
+  --lg-ambient-base: #EFF2EA;
   --lg-ambient:
-    radial-gradient(92% 48% at 6% 4%, rgba(126, 214, 86, 0.56) 0%, rgba(126, 214, 86, 0) 64%),
-    radial-gradient(78% 44% at 96% 12%, rgba(44, 198, 206, 0.42) 0%, rgba(44, 198, 206, 0) 62%),
-    radial-gradient(72% 42% at 14% 48%, rgba(176, 232, 114, 0.46) 0%, rgba(176, 232, 114, 0) 60%),
-    radial-gradient(80% 44% at 90% 56%, rgba(110, 204, 248, 0.34) 0%, rgba(110, 204, 248, 0) 62%),
-    radial-gradient(105% 55% at 38% 98%, rgba(74, 186, 116, 0.44) 0%, rgba(74, 186, 116, 0) 66%),
-    linear-gradient(160deg, #E2F0E2 0%, #EAF4F3 52%, #E0EEDF 100%);
+    radial-gradient(90% 48% at 10% 4%, rgba(124, 184, 102, 0.22) 0%, rgba(124, 184, 102, 0) 64%),
+    radial-gradient(78% 46% at 94% 12%, rgba(214, 170, 82, 0.22) 0%, rgba(214, 170, 82, 0) 64%),
+    radial-gradient(84% 50% at 44% 98%, rgba(164, 194, 126, 0.20) 0%, rgba(164, 194, 126, 0) 66%),
+    linear-gradient(155deg, #EEF2EA 0%, #F6F3EB 48%, #EAEFE6 100%);
 
-  --lg-chrome: rgba(255, 255, 255, 0.32);
-  --lg-surface: rgba(255, 255, 255, 0.44);
-  --lg-surface-list: rgba(255, 255, 255, 0.78);
-  --lg-surface-strong: rgba(255, 255, 255, 0.58);
-  --lg-sheet: rgba(255, 255, 255, 0.54);
-  --lg-field: rgba(255, 255, 255, 0.52);
+  --lg-chrome: rgba(255, 255, 255, 0.54);
+  --lg-surface: rgba(255, 255, 255, 0.64);
+  --lg-surface-list: rgba(255, 255, 255, 0.84);
+  --lg-surface-strong: rgba(255, 255, 255, 0.74);
+  --lg-sheet: rgba(255, 255, 255, 0.76);
+  --lg-field: rgba(255, 255, 255, 0.68);
 
-  --lg-border: rgba(255, 255, 255, 0.85);
-  --lg-hairline: rgba(255, 255, 255, 0.72);
-  --lg-control-border: rgba(255, 255, 255, 0.78);
+  --lg-border: rgba(255, 255, 255, 0.88);
+  --lg-hairline: rgba(214, 186, 124, 0.34);
+  --lg-control-border: rgba(255, 255, 255, 0.82);
   --lg-field-border: rgba(28, 31, 27, 0.28);
 
   --lg-blur-chrome: blur(20px) saturate(215%) brightness(1.08);
@@ -38,23 +36,23 @@
   --lg-rim: linear-gradient(
     var(--lg-rim-angle),
     rgba(255, 255, 255, 0.98) 0%,
-    rgba(145, 236, 255, 0.62) 18%,
-    rgba(255, 255, 255, 0.12) 48%,
-    rgba(255, 222, 175, 0.48) 76%,
-    rgba(220, 255, 205, 0.92) 100%
+    rgba(236, 204, 132, 0.58) 22%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(176, 224, 148, 0.44) 78%,
+    rgba(255, 248, 228, 0.92) 100%
   );
   --lg-specular:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-    inset 1px 0 1px rgba(255, 255, 255, 0.55),
-    inset 0 -1.5px 2px rgba(136, 196, 89, 0.22),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 1px 0 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1.5px 2px rgba(196, 158, 78, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.65);
   --lg-inner-glow: inset 0 0 18px rgba(255, 255, 255, 0.34);
   --lg-card-sheen: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.46) 0%,
-    rgba(255, 255, 255, 0.08) 42%,
-    rgba(255, 255, 255, 0.0) 62%,
-    rgba(186, 238, 158, 0.16) 100%
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 250, 236, 0.12) 42%,
+    rgba(255, 255, 255, 0) 64%,
+    rgba(214, 178, 96, 0.12) 100%
   );
 
   --lg-shadow-card: 0 12px 32px rgba(24, 58, 22, 0.09), 0 2px 6px rgba(24, 58, 22, 0.05);
@@ -71,40 +69,50 @@
   --lg-nav-ink: #384436;
   --lg-nav-active-ink: #122A0A;
 
-  --lg-edge-fade: rgba(231, 241, 230, 0.86);
-  --lg-edge-fade-0: rgba(231, 241, 230, 0);
+  --lg-edge-fade: rgba(239, 242, 234, 0.88);
+  --lg-edge-fade-0: rgba(239, 242, 234, 0);
   --lg-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
   --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --lg-radius-sheet: 32px;
   --lg-nav-bottom: calc(10px + env(safe-area-inset-bottom, 0px) * 0.5);
   --nav-bottom-pad: calc(16px + env(safe-area-inset-bottom, 0px) * 0.5);
 
-  --bg-desktop-canvas: #E7F1E6;
+  --bg-desktop-canvas: #EFF2EA;
   --text-main: #131A12;
-  --text-sub: #3A4639;
-  --text-muted: #4D5A4B;
+  --text-sub: #364235;
+  --text-muted: #455243;
+
+  --lg-frame-veil: rgba(255, 255, 255, 0.10);
+  --lux-orb-emerald: radial-gradient(circle at 50% 50%, rgba(98, 168, 84, 0.24) 0%, rgba(124, 186, 104, 0.11) 44%, rgba(124, 186, 104, 0) 72%);
+  --lux-orb-gold: radial-gradient(circle at 50% 50%, rgba(210, 164, 74, 0.22) 0%, rgba(224, 186, 104, 0.10) 42%, rgba(224, 186, 104, 0) 70%);
+  --lux-orb-jade: radial-gradient(circle at 50% 50%, rgba(132, 186, 112, 0.20) 0%, rgba(206, 168, 86, 0.09) 46%, rgba(132, 186, 112, 0) 72%);
+  --lux-sweep: linear-gradient(118deg, rgba(255, 246, 218, 0) 26%, rgba(224, 184, 96, 0.11) 45%, rgba(255, 250, 232, 0.34) 50%, rgba(154, 206, 124, 0.10) 56%, rgba(255, 246, 218, 0) 74%);
+  --lux-guilloche-line: rgba(156, 122, 48, 0.85);
+  --lux-guilloche-opacity: 0.038;
+  --lux-mote-bg: radial-gradient(circle, rgba(212, 164, 66, 0.92) 0%, rgba(196, 146, 52, 0.42) 48%, rgba(196, 146, 52, 0) 76%);
+  --lux-mote-opacity: 0.34;
+  --lux-vignette: radial-gradient(125% 110% at 50% 42%, rgba(239, 242, 234, 0) 48%, rgba(206, 214, 198, 0.42) 100%);
 }
 
 html[data-theme="dark"] {
-  --lg-ambient-base: #0A110C;
+  --lg-ambient-base: #070C09;
   --lg-ambient:
-    radial-gradient(92% 48% at 6% 4%, rgba(82, 208, 98, 0.36) 0%, rgba(82, 208, 98, 0) 64%),
-    radial-gradient(78% 44% at 96% 14%, rgba(38, 198, 214, 0.30) 0%, rgba(38, 198, 214, 0) 62%),
-    radial-gradient(74% 42% at 14% 52%, rgba(56, 152, 234, 0.24) 0%, rgba(56, 152, 234, 0) 62%),
-    radial-gradient(105% 55% at 45% 98%, rgba(78, 192, 102, 0.30) 0%, rgba(78, 192, 102, 0) 66%),
-    linear-gradient(160deg, #09100B 0%, #0D1815 52%, #0A130C 100%);
+    radial-gradient(92% 48% at 8% 4%, rgba(22, 142, 82, 0.26) 0%, rgba(22, 142, 82, 0) 64%),
+    radial-gradient(78% 44% at 94% 14%, rgba(198, 154, 62, 0.18) 0%, rgba(198, 154, 62, 0) 62%),
+    radial-gradient(96% 52% at 46% 98%, rgba(20, 118, 72, 0.22) 0%, rgba(20, 118, 72, 0) 66%),
+    linear-gradient(160deg, #060A07 0%, #0A140E 48%, #0C120D 76%, #060A07 100%);
 
-  --lg-chrome: rgba(20, 32, 24, 0.36);
-  --lg-surface: rgba(22, 35, 26, 0.44);
-  --lg-surface-list: rgba(22, 34, 25, 0.74);
-  --lg-surface-strong: rgba(32, 48, 36, 0.56);
-  --lg-sheet: rgba(16, 26, 19, 0.58);
-  --lg-field: rgba(16, 26, 19, 0.58);
+  --lg-chrome: rgba(14, 22, 17, 0.58);
+  --lg-surface: rgba(14, 22, 17, 0.64);
+  --lg-surface-list: rgba(16, 25, 19, 0.82);
+  --lg-surface-strong: rgba(22, 34, 26, 0.74);
+  --lg-sheet: rgba(13, 21, 16, 0.78);
+  --lg-field: rgba(13, 21, 16, 0.72);
 
-  --lg-border: rgba(255, 255, 255, 0.22);
-  --lg-hairline: rgba(255, 255, 255, 0.16);
-  --lg-control-border: rgba(255, 255, 255, 0.24);
-  --lg-field-border: rgba(134, 199, 90, 0.42);
+  --lg-border: rgba(232, 210, 158, 0.22);
+  --lg-hairline: rgba(232, 210, 158, 0.15);
+  --lg-control-border: rgba(232, 210, 158, 0.26);
+  --lg-field-border: rgba(164, 212, 118, 0.44);
 
   --lg-blur-chrome: blur(22px) saturate(215%) brightness(1.14);
   --lg-blur-card: blur(18px) saturate(195%) brightness(1.08);
@@ -113,24 +121,24 @@ html[data-theme="dark"] {
 
   --lg-rim: linear-gradient(
     var(--lg-rim-angle),
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(120, 232, 255, 0.44) 20%,
+    rgba(255, 248, 228, 0.72) 0%,
+    rgba(232, 192, 104, 0.50) 22%,
     rgba(255, 255, 255, 0.06) 50%,
-    rgba(160, 248, 140, 0.40) 78%,
-    rgba(255, 255, 255, 0.55) 100%
+    rgba(148, 232, 128, 0.36) 78%,
+    rgba(248, 234, 196, 0.52) 100%
   );
   --lg-specular:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
-    inset 1px 0 1px rgba(255, 255, 255, 0.14),
-    inset 0 -1.5px 3px rgba(124, 194, 86, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-  --lg-inner-glow: inset 0 0 18px rgba(140, 224, 128, 0.08);
+    inset 0 1.5px 1px rgba(255, 248, 226, 0.26),
+    inset 1px 0 1px rgba(232, 198, 118, 0.14),
+    inset 0 -1.5px 3px rgba(206, 164, 72, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.42);
+  --lg-inner-glow: inset 0 0 18px rgba(212, 174, 88, 0.06);
   --lg-card-sheen: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(255, 255, 255, 0.03) 40%,
-    rgba(255, 255, 255, 0) 65%,
-    rgba(124, 194, 86, 0.09) 100%
+    rgba(255, 248, 228, 0.11) 0%,
+    rgba(232, 196, 112, 0.03) 40%,
+    rgba(255, 255, 255, 0) 64%,
+    rgba(136, 206, 102, 0.07) 100%
   );
 
   --lg-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -147,13 +155,24 @@ html[data-theme="dark"] {
   --lg-nav-ink: #BDCCBA;
   --lg-nav-active-ink: #F2FFF0;
 
-  --lg-edge-fade: rgba(10, 17, 12, 0.86);
-  --lg-edge-fade-0: rgba(10, 17, 12, 0);
+  --lg-edge-fade: rgba(7, 12, 9, 0.90);
+  --lg-edge-fade-0: rgba(7, 12, 9, 0);
 
-  --bg-desktop-canvas: #0A110C;
-  --text-main: #F2F7F1;
-  --text-sub: #C4D3C1;
-  --text-muted: #A6B8A3;
+  --bg-desktop-canvas: #070C09;
+  --text-main: #F4F7F2;
+  --text-sub: #CAD8C7;
+  --text-muted: #ACBCA9;
+
+  --lg-frame-veil: rgba(6, 10, 7, 0.16);
+  --lux-orb-emerald: radial-gradient(circle at 50% 50%, rgba(22, 148, 86, 0.28) 0%, rgba(16, 108, 66, 0.13) 44%, rgba(16, 108, 66, 0) 72%);
+  --lux-orb-gold: radial-gradient(circle at 50% 50%, rgba(212, 170, 78, 0.22) 0%, rgba(176, 130, 44, 0.09) 42%, rgba(176, 130, 44, 0) 70%);
+  --lux-orb-jade: radial-gradient(circle at 50% 50%, rgba(24, 128, 84, 0.22) 0%, rgba(186, 146, 62, 0.08) 46%, rgba(24, 128, 84, 0) 72%);
+  --lux-sweep: linear-gradient(118deg, rgba(212, 170, 78, 0) 26%, rgba(212, 170, 78, 0.055) 45%, rgba(255, 238, 190, 0.095) 50%, rgba(132, 212, 118, 0.045) 56%, rgba(212, 170, 78, 0) 74%);
+  --lux-guilloche-line: rgba(226, 194, 118, 0.9);
+  --lux-guilloche-opacity: 0.045;
+  --lux-mote-bg: radial-gradient(circle, rgba(255, 236, 178, 0.95) 0%, rgba(212, 170, 78, 0.48) 45%, rgba(212, 170, 78, 0) 75%);
+  --lux-mote-opacity: 0.48;
+  --lux-vignette: radial-gradient(125% 110% at 50% 42%, rgba(7, 12, 9, 0) 45%, rgba(4, 8, 5, 0.52) 100%);
 }
 
 /* --------------------------------------------------------------------------
@@ -185,9 +204,204 @@ body::before {
   content: "";
   position: fixed;
   inset: -60px 0 -60px 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background: var(--lg-ambient);
+}
+
+/* Luxury Animated Sovereign Backdrop (GPU transform/opacity only) */
+.luxury-bg-canvas {
+  position: fixed;
+  inset: -60px 0 -60px 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint style;
+}
+
+.luxury-bg-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lux-vignette);
+  pointer-events: none;
+}
+
+.luxury-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+}
+
+.luxury-orb--emerald {
+  width: 96vmax;
+  height: 96vmax;
+  top: -30vmax;
+  left: -28vmax;
+  background: var(--lux-orb-emerald);
+}
+
+.luxury-orb--gold {
+  width: 84vmax;
+  height: 84vmax;
+  top: -12vmax;
+  right: -26vmax;
+  background: var(--lux-orb-gold);
+}
+
+.luxury-orb--jade {
+  width: 92vmax;
+  height: 92vmax;
+  bottom: -34vmax;
+  left: 8%;
+  background: var(--lux-orb-jade);
+}
+
+.luxury-silk-sweep {
+  position: absolute;
+  inset: -40% -60%;
+  background: var(--lux-sweep);
+  opacity: 0.7;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+}
+
+.luxury-guilloche {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--lux-guilloche-opacity);
+  background-image:
+    repeating-linear-gradient(45deg, var(--lux-guilloche-line) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, var(--lux-guilloche-line) 0 1px, transparent 1px 28px);
+  -webkit-mask-image: radial-gradient(100% 85% at 50% 45%, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.85) 70%, #000000 100%);
+  mask-image: radial-gradient(100% 85% at 50% 45%, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.85) 70%, #000000 100%);
+}
+
+.luxury-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.luxury-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--lux-mote-bg);
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.luxury-mote--1 { left: 14%; top: 26%; width: 6px; height: 6px; }
+.luxury-mote--2 { left: 78%; top: 20%; width: 5px; height: 5px; }
+.luxury-mote--3 { left: 32%; top: 64%; width: 7px; height: 7px; }
+.luxury-mote--4 { left: 84%; top: 58%; width: 4px; height: 4px; }
+.luxury-mote--5 { left: 56%; top: 38%; width: 5px; height: 5px; }
+.luxury-mote--6 { left: 22%; top: 82%; width: 6px; height: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .luxury-orb--emerald {
+    will-change: transform;
+    animation: luxOrbEmerald 26s ease-in-out infinite alternate;
+  }
+
+  .luxury-orb--gold {
+    will-change: transform;
+    animation: luxOrbGold 32s ease-in-out infinite alternate;
+  }
+
+  .luxury-orb--jade {
+    will-change: transform;
+    animation: luxOrbJade 38s ease-in-out infinite alternate;
+  }
+
+  .luxury-silk-sweep {
+    will-change: transform, opacity;
+    animation: luxSilkSweep 22s ease-in-out infinite;
+  }
+
+  .luxury-mote {
+    will-change: transform, opacity;
+  }
+
+  .luxury-mote--1 { animation: luxMoteRise 19s ease-in-out -3s infinite; }
+  .luxury-mote--2 { animation: luxMoteRise 23s ease-in-out -11s infinite; }
+  .luxury-mote--3 { animation: luxMoteRise 27s ease-in-out -7s infinite; }
+  .luxury-mote--4 { animation: luxMoteRise 21s ease-in-out -15s infinite; }
+  .luxury-mote--5 { animation: luxMoteRise 25s ease-in-out -5s infinite; }
+  .luxury-mote--6 { animation: luxMoteRise 28s ease-in-out -18s infinite; }
+
+  @keyframes luxOrbEmerald {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(8%, 6%, 0) scale(1.09);
+    }
+    100% {
+      transform: translate3d(-4%, 11%, 0) scale(0.97);
+    }
+  }
+
+  @keyframes luxOrbGold {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-9%, 8%, 0) scale(1.12);
+    }
+    100% {
+      transform: translate3d(-4%, -5%, 0) scale(0.96);
+    }
+  }
+
+  @keyframes luxOrbJade {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(7%, -9%, 0) scale(1.08);
+    }
+    100% {
+      transform: translate3d(-6%, -3%, 0) scale(0.98);
+    }
+  }
+
+  @keyframes luxSilkSweep {
+    0% {
+      transform: translate3d(-32%, -10%, 0);
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.92;
+    }
+    55% {
+      transform: translate3d(12%, 4%, 0);
+      opacity: 0.95;
+    }
+    100% {
+      transform: translate3d(34%, 10%, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes luxMoteRise {
+    0% {
+      transform: translate3d(0, 12vh, 0) scale(0.85);
+      opacity: 0;
+    }
+    25% {
+      opacity: var(--lux-mote-opacity);
+    }
+    70% {
+      opacity: var(--lux-mote-opacity);
+    }
+    100% {
+      transform: translate3d(18px, -24vh, 0) scale(1.15);
+      opacity: 0;
+    }
+  }
 }
 
 .app-content-area {
@@ -195,7 +409,7 @@ body::before {
 }
 
 .device-phone-frame {
-  background: var(--lg-ambient);
+  background: var(--lg-frame-veil);
 }
 
 @media (max-width: 600px) {
@@ -1031,6 +1245,14 @@ html.lg-refract-ok .login-container {
     background: var(--lg-ambient-base);
   }
 
+  .luxury-bg-canvas {
+    display: none;
+  }
+
+  .device-phone-frame {
+    background: var(--lg-ambient-base);
+  }
+
   .app-content-area::after {
     background: var(--lg-ambient-base);
     opacity: 0.0;
@@ -1050,6 +1272,10 @@ html.lg-refract-ok .login-container {
     --lg-border: rgba(255, 255, 255, 0.38);
   }
 
+  .luxury-bg-canvas {
+    opacity: 0.32;
+  }
+
   .mockup-bottom-nav::before,
   .mockup-bottom-nav::after,
   .toast::after,
@@ -1066,5 +1292,17 @@ html.lg-refract-ok .login-container {
   .mockup-bottom-nav.is-compact {
     scale: 1;
     translate: var(--lg-nav-tx) 0;
+  }
+
+  .luxury-orb,
+  .luxury-silk-sweep,
+  .luxury-mote {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .luxury-silk-sweep,
+  .luxury-motes {
+    display: none;
   }
 }

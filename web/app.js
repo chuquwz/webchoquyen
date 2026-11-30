@@ -247,7 +247,7 @@
 
     root.setAttribute('data-theme', resolved);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#0A110C' : '#E7F1E6');
+    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#070C09' : '#EFF2EA');
     const metaApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (metaApple) metaApple.setAttribute('content', 'black-translucent');
 

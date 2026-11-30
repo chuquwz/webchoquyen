@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Quyền Anh - Sức Khoẻ &amp; Công Việc</title>
-  <meta name="theme-color" content="#E7F1E6">
+  <meta name="theme-color" content="#EFF2EA">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Quyền Anh">
@@ -48,14 +48,14 @@
         }
         document.documentElement.setAttribute('data-theme', resolved);
         var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute('content', resolved === 'dark' ? '#0A110C' : '#E7F1E6');
+        if (tc) tc.setAttribute('content', resolved === 'dark' ? '#070C09' : '#EFF2EA');
         var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
         if (sb) sb.setAttribute('content', 'black-translucent');
       } catch (_) { }
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=122">
-  <link rel="stylesheet" href="/liquid-glass.css?v=122">
+  <link rel="stylesheet" href="/style.css?v=123">
+  <link rel="stylesheet" href="/liquid-glass.css?v=123">
 </head>
 
 <body>
@@ -112,6 +112,22 @@
       </filter>
     </defs>
   </svg>
+  <!-- Nền động sang trọng: Lục bảo hoàng gia & Ánh vàng champagne -->
+  <div class="luxury-bg-canvas" aria-hidden="true">
+    <span class="luxury-orb luxury-orb--emerald"></span>
+    <span class="luxury-orb luxury-orb--gold"></span>
+    <span class="luxury-orb luxury-orb--jade"></span>
+    <span class="luxury-silk-sweep"></span>
+    <span class="luxury-guilloche"></span>
+    <div class="luxury-motes">
+      <span class="luxury-mote luxury-mote--1"></span>
+      <span class="luxury-mote luxury-mote--2"></span>
+      <span class="luxury-mote luxury-mote--3"></span>
+      <span class="luxury-mote luxury-mote--4"></span>
+      <span class="luxury-mote luxury-mote--5"></span>
+      <span class="luxury-mote luxury-mote--6"></span>
+    </div>
+  </div>
   <!-- Container Toast thông báo -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
@@ -2214,7 +2230,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=122"></script>
+  <script src="/app.js?v=123"></script>
 </body>
 
 </html>
