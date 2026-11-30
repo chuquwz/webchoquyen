@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Quyền Anh - Sức Khoẻ &amp; Công Việc</title>
-  <meta name="theme-color" content="#EFF2EA">
+  <meta name="theme-color" content="#060605">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Quyền Anh">
@@ -22,7 +22,7 @@
       try {
         var raw = localStorage.getItem('qh_theme_pref_v1');
         var pref = raw ? JSON.parse(raw) : {};
-        var mode = (pref && pref.mode) || 'system';
+        var mode = (pref && pref.mode) || 'dark';
         var startStr = (pref && pref.darkStart) || '18:30';
         var endStr = (pref && pref.darkEnd) || '06:00';
         var parseHM = function (s, fb) {
@@ -48,14 +48,14 @@
         }
         document.documentElement.setAttribute('data-theme', resolved);
         var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute('content', resolved === 'dark' ? '#070C09' : '#EFF2EA');
+        if (tc) tc.setAttribute('content', resolved === 'dark' ? '#060605' : '#F4EFE3');
         var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
         if (sb) sb.setAttribute('content', 'black-translucent');
       } catch (_) { }
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=124">
-  <link rel="stylesheet" href="/liquid-glass.css?v=124">
+  <link rel="stylesheet" href="/style.css?v=125">
+  <link rel="stylesheet" href="/liquid-glass.css?v=125">
 </head>
 
 <body>
@@ -110,15 +110,46 @@
         <feBlend in="chanR" in2="chanG" mode="screen" result="rg" />
         <feBlend in="rg" in2="chanB" mode="screen" />
       </filter>
+      <!-- Biểu tượng Hổ Vương hình học sắc nét dùng chung cho nền, con dấu & thẻ chủ đạo -->
+      <symbol id="tiger-crest-emblem" viewBox="0 0 200 200">
+        <!-- Outer sculpted royal tiger silhouette & ears -->
+        <path d="M100 18 L128 24 L152 14 L164 40 L178 66 L170 102 L182 124 L158 148 L138 168 L100 188 L62 168 L42 148 L18 124 L30 102 L22 66 L36 40 L48 14 L72 24 Z"
+          fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" />
+        <!-- Inner ear facets -->
+        <path d="M51 24 L62 39 L44 45 Z M149 24 L138 39 L156 45 Z" fill="currentColor" fill-opacity="0.32" />
+        <!-- Iconic "Vương" (王) royal forehead tiger markings -->
+        <path d="M76 42 H124 M82 54 H118 M88 66 H112 M100 38 V72"
+          fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+        <!-- Sculpted brow ridges -->
+        <path d="M40 74 L76 82 L90 94 M160 74 L124 82 L110 94"
+          fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Piercing slanted tiger eyes -->
+        <path d="M52 88 L81 94 L68 103 Z M148 88 L119 94 L132 103 Z" fill="currentColor" />
+        <!-- Temple & cheek tiger stripes -->
+        <path d="M30 88 L52 96 M28 106 L56 112 M36 126 L62 124 M170 88 L148 96 M172 106 L144 112 M164 126 L138 124"
+          fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity="0.82" />
+        <!-- Nasal bridge & nose -->
+        <path d="M90 96 L85 124 L100 134 L115 124 L110 96"
+          fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" />
+        <path d="M87 124 H113 L100 138 Z" fill="currentColor" fill-opacity="0.88" />
+        <!-- Muzzle, whiskers & sovereign chin -->
+        <path d="M100 138 V152 M72 146 Q86 160 100 152 Q114 160 128 146"
+          fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M70 162 L100 176 L130 162"
+          fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+      </symbol>
     </defs>
   </svg>
-  <!-- Nền động sang trọng: Lục bảo hoàng gia & Ánh vàng champagne -->
+  <!-- Nền động Hắc Kim Hổ Vương: Đen Obsidian, Vằn Hổ & Vàng 24K -->
   <div class="luxury-bg-canvas" aria-hidden="true">
-    <span class="luxury-orb luxury-orb--emerald"></span>
-    <span class="luxury-orb luxury-orb--gold"></span>
-    <span class="luxury-orb luxury-orb--jade"></span>
+    <span class="luxury-orb luxury-orb--imperial"></span>
+    <span class="luxury-orb luxury-orb--amber"></span>
+    <span class="luxury-orb luxury-orb--champagne"></span>
+    <span class="luxury-tiger-stripes"></span>
+    <svg class="luxury-tiger-crest" viewBox="0 0 200 200" aria-hidden="true">
+      <use href="#tiger-crest-emblem"></use>
+    </svg>
     <span class="luxury-silk-sweep"></span>
-    <span class="luxury-guilloche"></span>
     <div class="luxury-motes">
       <span class="luxury-mote luxury-mote--1"></span>
       <span class="luxury-mote luxury-mote--2"></span>
@@ -144,6 +175,10 @@
         <div class="login-container">
           <div class="login-brand-icon">
             <img src="/icons/icon-192.png?v=31" alt="Logo Phùng Văn Quyền" class="app-face-logo">
+          </div>
+          <div class="tiger-royal-seal" aria-hidden="true">
+            <svg viewBox="0 0 200 200" width="16" height="16"><use href="#tiger-crest-emblem"></use></svg>
+            <span>BẢN LĨNH HỔ VƯƠNG</span>
           </div>
           <h1 class="login-heading">Chào mừng trở lại!</h1>
           <p class="login-subtext">Ứng dụng theo dõi sức khoẻ &amp; sổ công việc Quyền Anh</p>
@@ -208,22 +243,23 @@
               </span>
               <svg class="score-ecg-svg" viewBox="0 0 260 64" fill="none" preserveAspectRatio="none">
                 <path class="score-ecg-base"
-                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#5E9447"
+                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#D4AF37"
                   stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 <path class="score-ecg-pulse"
-                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#76C04E"
+                  d="M0,42 L74,42 L86,42 L94,30 L102,52 L111,16 L120,56 L128,36 L136,42 L260,42" stroke="#F3D882"
                   stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span class="score-float-dot dot-1"></span>
               <span class="score-float-dot dot-2"></span>
               <span class="score-float-dot dot-3"></span>
               <svg class="score-sparkle sparkle-1" viewBox="0 0 16 16" width="14" height="14" fill="none">
-                <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#6CA844" />
+                <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#D4AF37" />
               </svg>
               <svg class="score-sparkle sparkle-2" viewBox="0 0 16 16" width="11" height="11" fill="none">
-                <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#88C459" />
+                <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#F0D278" />
               </svg>
             </span>
+            <svg class="hero-tiger-watermark" viewBox="0 0 200 200" aria-hidden="true"><use href="#tiger-crest-emblem"></use></svg>
 
             <div class="daily-score-info">
               <div class="score-title-row">
@@ -242,13 +278,13 @@
             <div class="daily-score-gauge-wrap">
               <span class="score-gauge-halo" aria-hidden="true"></span>
               <svg class="daily-score-svg" viewBox="0 0 100 100" width="92" height="92">
-                <circle class="score-track" cx="50" cy="50" r="40" stroke="#E2F0D6" stroke-width="8" fill="none" />
-                <circle id="score-ring-circle" class="score-fill" cx="50" cy="50" r="40" stroke="#5E9447"
+                <circle class="score-track" cx="50" cy="50" r="40" stroke="#382D16" stroke-width="8" fill="none" />
+                <circle id="score-ring-circle" class="score-fill" cx="50" cy="50" r="40" stroke="#D4AF37"
                   stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"
                   transform="rotate(-90 50 50)" />
               </svg>
               <div class="score-gauge-center-icon">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#5E9447" stroke-width="2.2"
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#D4AF37" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
                   <path d="M4 12h2.5l2-3 3 6 2-3h3.5" />
@@ -318,19 +354,19 @@
                     <span class="water-wave-layer med-wave-front"></span>
                   </span>
                   <svg class="theme-decor-svg med-leaf-svg" viewBox="0 0 64 56" width="64" height="56" fill="none">
-                    <path d="M46 48 C46 30, 56 18, 60 12 C48 14, 34 22, 34 38 C34 44, 40 48, 46 48 Z" fill="#5E9447"
+                    <path d="M46 48 C46 30, 56 18, 60 12 C48 14, 34 22, 34 38 C34 44, 40 48, 46 48 Z" fill="#D4AF37"
                       opacity="0.22" />
-                    <path d="M45 47 C48 34, 53 23, 59 13" stroke="#3D7824" stroke-width="1.6" stroke-linecap="round"
+                    <path d="M45 47 C48 34, 53 23, 59 13" stroke="#B58B24" stroke-width="1.6" stroke-linecap="round"
                       opacity="0.32" />
-                    <path d="M35 48 C25 42, 20 31, 22 22 C31 24, 39 32, 38 44 Z" fill="#4ADE80" opacity="0.24" />
-                    <path d="M37 46 C32 38, 27 30, 23 23" stroke="#2B5719" stroke-width="1.4" stroke-linecap="round"
+                    <path d="M35 48 C25 42, 20 31, 22 22 C31 24, 39 32, 38 44 Z" fill="#F0D278" opacity="0.24" />
+                    <path d="M37 46 C32 38, 27 30, 23 23" stroke="#8C6818" stroke-width="1.4" stroke-linecap="round"
                       opacity="0.26" />
                   </svg>
                   <svg class="theme-decor-svg med-pill-svg" viewBox="0 0 36 24" width="36" height="24" fill="none">
                     <g transform="rotate(-24 18 12)">
                       <rect x="4" y="6" width="28" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.72"
-                        stroke="#5E9447" stroke-width="1.6" stroke-opacity="0.38" />
-                      <path d="M18 6 H26 A6 6 0 0 1 26 18 H18 Z" fill="#5E9447" fill-opacity="0.32" />
+                        stroke="#D4AF37" stroke-width="1.6" stroke-opacity="0.38" />
+                      <path d="M18 6 H26 A6 6 0 0 1 26 18 H18 Z" fill="#D4AF37" fill-opacity="0.32" />
                     </g>
                   </svg>
                   <span class="med-bubble bubble-1"></span>
@@ -339,7 +375,7 @@
                 </span>
                 <div class="summary-card-header">
                   <div class="summary-icon-circle icon-green">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#5E9447" stroke="#5E9447" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#D4AF37" stroke="#D4AF37" aria-hidden="true">
                       <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
                     </svg>
                   </div>
@@ -397,7 +433,7 @@
                     </svg>
                   </span>
                   <svg class="theme-decor-svg meals-bowl-svg" viewBox="0 0 64 42" width="60" height="40" fill="none">
-                    <path d="M22 18 C22 10, 30 7, 34 14 C38 8, 47 10, 46 18 Z" fill="#65A30D" opacity="0.24" />
+                    <path d="M22 18 C22 10, 30 7, 34 14 C38 8, 47 10, 46 18 Z" fill="#D4AF37" opacity="0.24" />
                     <circle cx="29" cy="15" r="3" fill="#FB923C" opacity="0.28" />
                     <circle cx="38" cy="14.5" r="2.6" fill="#F59E0B" opacity="0.3" />
                     <path d="M12 18 H52 C52 30, 43 37, 32 37 C21 37, 12 30, 12 18 Z" fill="#F59E0B" fill-opacity="0.22"
@@ -975,6 +1011,7 @@
 
           <!-- Thẻ Tổng Kết Ngày & Tháng Tự Động (Bố cục chuẩn App Ngân Hàng - Cố định kết cấu) -->
           <div class="work-summary-hero-card" role="region" aria-label="Tổng kết doanh thu và chi tiêu">
+            <svg class="hero-tiger-watermark" viewBox="0 0 200 200" aria-hidden="true"><use href="#tiger-crest-emblem"></use></svg>
             <!-- Hàng 0: Chuyển nhanh chế độ xem Theo Ngày / Cả Tháng + Tổng khách đang nợ -->
             <div class="work-hero-scope-bar">
               <div class="work-hero-scope-toggle" role="group" aria-label="Chế độ xem tổng kết">
@@ -1127,6 +1164,7 @@
 
           <!-- Thẻ Tổng Kết Khoản Nợ -->
           <div class="work-summary-hero-card debt-personal-hero" role="region" aria-label="Tổng hợp khoản nợ của Quyền">
+            <svg class="hero-tiger-watermark" viewBox="0 0 200 200" aria-hidden="true"><use href="#tiger-crest-emblem"></use></svg>
             <div class="work-bank-header-row">
               <span class="work-summary-eyebrow">Còn phải trả</span>
             </div>
@@ -2234,7 +2272,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=124"></script>
+  <script src="/app.js?v=125"></script>
 </body>
 
 </html>

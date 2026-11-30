@@ -7,174 +7,174 @@
    ========================================================================== */
 
 :root {
-  --lg-ambient-base: #EFF2EA;
+  --lg-ambient-base: #F4EFE3;
   --lg-ambient:
-    radial-gradient(90% 48% at 10% 4%, rgba(102, 178, 86, 0.30) 0%, rgba(102, 178, 86, 0) 64%),
-    radial-gradient(78% 46% at 94% 12%, rgba(218, 166, 62, 0.30) 0%, rgba(218, 166, 62, 0) 64%),
-    radial-gradient(84% 50% at 44% 98%, rgba(138, 186, 114, 0.26) 0%, rgba(138, 186, 114, 0) 66%),
-    linear-gradient(155deg, #EEF2EA 0%, #F6F3EB 48%, #EAEFE6 100%);
+    radial-gradient(90% 48% at 10% 4%, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0) 64%),
+    radial-gradient(78% 46% at 94% 12%, rgba(196, 146, 44, 0.24) 0%, rgba(196, 146, 44, 0) 64%),
+    radial-gradient(84% 50% at 44% 98%, rgba(224, 186, 86, 0.22) 0%, rgba(224, 186, 86, 0) 66%),
+    linear-gradient(155deg, #F6F2E8 0%, #FAF6EC 48%, #EFE8D6 100%);
 
-  --lg-chrome: rgba(255, 255, 255, 0.48);
-  --lg-surface: rgba(255, 255, 255, 0.56);
-  --lg-surface-list: rgba(255, 255, 255, 0.78);
-  --lg-surface-strong: rgba(255, 255, 255, 0.68);
-  --lg-sheet: rgba(255, 255, 255, 0.72);
-  --lg-field: rgba(255, 255, 255, 0.68);
+  --lg-chrome: rgba(254, 250, 242, 0.58);
+  --lg-surface: rgba(255, 252, 245, 0.66);
+  --lg-surface-list: rgba(255, 253, 248, 0.84);
+  --lg-surface-strong: rgba(255, 251, 240, 0.78);
+  --lg-sheet: rgba(253, 249, 239, 0.80);
+  --lg-field: rgba(255, 252, 245, 0.72);
 
-  --lg-border: rgba(255, 255, 255, 0.88);
-  --lg-hairline: rgba(214, 186, 124, 0.34);
-  --lg-control-border: rgba(255, 255, 255, 0.82);
-  --lg-field-border: rgba(28, 31, 27, 0.28);
+  --lg-border: rgba(212, 175, 55, 0.34);
+  --lg-hairline: rgba(196, 158, 56, 0.28);
+  --lg-control-border: rgba(204, 166, 62, 0.42);
+  --lg-field-border: rgba(42, 32, 14, 0.28);
 
-  --lg-blur-chrome: blur(20px) saturate(215%) brightness(1.08);
-  --lg-blur-card: blur(18px) saturate(195%) brightness(1.05);
+  --lg-blur-chrome: blur(20px) saturate(210%) brightness(1.06);
+  --lg-blur-card: blur(18px) saturate(190%) brightness(1.04);
   --lg-blur-list: blur(10px) saturate(175%);
-  --lg-blur-sheet: blur(30px) saturate(210%) brightness(1.06);
+  --lg-blur-sheet: blur(30px) saturate(205%) brightness(1.05);
 
   --lg-rim-angle: 135deg;
   --lg-glare-x: 30%;
   --lg-rim: linear-gradient(
     var(--lg-rim-angle),
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(236, 204, 132, 0.58) 22%,
+    rgba(255, 252, 242, 0.98) 0%,
+    rgba(226, 182, 68, 0.65) 22%,
     rgba(255, 255, 255, 0.14) 50%,
-    rgba(176, 224, 148, 0.44) 78%,
-    rgba(255, 248, 228, 0.92) 100%
+    rgba(202, 154, 48, 0.46) 78%,
+    rgba(255, 248, 224, 0.94) 100%
   );
   --lg-specular:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-    inset 1px 0 1px rgba(255, 255, 255, 0.58),
-    inset 0 -1.5px 2px rgba(196, 158, 78, 0.18),
+    inset 0 1.5px 1px rgba(255, 253, 246, 0.96),
+    inset 1px 0 1px rgba(255, 248, 224, 0.62),
+    inset 0 -1.5px 2px rgba(186, 142, 42, 0.20),
     inset 0 -1px 0 rgba(255, 255, 255, 0.65);
-  --lg-inner-glow: inset 0 0 18px rgba(255, 255, 255, 0.34);
+  --lg-inner-glow: inset 0 0 18px rgba(255, 248, 224, 0.34);
   --lg-card-sheen: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(255, 250, 236, 0.12) 42%,
+    rgba(255, 253, 246, 0.54) 0%,
+    rgba(255, 246, 214, 0.14) 42%,
     rgba(255, 255, 255, 0) 64%,
-    rgba(214, 178, 96, 0.12) 100%
+    rgba(212, 175, 55, 0.14) 100%
   );
 
-  --lg-shadow-card: 0 12px 32px rgba(24, 58, 22, 0.09), 0 2px 6px rgba(24, 58, 22, 0.05);
-  --lg-shadow-float: 0 16px 40px rgba(20, 52, 18, 0.18), 0 4px 12px rgba(20, 52, 18, 0.09);
+  --lg-shadow-card: 0 12px 32px rgba(32, 24, 8, 0.10), 0 2px 6px rgba(32, 24, 8, 0.05);
+  --lg-shadow-float: 0 16px 40px rgba(28, 20, 6, 0.18), 0 4px 12px rgba(28, 20, 6, 0.09);
 
-  --lg-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0) 58%);
+  --lg-gloss: linear-gradient(180deg, rgba(255, 250, 232, 0.48) 0%, rgba(255, 255, 255, 0) 58%);
   --lg-lens:
-    radial-gradient(120% 70% at 50% 8%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0) 58%),
-    linear-gradient(165deg, rgba(210, 248, 184, 0.72) 0%, rgba(144, 214, 96, 0.58) 55%, rgba(114, 194, 72, 0.72) 100%);
+    radial-gradient(120% 70% at 50% 8%, rgba(255, 252, 240, 0.84) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(165deg, rgba(248, 224, 146, 0.82) 0%, rgba(218, 178, 66, 0.68) 55%, rgba(184, 140, 32, 0.78) 100%);
   --lg-lens-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-    inset 0 -1.5px 2px rgba(30, 59, 19, 0.16),
-    0 6px 18px rgba(78, 138, 56, 0.26);
-  --lg-nav-ink: #384436;
-  --lg-nav-active-ink: #122A0A;
+    inset 0 1.5px 1px rgba(255, 252, 238, 0.92),
+    inset 0 -1.5px 2px rgba(68, 48, 8, 0.22),
+    0 6px 18px rgba(178, 134, 28, 0.28);
+  --lg-nav-ink: #4A3E27;
+  --lg-nav-active-ink: #141007;
 
-  --lg-edge-fade: rgba(239, 242, 234, 0.88);
-  --lg-edge-fade-0: rgba(239, 242, 234, 0);
+  --lg-edge-fade: rgba(244, 239, 227, 0.88);
+  --lg-edge-fade-0: rgba(244, 239, 227, 0);
   --lg-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
   --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --lg-radius-sheet: 32px;
   --lg-nav-bottom: calc(10px + env(safe-area-inset-bottom, 0px) * 0.5);
   --nav-bottom-pad: calc(16px + env(safe-area-inset-bottom, 0px) * 0.5);
 
-  --bg-desktop-canvas: #EFF2EA;
-  --text-main: #121811;
-  --text-sub: #2E382D;
-  --text-muted: #3A4638;
+  --bg-desktop-canvas: #F4EFE3;
+  --text-main: #14110B;
+  --text-sub: #3F3524;
+  --text-muted: #5B4D35;
 
-  --lg-frame-veil: rgba(255, 255, 255, 0.08);
-  --lux-orb-emerald: radial-gradient(circle at 50% 50%, rgba(84, 168, 78, 0.40) 0%, rgba(112, 184, 96, 0.20) 44%, rgba(112, 184, 96, 0) 72%);
-  --lux-orb-gold: radial-gradient(circle at 50% 50%, rgba(218, 166, 62, 0.38) 0%, rgba(232, 190, 92, 0.18) 44%, rgba(232, 190, 92, 0) 70%);
-  --lux-orb-jade: radial-gradient(circle at 50% 50%, rgba(92, 174, 110, 0.34) 0%, rgba(212, 166, 68, 0.16) 48%, rgba(92, 174, 110, 0) 72%);
-  --lux-sweep: linear-gradient(118deg, rgba(255, 246, 218, 0) 24%, rgba(222, 174, 68, 0.22) 44%, rgba(255, 250, 224, 0.56) 50%, rgba(114, 198, 98, 0.20) 57%, rgba(255, 246, 218, 0) 76%);
-  --lux-guilloche-line: rgba(156, 122, 48, 0.85);
-  --lux-guilloche-opacity: 0.075;
+  --lg-frame-veil: rgba(255, 252, 245, 0.10);
+  --lux-orb-imperial: radial-gradient(circle at 50% 50%, rgba(212, 164, 52, 0.34) 0%, rgba(226, 186, 86, 0.16) 44%, rgba(226, 186, 86, 0) 72%);
+  --lux-orb-amber: radial-gradient(circle at 50% 50%, rgba(190, 128, 36, 0.28) 0%, rgba(214, 162, 68, 0.13) 44%, rgba(214, 162, 68, 0) 70%);
+  --lux-orb-champagne: radial-gradient(circle at 50% 50%, rgba(238, 198, 92, 0.30) 0%, rgba(212, 166, 68, 0.14) 48%, rgba(212, 166, 68, 0) 72%);
+  --lux-sweep: linear-gradient(118deg, rgba(255, 246, 218, 0) 22%, rgba(222, 174, 62, 0.22) 44%, rgba(255, 250, 224, 0.56) 50%, rgba(196, 142, 42, 0.18) 57%, rgba(255, 246, 218, 0) 76%);
+  --lux-stripes-opacity: 0.085;
+  --lux-crest-color: rgba(164, 118, 20, 0.11);
   --lux-mote-bg: radial-gradient(circle, rgba(226, 172, 54, 1) 0%, rgba(206, 152, 42, 0.62) 45%, rgba(206, 152, 42, 0) 76%);
   --lux-mote-glow: 0 0 12px rgba(218, 166, 62, 0.55);
-  --lux-mote-opacity: 0.72;
-  --lux-vignette: radial-gradient(125% 110% at 50% 42%, rgba(239, 242, 234, 0) 48%, rgba(206, 214, 198, 0.42) 100%);
+  --lux-mote-opacity: 0.70;
+  --lux-vignette: radial-gradient(125% 110% at 50% 42%, rgba(244, 239, 227, 0) 48%, rgba(212, 198, 168, 0.42) 100%);
 }
 
 html[data-theme="dark"] {
-  --lg-ambient-base: #070C09;
+  --lg-ambient-base: #060605;
   --lg-ambient:
-    radial-gradient(92% 48% at 8% 4%, rgba(22, 160, 90, 0.36) 0%, rgba(22, 160, 90, 0) 64%),
-    radial-gradient(78% 44% at 94% 14%, rgba(218, 170, 68, 0.28) 0%, rgba(218, 170, 68, 0) 62%),
-    radial-gradient(96% 52% at 46% 98%, rgba(24, 138, 86, 0.30) 0%, rgba(24, 138, 86, 0) 66%),
-    linear-gradient(160deg, #060A07 0%, #0A140E 48%, #0C120D 76%, #060A07 100%);
+    radial-gradient(92% 48% at 8% 4%, rgba(218, 172, 54, 0.26) 0%, rgba(218, 172, 54, 0) 64%),
+    radial-gradient(78% 44% at 94% 14%, rgba(188, 128, 28, 0.22) 0%, rgba(188, 128, 28, 0) 62%),
+    radial-gradient(96% 52% at 46% 98%, rgba(212, 164, 48, 0.22) 0%, rgba(212, 164, 48, 0) 66%),
+    linear-gradient(160deg, #050504 0%, #0D0A06 48%, #100C06 76%, #050504 100%);
 
-  --lg-chrome: rgba(12, 20, 15, 0.48);
-  --lg-surface: rgba(12, 20, 15, 0.54);
-  --lg-surface-list: rgba(14, 23, 17, 0.76);
-  --lg-surface-strong: rgba(20, 32, 24, 0.66);
-  --lg-sheet: rgba(12, 20, 15, 0.74);
-  --lg-field: rgba(13, 21, 16, 0.72);
+  --lg-chrome: rgba(14, 12, 9, 0.56);
+  --lg-surface: rgba(15, 13, 9, 0.60);
+  --lg-surface-list: rgba(17, 14, 10, 0.80);
+  --lg-surface-strong: rgba(24, 20, 14, 0.72);
+  --lg-sheet: rgba(13, 11, 8, 0.80);
+  --lg-field: rgba(16, 13, 9, 0.76);
 
-  --lg-border: rgba(232, 210, 158, 0.22);
-  --lg-hairline: rgba(232, 210, 158, 0.15);
-  --lg-control-border: rgba(232, 210, 158, 0.26);
-  --lg-field-border: rgba(164, 212, 118, 0.44);
+  --lg-border: rgba(226, 190, 96, 0.28);
+  --lg-hairline: rgba(218, 178, 82, 0.18);
+  --lg-control-border: rgba(226, 190, 96, 0.34);
+  --lg-field-border: rgba(218, 178, 82, 0.48);
 
-  --lg-blur-chrome: blur(22px) saturate(215%) brightness(1.14);
-  --lg-blur-card: blur(18px) saturate(195%) brightness(1.08);
+  --lg-blur-chrome: blur(22px) saturate(210%) brightness(1.12);
+  --lg-blur-card: blur(18px) saturate(190%) brightness(1.06);
   --lg-blur-list: blur(10px) saturate(175%);
-  --lg-blur-sheet: blur(30px) saturate(200%) brightness(1.1);
+  --lg-blur-sheet: blur(30px) saturate(200%) brightness(1.08);
 
   --lg-rim: linear-gradient(
     var(--lg-rim-angle),
-    rgba(255, 248, 228, 0.72) 0%,
-    rgba(232, 192, 104, 0.50) 22%,
+    rgba(255, 248, 224, 0.78) 0%,
+    rgba(238, 194, 78, 0.64) 22%,
     rgba(255, 255, 255, 0.06) 50%,
-    rgba(148, 232, 128, 0.36) 78%,
-    rgba(248, 234, 196, 0.52) 100%
+    rgba(206, 158, 48, 0.48) 78%,
+    rgba(248, 232, 184, 0.58) 100%
   );
   --lg-specular:
-    inset 0 1.5px 1px rgba(255, 248, 226, 0.26),
-    inset 1px 0 1px rgba(232, 198, 118, 0.14),
-    inset 0 -1.5px 3px rgba(206, 164, 72, 0.14),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.42);
-  --lg-inner-glow: inset 0 0 18px rgba(212, 174, 88, 0.06);
+    inset 0 1.5px 1px rgba(255, 248, 222, 0.28),
+    inset 1px 0 1px rgba(232, 194, 96, 0.16),
+    inset 0 -1.5px 3px rgba(212, 168, 56, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.46);
+  --lg-inner-glow: inset 0 0 18px rgba(218, 174, 68, 0.07);
   --lg-card-sheen: linear-gradient(
     155deg,
-    rgba(255, 248, 228, 0.11) 0%,
-    rgba(232, 196, 112, 0.03) 40%,
+    rgba(255, 246, 214, 0.11) 0%,
+    rgba(232, 192, 92, 0.04) 40%,
     rgba(255, 255, 255, 0) 64%,
-    rgba(136, 206, 102, 0.07) 100%
+    rgba(212, 170, 56, 0.08) 100%
   );
 
-  --lg-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --lg-shadow-float: 0 18px 44px rgba(0, 0, 0, 0.62), 0 4px 12px rgba(0, 0, 0, 0.38);
+  --lg-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.34);
+  --lg-shadow-float: 0 18px 44px rgba(0, 0, 0, 0.68), 0 4px 12px rgba(0, 0, 0, 0.42);
 
-  --lg-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 58%);
+  --lg-gloss: linear-gradient(180deg, rgba(255, 248, 218, 0.30) 0%, rgba(255, 255, 255, 0) 58%);
   --lg-lens:
-    radial-gradient(120% 70% at 50% 8%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 58%),
-    linear-gradient(165deg, rgba(164, 230, 118, 0.44) 0%, rgba(112, 188, 74, 0.38) 55%, rgba(86, 162, 56, 0.52) 100%);
+    radial-gradient(120% 70% at 50% 8%, rgba(255, 248, 218, 0.42) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(165deg, rgba(245, 212, 114, 0.62) 0%, rgba(212, 170, 56, 0.50) 55%, rgba(166, 122, 24, 0.64) 100%);
   --lg-lens-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
-    inset 0 -1.5px 2px rgba(0, 0, 0, 0.32),
-    0 6px 18px rgba(104, 190, 74, 0.28);
-  --lg-nav-ink: #BDCCBA;
-  --lg-nav-active-ink: #F2FFF0;
+    inset 0 1.5px 1px rgba(255, 248, 218, 0.56),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.38),
+    0 6px 20px rgba(212, 170, 56, 0.34);
+  --lg-nav-ink: #C9BA98;
+  --lg-nav-active-ink: #FFF9E8;
 
-  --lg-edge-fade: rgba(7, 12, 9, 0.90);
-  --lg-edge-fade-0: rgba(7, 12, 9, 0);
+  --lg-edge-fade: rgba(6, 6, 5, 0.90);
+  --lg-edge-fade-0: rgba(6, 6, 5, 0);
 
-  --bg-desktop-canvas: #070C09;
-  --text-main: #F4F7F2;
-  --text-sub: #D2DECF;
-  --text-muted: #B8C8B4;
+  --bg-desktop-canvas: #060605;
+  --text-main: #FAF5E8;
+  --text-sub: #D8CBB0;
+  --text-muted: #C6B796;
 
-  --lg-frame-veil: rgba(6, 10, 7, 0.12);
-  --lux-orb-emerald: radial-gradient(circle at 50% 50%, rgba(24, 168, 94, 0.48) 0%, rgba(16, 124, 72, 0.24) 44%, rgba(16, 124, 72, 0) 72%);
-  --lux-orb-gold: radial-gradient(circle at 50% 50%, rgba(224, 178, 76, 0.38) 0%, rgba(188, 138, 44, 0.18) 44%, rgba(188, 138, 44, 0) 70%);
-  --lux-orb-jade: radial-gradient(circle at 50% 50%, rgba(26, 148, 96, 0.40) 0%, rgba(204, 158, 60, 0.18) 48%, rgba(26, 148, 96, 0) 72%);
-  --lux-sweep: linear-gradient(118deg, rgba(212, 170, 78, 0) 24%, rgba(232, 188, 92, 0.14) 44%, rgba(255, 240, 186, 0.22) 50%, rgba(116, 224, 134, 0.11) 57%, rgba(212, 170, 78, 0) 76%);
-  --lux-guilloche-line: rgba(226, 194, 118, 0.9);
-  --lux-guilloche-opacity: 0.09;
-  --lux-mote-bg: radial-gradient(circle, rgba(255, 244, 198, 1) 0%, rgba(232, 184, 76, 0.74) 45%, rgba(212, 164, 62, 0) 76%);
-  --lux-mote-glow: 0 0 14px rgba(236, 192, 88, 0.72);
-  --lux-mote-opacity: 0.88;
-  --lux-vignette: radial-gradient(125% 110% at 50% 42%, rgba(7, 12, 9, 0) 45%, rgba(4, 8, 5, 0.52) 100%);
+  --lg-frame-veil: rgba(6, 6, 5, 0.14);
+  --lux-orb-imperial: radial-gradient(circle at 50% 50%, rgba(218, 172, 54, 0.40) 0%, rgba(178, 128, 28, 0.20) 44%, rgba(178, 128, 28, 0) 72%);
+  --lux-orb-amber: radial-gradient(circle at 50% 50%, rgba(188, 126, 26, 0.34) 0%, rgba(134, 86, 16, 0.16) 44%, rgba(134, 86, 16, 0) 70%);
+  --lux-orb-champagne: radial-gradient(circle at 50% 50%, rgba(246, 212, 118, 0.28) 0%, rgba(196, 148, 46, 0.14) 48%, rgba(196, 148, 46, 0) 72%);
+  --lux-sweep: linear-gradient(118deg, rgba(212, 175, 55, 0) 22%, rgba(226, 180, 64, 0.16) 44%, rgba(255, 244, 198, 0.26) 50%, rgba(196, 142, 36, 0.14) 57%, rgba(212, 175, 55, 0) 76%);
+  --lux-stripes-opacity: 0.115;
+  --lux-crest-color: rgba(232, 190, 82, 0.14);
+  --lux-mote-bg: radial-gradient(circle, rgba(255, 246, 206, 1) 0%, rgba(232, 184, 68, 0.78) 45%, rgba(212, 164, 52, 0) 76%);
+  --lux-mote-glow: 0 0 14px rgba(236, 192, 78, 0.78);
+  --lux-mote-opacity: 0.90;
+  --lux-vignette: radial-gradient(125% 110% at 50% 42%, rgba(6, 6, 5, 0) 42%, rgba(2, 2, 1, 0.62) 100%);
 }
 
 /* --------------------------------------------------------------------------
@@ -236,28 +236,52 @@ body::before {
   transform: translate3d(0, 0, 0);
 }
 
-.luxury-orb--emerald {
+.luxury-orb--imperial {
   width: 92vmax;
   height: 92vmax;
   top: -18vmax;
   left: -16vmax;
-  background: var(--lux-orb-emerald);
+  background: var(--lux-orb-imperial);
 }
 
-.luxury-orb--gold {
+.luxury-orb--amber {
   width: 82vmax;
   height: 82vmax;
   top: 4vmax;
   right: -16vmax;
-  background: var(--lux-orb-gold);
+  background: var(--lux-orb-amber);
 }
 
-.luxury-orb--jade {
+.luxury-orb--champagne {
   width: 90vmax;
   height: 90vmax;
   bottom: -20vmax;
   left: 4%;
-  background: var(--lux-orb-jade);
+  background: var(--lux-orb-champagne);
+}
+
+/* Họa tiết vằn hổ uy quyền bằng vàng 24K mờ dọc hai rìa */
+.luxury-tiger-stripes {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  opacity: var(--lux-stripes-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cpath d='M-10 34 Q 44 10 92 40 T 192 26 T 240 44' fill='none' stroke='%23D4AF37' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M-15 86 Q 38 112 96 82 T 196 98 T 240 80' fill='none' stroke='%23D4AF37' stroke-width='6' stroke-linecap='round' opacity='0.78'/%3E%3Cpath d='M-10 144 Q 52 118 112 150 T 212 134 T 245 152' fill='none' stroke='%23D4AF37' stroke-width='11' stroke-linecap='round' opacity='0.9'/%3E%3Cpath d='M-12 198 Q 42 222 104 190 T 204 206 T 242 188' fill='none' stroke='%23D4AF37' stroke-width='7' stroke-linecap='round' opacity='0.72'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  -webkit-mask-image: radial-gradient(96% 82% at 50% 46%, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.88) 72%, #000000 100%);
+  mask-image: radial-gradient(96% 82% at 50% 46%, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.88) 72%, #000000 100%);
+}
+
+/* Ấn ký Hổ Vương trung tâm tỏa khí chất quyền lực */
+.luxury-tiger-crest {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: min(82vw, 340px);
+  height: auto;
+  color: var(--lux-crest-color);
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: none;
 }
 
 .luxury-silk-sweep {
@@ -267,18 +291,6 @@ body::before {
   opacity: 0.85;
   pointer-events: none;
   transform: translate3d(0, 0, 0);
-}
-
-.luxury-guilloche {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--lux-guilloche-opacity);
-  background-image:
-    repeating-linear-gradient(45deg, var(--lux-guilloche-line) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(-45deg, var(--lux-guilloche-line) 0 1px, transparent 1px 28px);
-  -webkit-mask-image: radial-gradient(100% 85% at 50% 45%, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.88) 70%, #000000 100%);
-  mask-image: radial-gradient(100% 85% at 50% 45%, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.88) 70%, #000000 100%);
 }
 
 .luxury-motes {
@@ -308,19 +320,24 @@ body::before {
 .luxury-mote--10 { left: 6%; top: 52%; width: 6px; height: 6px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .luxury-orb--emerald {
+  .luxury-orb--imperial {
     will-change: transform;
-    animation: luxOrbEmerald 14s ease-in-out infinite alternate;
+    animation: luxOrbImperial 14s ease-in-out infinite alternate;
   }
 
-  .luxury-orb--gold {
+  .luxury-orb--amber {
     will-change: transform;
-    animation: luxOrbGold 17s ease-in-out infinite alternate;
+    animation: luxOrbAmber 17s ease-in-out infinite alternate;
   }
 
-  .luxury-orb--jade {
+  .luxury-orb--champagne {
     will-change: transform;
-    animation: luxOrbJade 21s ease-in-out infinite alternate;
+    animation: luxOrbChampagne 21s ease-in-out infinite alternate;
+  }
+
+  .luxury-tiger-crest {
+    will-change: transform, opacity;
+    animation: luxTigerBreath 18s ease-in-out infinite alternate;
   }
 
   .luxury-silk-sweep {
@@ -343,7 +360,7 @@ body::before {
   .luxury-mote--9 { animation: luxMoteRise 15s ease-in-out -11s infinite; }
   .luxury-mote--10 { animation: luxMoteRise 12s ease-in-out -1s infinite; }
 
-  @keyframes luxOrbEmerald {
+  @keyframes luxOrbImperial {
     0% {
       transform: translate3d(0, 0, 0) scale(1);
     }
@@ -355,7 +372,7 @@ body::before {
     }
   }
 
-  @keyframes luxOrbGold {
+  @keyframes luxOrbAmber {
     0% {
       transform: translate3d(0, 0, 0) scale(1);
     }
@@ -367,7 +384,7 @@ body::before {
     }
   }
 
-  @keyframes luxOrbJade {
+  @keyframes luxOrbChampagne {
     0% {
       transform: translate3d(0, 0, 0) scale(1);
     }
@@ -376,6 +393,21 @@ body::before {
     }
     100% {
       transform: translate3d(-10%, -6%, 0) scale(0.96);
+    }
+  }
+
+  @keyframes luxTigerBreath {
+    0% {
+      transform: translate3d(-50%, 0, 0) scale(1);
+      opacity: 0.78;
+    }
+    50% {
+      transform: translate3d(-50%, -6px, 0) scale(1.035);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(-50%, 4px, 0) scale(0.985);
+      opacity: 0.84;
     }
   }
 
@@ -672,20 +704,87 @@ html[data-theme="dark"] .mockup-bottom-nav.has-lens .nav-pill-btn.active .nav-ic
     z-index: 90;
     background: linear-gradient(
       to bottom,
-      rgba(18, 42, 20, 0.56) 0%,
-      rgba(18, 42, 20, 0.34) 70%,
-      rgba(18, 42, 20, 0) 100%
+      rgba(26, 20, 8, 0.52) 0%,
+      rgba(26, 20, 8, 0.30) 70%,
+      rgba(26, 20, 8, 0) 100%
     );
   }
 }
 
 /* --------------------------------------------------------------------------
-   4. Translucent Glass Content Cards & Tactile Glass Lists
+   4. Translucent Glass Content Cards & Tactile Glass Lists + Tiger Accents
    -------------------------------------------------------------------------- */
 .work-summary-hero-card,
+.daily-score-card,
 .login-container,
 .profile-card {
   position: relative;
+}
+
+.work-summary-hero-card,
+.daily-score-card {
+  overflow: hidden;
+}
+
+.daily-score-card > *:not(.card-theme-bg):not(.hero-tiger-watermark),
+.work-summary-hero-card > *:not(.hero-tiger-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tiger-watermark {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 128px;
+  height: 128px;
+  color: rgba(184, 134, 24, 0.12);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="dark"] .hero-tiger-watermark {
+  color: rgba(218, 175, 62, 0.11);
+}
+
+.tiger-royal-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #7A5810;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(184, 138, 30, 0.38);
+  margin: 0 auto 12px;
+}
+
+html[data-theme="dark"] .tiger-royal-seal {
+  color: #F0D278;
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(226, 190, 96, 0.38);
+}
+
+.login-heading,
+.hero-feeling-title {
+  font-family: 'Playfair Display', var(--font-family);
+  letter-spacing: -0.015em;
+}
+
+.user-avatar-circle,
+.login-brand-icon,
+.profile-avatar-large {
+  border: 1.5px solid rgba(212, 175, 55, 0.62);
+}
+
+html[data-theme="dark"] .user-avatar-circle,
+html[data-theme="dark"] .login-brand-icon,
+html[data-theme="dark"] .profile-avatar-large {
+  border-color: rgba(232, 194, 96, 0.56);
 }
 
 .quick-log-card,
@@ -780,7 +879,7 @@ html[data-theme="dark"] .work-debt-group-card {
 
 /* Decorative / semantic tinted glass cards */
 .daily-score-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(232, 248, 222, 0.48) 100%);
+  background: linear-gradient(135deg, rgba(255, 252, 244, 0.66) 0%, rgba(248, 238, 206, 0.56) 100%);
   -webkit-backdrop-filter: var(--lg-blur-card);
   backdrop-filter: var(--lg-blur-card);
   border-color: var(--lg-border);
@@ -788,7 +887,7 @@ html[data-theme="dark"] .work-debt-group-card {
 }
 
 html[data-theme="dark"] .daily-score-card {
-  background: linear-gradient(135deg, rgba(22, 36, 26, 0.56) 0%, rgba(28, 48, 30, 0.50) 100%);
+  background: linear-gradient(135deg, rgba(20, 17, 11, 0.64) 0%, rgba(36, 28, 14, 0.56) 100%);
   -webkit-backdrop-filter: var(--lg-blur-card);
   backdrop-filter: var(--lg-blur-card);
   border-color: var(--lg-border);
@@ -796,42 +895,42 @@ html[data-theme="dark"] .daily-score-card {
 }
 
 .card-pink-tint {
-  background-color: rgba(253, 240, 243, 0.56);
+  background-color: rgba(253, 240, 243, 0.58);
   border-color: rgba(255, 255, 255, 0.78);
 }
 
 .card-green-tint {
-  background-color: rgba(238, 250, 232, 0.56);
-  border-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(250, 241, 214, 0.62);
+  border-color: rgba(218, 182, 82, 0.45);
 }
 
 .card-blue-tint {
-  background-color: rgba(232, 245, 252, 0.56);
+  background-color: rgba(232, 245, 252, 0.58);
   border-color: rgba(255, 255, 255, 0.78);
 }
 
 .card-amber-tint {
-  background-color: rgba(255, 246, 230, 0.58);
+  background-color: rgba(255, 246, 230, 0.60);
   border-color: rgba(255, 255, 255, 0.78);
 }
 
 html[data-theme="dark"] .card-pink-tint {
-  background-color: rgba(46, 24, 32, 0.54);
+  background-color: rgba(46, 24, 32, 0.56);
   border-color: rgba(253, 164, 175, 0.24);
 }
 
 html[data-theme="dark"] .card-green-tint {
-  background-color: rgba(22, 42, 24, 0.54);
-  border-color: rgba(134, 199, 90, 0.24);
+  background-color: rgba(34, 26, 12, 0.58);
+  border-color: rgba(224, 184, 78, 0.30);
 }
 
 html[data-theme="dark"] .card-blue-tint {
-  background-color: rgba(18, 38, 48, 0.54);
+  background-color: rgba(18, 38, 48, 0.56);
   border-color: rgba(125, 211, 252, 0.24);
 }
 
 html[data-theme="dark"] .card-amber-tint {
-  background-color: rgba(46, 34, 18, 0.54);
+  background-color: rgba(46, 34, 18, 0.56);
   border-color: rgba(253, 186, 116, 0.24);
 }
 
@@ -855,7 +954,7 @@ html[data-theme="dark"] .work-qr-action-card {
    5. Quick Tiles, Floating Glass FAB, Segmented Tracks & Inputs
    -------------------------------------------------------------------------- */
 .quick-action-tile {
-  background-color: rgba(228, 248, 218, 0.56);
+  background-color: rgba(248, 237, 204, 0.62);
   background-image: var(--lg-card-sheen);
   -webkit-backdrop-filter: blur(14px) saturate(190%);
   backdrop-filter: blur(14px) saturate(190%);
@@ -864,7 +963,7 @@ html[data-theme="dark"] .work-qr-action-card {
 }
 
 html[data-theme="dark"] .quick-action-tile {
-  background-color: rgba(34, 58, 34, 0.52);
+  background-color: rgba(34, 27, 13, 0.62);
   background-image: var(--lg-card-sheen);
   -webkit-backdrop-filter: blur(14px) saturate(190%);
   backdrop-filter: blur(14px) saturate(190%);
@@ -873,34 +972,39 @@ html[data-theme="dark"] .quick-action-tile {
 }
 
 .btn-fab-plus {
-  background-color: rgba(88, 168, 62, 0.72);
+  background-color: rgba(212, 175, 55, 0.90);
   background-image:
-    radial-gradient(110% 65% at 50% 10%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 60%);
+    radial-gradient(110% 65% at 50% 10%, rgba(255, 252, 235, 0.72) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(160deg, rgba(242, 208, 102, 0.92) 0%, rgba(196, 150, 34, 0.94) 100%);
+  color: #120E05;
   -webkit-backdrop-filter: blur(14px) saturate(210%);
   backdrop-filter: blur(14px) saturate(210%);
-  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 246, 208, 0.85);
   box-shadow:
-    0 12px 30px rgba(43, 87, 25, 0.34),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
-    inset 0 -2px 4px rgba(20, 48, 14, 0.25);
+    0 12px 30px rgba(132, 96, 16, 0.36),
+    inset 0 1.5px 1px rgba(255, 252, 236, 0.88),
+    inset 0 -2px 4px rgba(84, 58, 8, 0.28);
   transition: transform 0.2s var(--lg-spring), background-color 0.15s ease, box-shadow 0.2s ease;
 }
 
 html[data-theme="dark"] .btn-fab-plus {
-  background-color: rgba(116, 204, 82, 0.62);
+  background-color: rgba(212, 175, 55, 0.86);
   background-image:
-    radial-gradient(110% 65% at 50% 10%, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0) 60%);
+    radial-gradient(110% 65% at 50% 10%, rgba(255, 248, 218, 0.56) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(160deg, rgba(242, 208, 102, 0.88) 0%, rgba(186, 140, 28, 0.92) 100%);
+  color: #120E05;
   -webkit-backdrop-filter: blur(14px) saturate(210%);
   backdrop-filter: blur(14px) saturate(210%);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(255, 238, 176, 0.65);
   box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.55),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -2px 4px rgba(15, 34, 8, 0.35);
+    0 14px 34px rgba(0, 0, 0, 0.62),
+    0 4px 16px rgba(212, 175, 55, 0.28),
+    inset 0 1.5px 1px rgba(255, 250, 224, 0.72),
+    inset 0 -2px 4px rgba(52, 36, 6, 0.38);
 }
 
 .btn-giant-meals {
-  background-color: rgba(154, 224, 108, 0.54);
+  background-color: rgba(232, 198, 102, 0.58);
   background-image: var(--lg-card-sheen);
   -webkit-backdrop-filter: var(--lg-blur-card);
   backdrop-filter: var(--lg-blur-card);
@@ -909,18 +1013,18 @@ html[data-theme="dark"] .btn-fab-plus {
 }
 
 html[data-theme="dark"] .btn-giant-meals {
-  background-color: rgba(60, 114, 48, 0.56);
-  color: #EFF4ED;
-  border-color: rgba(164, 226, 118, 0.36);
+  background-color: rgba(46, 36, 16, 0.72);
+  color: #FAF5E8;
+  border-color: rgba(226, 188, 86, 0.42);
 }
 
 html[data-theme="dark"] .btn-giant-meals .giant-meals-title,
 html[data-theme="dark"] .btn-giant-meals .giant-meals-icon-box {
-  color: #EFF4ED;
+  color: #FAF5E8;
 }
 
 html[data-theme="dark"] .btn-giant-meals .giant-meals-icon-box {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(212, 175, 55, 0.20);
 }
 
 .work-subtab-bar,
@@ -942,23 +1046,37 @@ html[data-theme="dark"] .work-hero-scope-toggle {
 
 .work-subtab-btn.active,
 .work-scope-btn.active {
-  background-color: var(--lg-surface-strong);
-  box-shadow: 0 4px 12px rgba(24, 58, 22, 0.10), var(--lg-specular);
+  background: linear-gradient(160deg, rgba(246, 220, 134, 0.90) 0%, rgba(212, 172, 52, 0.88) 100%);
+  color: #141007;
+  box-shadow: 0 4px 12px rgba(154, 114, 22, 0.20), var(--lg-specular);
 }
 
 html[data-theme="dark"] .work-subtab-btn.active,
 html[data-theme="dark"] .work-scope-btn.active {
-  background-color: rgba(64, 96, 62, 0.68);
-  color: #EFF4ED;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), var(--lg-specular);
+  background: linear-gradient(160deg, rgba(238, 202, 98, 0.86) 0%, rgba(196, 150, 36, 0.88) 100%);
+  color: #120E05;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42), var(--lg-specular);
+}
+
+.theme-mode-btn.active {
+  background: linear-gradient(160deg, rgba(246, 220, 134, 0.90) 0%, rgba(212, 172, 52, 0.88) 100%);
+  color: #141007;
+}
+
+html[data-theme="dark"] .theme-mode-btn.active {
+  background: linear-gradient(160deg, rgba(238, 202, 98, 0.86) 0%, rgba(196, 150, 36, 0.88) 100%);
+  color: #120E05;
 }
 
 .btn-green-pill {
-  background-image: var(--lg-gloss);
+  background-image:
+    var(--lg-gloss),
+    linear-gradient(165deg, #E8C964 0%, #D4AF37 52%, #B88B1E 100%);
+  color: #120E05;
   box-shadow:
     var(--shadow-btn),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    inset 0 -1px 0 rgba(30, 59, 19, 0.14);
+    inset 0 1px 0 rgba(255, 250, 224, 0.72),
+    inset 0 -1px 0 rgba(78, 54, 6, 0.22);
   transition: transform 0.2s var(--lg-spring), background-color 0.15s ease;
 }
 
@@ -987,7 +1105,7 @@ html[data-theme="dark"] .btn-chip-tag {
 }
 
 .user-avatar-circle {
-  box-shadow: 0 3px 12px rgba(43, 87, 25, 0.16), var(--lg-specular);
+  box-shadow: 0 3px 12px rgba(154, 114, 22, 0.24), var(--lg-specular);
 }
 
 .hero-time-chip {
@@ -1096,38 +1214,38 @@ html.lg-refract-ok .login-container {
    -------------------------------------------------------------------------- */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   :root {
-    --lg-chrome: rgba(250, 252, 249, 0.94);
-    --lg-surface: rgba(255, 255, 255, 0.94);
-    --lg-surface-list: rgba(255, 255, 255, 0.96);
-    --lg-sheet: #FFFFFF;
+    --lg-chrome: rgba(254, 250, 242, 0.94);
+    --lg-surface: rgba(255, 252, 245, 0.94);
+    --lg-surface-list: rgba(255, 253, 248, 0.96);
+    --lg-sheet: #FCF9F2;
   }
 
   html[data-theme="dark"] {
-    --lg-chrome: rgba(20, 28, 22, 0.94);
-    --lg-surface: rgba(24, 34, 26, 0.94);
-    --lg-surface-list: rgba(24, 34, 26, 0.96);
-    --lg-sheet: #141A14;
+    --lg-chrome: rgba(14, 12, 9, 0.94);
+    --lg-surface: rgba(18, 15, 10, 0.94);
+    --lg-surface-list: rgba(20, 17, 11, 0.96);
+    --lg-sheet: #0E0C08;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --lg-surface: #FFFFFF;
-    --lg-surface-list: #FFFFFF;
-    --lg-surface-strong: #FFFFFF;
-    --lg-chrome: #FFFFFF;
-    --lg-sheet: #FFFFFF;
-    --lg-field: #F4F8F2;
+    --lg-surface: #FCF9F2;
+    --lg-surface-list: #FCF9F2;
+    --lg-surface-strong: #FCF9F2;
+    --lg-chrome: #FCF9F2;
+    --lg-sheet: #FCF9F2;
+    --lg-field: #F7F1E4;
     --lg-card-sheen: none;
   }
 
   html[data-theme="dark"] {
-    --lg-surface: #171E17;
-    --lg-surface-list: #171E17;
-    --lg-surface-strong: #1B231B;
-    --lg-chrome: #131913;
-    --lg-sheet: #141A14;
-    --lg-field: #1B231B;
+    --lg-surface: #14110B;
+    --lg-surface-list: #14110B;
+    --lg-surface-strong: #1B170F;
+    --lg-chrome: #0F0D09;
+    --lg-sheet: #0E0C08;
+    --lg-field: #1B170F;
     --lg-card-sheen: none;
   }
 
@@ -1204,7 +1322,7 @@ html.lg-refract-ok .login-container {
   }
 
   .card-green-tint {
-    background-color: #F4FAF0;
+    background-color: #FAF2DC;
   }
 
   .card-blue-tint {
@@ -1220,7 +1338,7 @@ html.lg-refract-ok .login-container {
   }
 
   html[data-theme="dark"] .card-green-tint {
-    background-color: #172416;
+    background-color: #211A0C;
   }
 
   html[data-theme="dark"] .card-blue-tint {
@@ -1232,12 +1350,12 @@ html.lg-refract-ok .login-container {
   }
 
   .btn-fab-plus {
-    background-color: #5E9447;
+    background-color: #C49B24;
     background-image: none;
   }
 
   html[data-theme="dark"] .btn-fab-plus {
-    background-color: #4E8A38;
+    background-color: #D4AF37;
     background-image: none;
   }
 
@@ -1306,6 +1424,7 @@ html.lg-refract-ok .login-container {
   }
 
   .luxury-orb,
+  .luxury-tiger-crest,
   .luxury-silk-sweep,
   .luxury-mote {
     animation: none !important;

@@ -208,14 +208,14 @@
       const parsed = raw ? JSON.parse(raw) : {};
       const mode = ['system', 'schedule', 'light', 'dark'].includes(parsed && parsed.mode)
         ? parsed.mode
-        : 'system';
+        : 'dark';
       return {
         mode,
         darkStart: sanitizeHM(parsed && parsed.darkStart, THEME_DEFAULT_START),
         darkEnd: sanitizeHM(parsed && parsed.darkEnd, THEME_DEFAULT_END)
       };
     } catch (_) {
-      return { mode: 'system', darkStart: THEME_DEFAULT_START, darkEnd: THEME_DEFAULT_END };
+      return { mode: 'dark', darkStart: THEME_DEFAULT_START, darkEnd: THEME_DEFAULT_END };
     }
   }
 
@@ -247,7 +247,7 @@
 
     root.setAttribute('data-theme', resolved);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#070C09' : '#EFF2EA');
+    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#060605' : '#F4EFE3');
     const metaApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (metaApple) metaApple.setAttribute('content', 'black-translucent');
 
@@ -10321,19 +10321,19 @@
 
     ctx.save();
     drawRoundedRectPath(ctx, 200, 44, 320, 42, 21);
-    ctx.fillStyle = '#EDF7E7';
+    ctx.fillStyle = '#FAF2DC';
     ctx.fill();
-    ctx.strokeStyle = '#CBE4BC';
+    ctx.strokeStyle = '#DFC06A';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = '#254516';
+    ctx.fillStyle = '#4A3408';
     ctx.font = '700 18px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('VietQR  •  Chuyển nhanh 24/7', W / 2, 65);
     ctx.restore();
 
-    ctx.fillStyle = '#1C1F1B';
+    ctx.fillStyle = '#14110B';
     ctx.font = '800 30px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -10346,7 +10346,7 @@
     drawRoundedRectPath(ctx, boxX, boxY, boxW, boxH, 28);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    ctx.strokeStyle = '#DCE8D9';
+    ctx.strokeStyle = '#EAE0C6';
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -10364,23 +10364,23 @@
       }
     }
 
-    ctx.fillStyle = '#1C1F1B';
+    ctx.fillStyle = '#14110B';
     ctx.font = '800 26px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(acctName, W / 2, 720);
 
     drawRoundedRectPath(ctx, 166, 756, 388, 54, 27);
-    ctx.fillStyle = '#EDF7E7';
+    ctx.fillStyle = '#FAF2DC';
     ctx.fill();
-    ctx.strokeStyle = '#CBE4BC';
+    ctx.strokeStyle = '#DFC06A';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = '#1E3B13';
+    ctx.fillStyle = '#4A3408';
     ctx.font = '800 24px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.fillText(`${BANK_QR_CONFIG.bankShort}  •  ${BANK_QR_CONFIG.accountNo}`, W / 2, 783);
 
-    ctx.fillStyle = '#5C6659';
+    ctx.fillStyle = '#6B5B3E';
     ctx.font = '600 16px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
     ctx.fillText('Quét mã bằng ứng dụng Ngân hàng hoặc Ví điện tử', W / 2, 846);
 

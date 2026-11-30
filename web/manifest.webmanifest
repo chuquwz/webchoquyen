@@ -4,8 +4,8 @@
   "description": "Ứng dụng theo dõi sức khoẻ, sổ công việc và thu chi cá nhân Quyền Anh",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#EFF2EA",
-  "theme_color": "#EFF2EA",
+  "background_color": "#060605",
+  "theme_color": "#060605",
   "orientation": "portrait-primary",
   "icons": [
     {
