@@ -974,8 +974,79 @@
     }, { passive: false });
   }
 
+  let welcomeSplashController = null;
+
+  function setupAppWelcomeSplash() {
+    const splash = document.getElementById('app-welcome-splash');
+    if (!splash) return;
+
+    const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    const minDuration = prefersReducedMotion() ? 650 : 2150;
+    const maxDuration = prefersReducedMotion() ? 1200 : 3400;
+    let dismissed = false;
+    let bootReady = false;
+    let exitTimer = null;
+    let maxTimer = null;
+
+    const nowTs = () => (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+
+    const triggerDismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
+      if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
+
+      splash.classList.add('is-exiting');
+
+      const appEl = document.getElementById('app-view');
+      const navEl = document.getElementById('app-bottom-nav');
+      if (appEl && appEl.style.display !== 'none') {
+        appEl.classList.add('is-app-entering');
+        if (navEl) navEl.classList.add('is-app-entering');
+        setTimeout(() => {
+          appEl.classList.remove('is-app-entering');
+          if (navEl) navEl.classList.remove('is-app-entering');
+        }, 900);
+      }
+
+      setTimeout(() => {
+        splash.classList.add('is-gone');
+        splash.setAttribute('hidden', 'hidden');
+      }, 600);
+    };
+
+    splash.addEventListener('click', () => {
+      if (nowTs() - startTime >= 500) {
+        triggerDismiss();
+      }
+    });
+
+    maxTimer = setTimeout(triggerDismiss, maxDuration);
+
+    welcomeSplashController = {
+      markBootReady() {
+        if (bootReady || dismissed) return;
+        bootReady = true;
+        const elapsed = nowTs() - startTime;
+        const remaining = Math.max(0, minDuration - elapsed);
+        if (remaining <= 16) {
+          triggerDismiss();
+        } else {
+          exitTimer = setTimeout(triggerDismiss, remaining);
+        }
+      }
+    };
+  }
+
+  function notifyAppBootReady() {
+    if (welcomeSplashController) {
+      welcomeSplashController.markBootReady();
+    }
+  }
+
   // Khởi tạo & Kiểm tra đăng nhập
   async function init() {
+    setupAppWelcomeSplash();
     applyUserRoleUI();
     setupDisableLongPressCopy();
     setupDisablePinchAndDoubleTapZoom();
@@ -1006,12 +1077,15 @@
         applyUserRoleUI();
         showAppView();
         initMotivationSection();
+        notifyAppBootReady();
         await onAuthenticatedBoot();
       } else {
         showLoginView();
       }
     } catch (e) {
       showLoginView();
+    } finally {
+      notifyAppBootReady();
     }
   }
 

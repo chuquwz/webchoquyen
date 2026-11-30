@@ -87,8 +87,7 @@
   --lux-orb-amber: radial-gradient(circle at 50% 50%, rgba(142, 98, 30, 0.15) 0%, rgba(142, 98, 30, 0.06) 42%, rgba(142, 98, 30, 0) 66%);
   --lux-orb-champagne: radial-gradient(circle at 50% 50%, rgba(186, 148, 68, 0.14) 0%, rgba(154, 118, 46, 0.06) 44%, rgba(154, 118, 46, 0) 68%);
   --lux-sweep: linear-gradient(118deg, rgba(255, 248, 228, 0) 28%, rgba(184, 144, 58, 0.14) 46%, rgba(255, 252, 236, 0.38) 50%, rgba(156, 118, 42, 0.12) 55%, rgba(255, 248, 228, 0) 72%);
-  --lux-stripes-opacity: 0.065;
-  --lux-crest-color: rgba(28, 24, 16, 0.08);
+  --lux-art-opacity: 0.24;
   --lux-mote-bg: radial-gradient(circle, rgba(196, 152, 54, 0.92) 0%, rgba(162, 120, 38, 0.48) 45%, rgba(162, 120, 38, 0) 76%);
   --lux-mote-glow: 0 0 8px rgba(176, 134, 48, 0.36);
   --lux-mote-opacity: 0.56;
@@ -169,6 +168,7 @@ html[data-theme="dark"] {
   --lux-orb-amber: radial-gradient(circle at 50% 50%, rgba(142, 96, 24, 0.20) 0%, rgba(96, 64, 14, 0.08) 42%, rgba(96, 64, 14, 0) 66%);
   --lux-orb-champagne: radial-gradient(circle at 50% 50%, rgba(196, 156, 70, 0.16) 0%, rgba(138, 102, 34, 0.07) 44%, rgba(138, 102, 34, 0) 68%);
   --lux-sweep: linear-gradient(118deg, rgba(176, 134, 48, 0) 30%, rgba(184, 142, 54, 0.10) 46%, rgba(226, 194, 118, 0.15) 50%, rgba(148, 108, 34, 0.08) 55%, rgba(176, 134, 48, 0) 70%);
+  --lux-art-opacity: 0.78;
   --lux-mote-bg: radial-gradient(circle, rgba(232, 202, 128, 0.95) 0%, rgba(182, 140, 52, 0.62) 45%, rgba(154, 114, 34, 0) 76%);
   --lux-mote-glow: 0 0 10px rgba(184, 142, 54, 0.52);
   --lux-mote-opacity: 0.72;
@@ -258,28 +258,40 @@ body::before {
   background: var(--lux-orb-champagne);
 }
 
-/* Tranh Hổ Cổ Trung Hoa (Sơn mài đen mạ vàng cổ ở Dark / Thủy mặc trên giấy tuyên ở Light) */
+/* Tranh Hổ Cổ Trung Hoa luân phiên 3 bức (Sơn mài đen mạ vàng cổ ở Dark / Thủy mặc trên giấy tuyên ở Light) */
 .luxury-tiger-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: 50% 22%;
   pointer-events: none;
   user-select: none;
   filter: invert(1) sepia(0.32) contrast(1.12);
   mix-blend-mode: multiply;
-  opacity: 0.24;
+  opacity: 0;
   transform: translate3d(0, 0, 0) scale(1.02);
   -webkit-mask-image: radial-gradient(108% 92% at 50% 36%, #000000 58%, rgba(0, 0, 0, 0.28) 90%, rgba(0, 0, 0, 0) 100%);
   mask-image: radial-gradient(108% 92% at 50% 36%, #000000 58%, rgba(0, 0, 0, 0.28) 90%, rgba(0, 0, 0, 0) 100%);
 }
 
+.luxury-tiger-art--1 {
+  opacity: var(--lux-art-opacity);
+  object-position: 50% 22%;
+}
+
+.luxury-tiger-art--2 {
+  object-position: 50% 24%;
+}
+
+.luxury-tiger-art--3 {
+  object-position: 50% 42%;
+}
+
 html[data-theme="dark"] .luxury-tiger-art {
   filter: contrast(1.12) brightness(1.05);
   mix-blend-mode: screen;
-  opacity: 0.76;
 }
 
 .luxury-silk-sweep {
@@ -333,9 +345,19 @@ html[data-theme="dark"] .luxury-tiger-art {
     animation: luxOrbChampagne 21s ease-in-out infinite alternate;
   }
 
-  .luxury-tiger-art {
-    will-change: transform;
-    animation: luxTigerBreath 20s ease-in-out infinite alternate;
+  .luxury-tiger-art--1 {
+    will-change: transform, opacity;
+    animation: luxTigerGallery 42s ease-in-out -6s infinite;
+  }
+
+  .luxury-tiger-art--2 {
+    will-change: transform, opacity;
+    animation: luxTigerGallery 42s ease-in-out -34s infinite;
+  }
+
+  .luxury-tiger-art--3 {
+    will-change: transform, opacity;
+    animation: luxTigerGallery 42s ease-in-out -20s infinite;
   }
 
   .luxury-silk-sweep {
@@ -394,15 +416,24 @@ html[data-theme="dark"] .luxury-tiger-art {
     }
   }
 
-  @keyframes luxTigerBreath {
+  @keyframes luxTigerGallery {
     0% {
-      transform: translate3d(0, 0, 0) scale(1.02);
+      opacity: 0;
+      transform: translate3d(0, 1.5%, 0) scale(1.02);
     }
-    50% {
-      transform: translate3d(0, -1.2%, 0) scale(1.06);
+    7% {
+      opacity: var(--lux-art-opacity);
+    }
+    33.33% {
+      opacity: var(--lux-art-opacity);
+    }
+    40.33% {
+      opacity: 0;
+      transform: translate3d(0, -1.8%, 0) scale(1.07);
     }
     100% {
-      transform: translate3d(0, 0.8%, 0) scale(1.03);
+      opacity: 0;
+      transform: translate3d(0, -1.8%, 0) scale(1.07);
     }
   }
 
@@ -453,6 +484,394 @@ html[data-theme="dark"] .luxury-tiger-art {
 @media (max-width: 600px) {
   .device-phone-frame {
     background: transparent;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1b. Imperial Tiger Welcome Intro & Staggered App Entrance
+   -------------------------------------------------------------------------- */
+.app-welcome-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, #13100A 0%, #060605 56%, #020202 100%);
+  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), filter 0.58s ease;
+  cursor: pointer;
+}
+
+.app-welcome-splash.is-exiting {
+  opacity: 0;
+  transform: scale(1.045);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.app-welcome-splash.is-gone {
+  display: none;
+}
+
+.welcome-aura {
+  position: absolute;
+  width: 78vmin;
+  height: 78vmin;
+  max-width: 440px;
+  max-height: 440px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(196, 154, 62, 0.30) 0%, rgba(154, 114, 34, 0.12) 45%, rgba(0, 0, 0, 0) 72%);
+}
+
+.welcome-silk-beam {
+  position: absolute;
+  inset: -35% -55%;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(212, 175, 55, 0) 34%, rgba(212, 175, 55, 0.14) 47%, rgba(255, 244, 200, 0.24) 50%, rgba(184, 142, 54, 0.12) 53%, rgba(212, 175, 55, 0) 66%);
+  opacity: 0;
+}
+
+.welcome-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.welcome-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 204, 0.98) 0%, rgba(212, 172, 74, 0.65) 48%, rgba(184, 142, 54, 0) 78%);
+  box-shadow: 0 0 10px rgba(212, 172, 74, 0.6);
+  opacity: 0;
+}
+
+.welcome-spark--1 { left: 22%; top: 58%; width: 7px; height: 7px; }
+.welcome-spark--2 { left: 76%; top: 52%; width: 6px; height: 6px; }
+.welcome-spark--3 { left: 32%; top: 34%; width: 5px; height: 5px; }
+.welcome-spark--4 { left: 68%; top: 32%; width: 8px; height: 8px; }
+.welcome-spark--5 { left: 18%; top: 42%; width: 4px; height: 4px; }
+.welcome-spark--6 { left: 82%; top: 40%; width: 5px; height: 5px; }
+.welcome-spark--7 { left: 40%; top: 68%; width: 6px; height: 6px; }
+.welcome-spark--8 { left: 60%; top: 66%; width: 5px; height: 5px; }
+
+.welcome-stage {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 340px;
+  width: 100%;
+}
+
+.welcome-medallion-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-ring--outer {
+  inset: -12px;
+  border: 1px solid rgba(196, 158, 76, 0.34);
+  border-top-color: rgba(232, 202, 128, 0.82);
+}
+
+.welcome-ring--inner {
+  inset: -4px;
+  border: 1px dashed rgba(188, 150, 72, 0.42);
+}
+
+.welcome-medallion {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 178, 102, 0.68);
+  background: #030303;
+  box-shadow:
+    0 0 40px rgba(184, 142, 54, 0.28),
+    0 14px 34px rgba(0, 0, 0, 0.85),
+    inset 0 0 18px rgba(196, 158, 76, 0.18);
+}
+
+.welcome-tiger-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.12) brightness(1.06);
+}
+
+.welcome-glint {
+  position: absolute;
+  inset: -25% -60%;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 246, 208, 0.45) 50%, rgba(255, 255, 255, 0) 62%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #C9A654;
+  margin-bottom: 10px;
+}
+
+.welcome-brand-title {
+  font-family: 'Playfair Display', var(--font-family);
+  font-size: clamp(32px, 9vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  margin: 0 0 10px;
+  background: linear-gradient(120deg, #B89342 0%, #F4DFA0 42%, #C9A452 62%, #FFF3C8 84%, #A68234 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.welcome-greeting-line {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #D4CBB8;
+  margin: 0 auto 18px;
+  max-width: 280px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.welcome-gold-line {
+  display: block;
+  width: 120px;
+  height: 2px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(184, 146, 68, 0) 0%, #D8B870 50%, rgba(184, 146, 68, 0) 100%);
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-aura {
+    animation: welcomeAuraPulse 2.8s ease-in-out infinite alternate;
+  }
+
+  .welcome-silk-beam {
+    animation: welcomeBeamSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+
+  .welcome-medallion-wrap {
+    animation: welcomeMedallionEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .welcome-ring--outer {
+    animation: welcomeSpinCW 14s linear infinite;
+  }
+
+  .welcome-ring--inner {
+    animation: welcomeSpinCCW 18s linear infinite;
+  }
+
+  .welcome-glint {
+    animation: welcomeGlintSweep 2.2s ease-in-out 0.45s both;
+  }
+
+  .welcome-eyebrow {
+    animation: welcomeTextReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+
+  .welcome-brand-title {
+    animation:
+      welcomeTextReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both,
+      welcomeGoldShimmer 2.4s ease-in-out 0.65s both;
+  }
+
+  .welcome-greeting-line {
+    animation: welcomeTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+  }
+
+  .welcome-gold-line {
+    animation: welcomeLineExpand 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+
+  .welcome-spark--1 { animation: welcomeSparkFloat 2.4s ease-out 0.15s infinite; }
+  .welcome-spark--2 { animation: welcomeSparkFloat 2.7s ease-out 0.45s infinite; }
+  .welcome-spark--3 { animation: welcomeSparkFloat 2.2s ease-out 0.75s infinite; }
+  .welcome-spark--4 { animation: welcomeSparkFloat 2.8s ease-out 0.25s infinite; }
+  .welcome-spark--5 { animation: welcomeSparkFloat 2.5s ease-out 0.95s infinite; }
+  .welcome-spark--6 { animation: welcomeSparkFloat 2.3s ease-out 0.55s infinite; }
+  .welcome-spark--7 { animation: welcomeSparkFloat 2.6s ease-out 0.35s infinite; }
+  .welcome-spark--8 { animation: welcomeSparkFloat 2.9s ease-out 0.85s infinite; }
+
+  @keyframes welcomeAuraPulse {
+    0% {
+      transform: scale(0.88);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.14);
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes welcomeBeamSweep {
+    0% {
+      transform: translate3d(-36%, -12%, 0);
+      opacity: 0;
+    }
+    30% {
+      opacity: 0.95;
+    }
+    100% {
+      transform: translate3d(38%, 12%, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes welcomeMedallionEnter {
+    0% {
+      opacity: 0;
+      transform: scale(0.76) translate3d(0, 14px, 0);
+      filter: blur(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes welcomeSpinCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes welcomeSpinCCW {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  @keyframes welcomeGlintSweep {
+    0% {
+      transform: translate3d(-85%, 0, 0);
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.9;
+    }
+    65% {
+      transform: translate3d(85%, 0, 0);
+      opacity: 0;
+    }
+    100% {
+      transform: translate3d(85%, 0, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes welcomeTextReveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes welcomeGoldShimmer {
+    0% {
+      background-position: 100% 0%;
+    }
+    100% {
+      background-position: 0% 0%;
+    }
+  }
+
+  @keyframes welcomeLineExpand {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.92;
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes welcomeSparkFloat {
+    0% {
+      transform: translate3d(0, 18px, 0) scale(0.7);
+      opacity: 0;
+    }
+    30% {
+      opacity: 0.92;
+    }
+    100% {
+      transform: translate3d(10px, -46px, 0) scale(1.15);
+      opacity: 0;
+    }
+  }
+
+  .app-content-area.is-app-entering .tab-pane.active > *:nth-child(1) {
+    animation: appBlockReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  }
+
+  .app-content-area.is-app-entering .tab-pane.active > *:nth-child(2) {
+    animation: appBlockReveal 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  }
+
+  .app-content-area.is-app-entering .tab-pane.active > *:nth-child(3) {
+    animation: appBlockReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  }
+
+  .app-content-area.is-app-entering .tab-pane.active > *:nth-child(4) {
+    animation: appBlockReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+  }
+
+  .mockup-bottom-nav.is-app-entering {
+    animation: appNavReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  }
+
+  @keyframes appBlockReveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes appNavReveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
   }
 }
 
@@ -747,7 +1166,19 @@ html[data-theme="dark"] .mockup-bottom-nav.has-lens .nav-pill-btn.active .nav-ic
 html[data-theme="dark"] .hero-tiger-artwork {
   filter: contrast(1.14) brightness(1.06);
   mix-blend-mode: screen;
-  opacity: 0.52;
+  opacity: 0.56;
+}
+
+.hero-tiger-artwork--1 {
+  object-position: 42% 38%;
+}
+
+.hero-tiger-artwork--2 {
+  object-position: 62% 28%;
+}
+
+.hero-tiger-artwork--3 {
+  object-position: 56% 74%;
 }
 
 .tiger-seal-img {
@@ -1465,8 +1896,43 @@ html.lg-refract-ok .login-container {
     will-change: auto;
   }
 
+  .luxury-tiger-art--1 {
+    opacity: var(--lux-art-opacity);
+  }
+
+  .luxury-tiger-art--2,
+  .luxury-tiger-art--3,
   .luxury-silk-sweep,
-  .luxury-motes {
+  .luxury-motes,
+  .welcome-sparks,
+  .welcome-silk-beam {
     display: none;
+  }
+
+  .app-welcome-splash {
+    transition: opacity 0.25s ease;
+  }
+
+  .app-welcome-splash.is-exiting {
+    transform: none;
+    filter: none;
+  }
+
+  .welcome-aura,
+  .welcome-medallion-wrap,
+  .welcome-ring,
+  .welcome-glint,
+  .welcome-eyebrow,
+  .welcome-brand-title,
+  .welcome-greeting-line,
+  .welcome-gold-line {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .welcome-brand-title {
+    background: none;
+    color: #DFC078;
   }
 }
