@@ -54,8 +54,8 @@
       } catch (_) { }
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=126">
-  <link rel="stylesheet" href="/liquid-glass.css?v=126">
+  <link rel="stylesheet" href="/style.css?v=127">
+  <link rel="stylesheet" href="/liquid-glass.css?v=127">
 </head>
 
 <body>
@@ -110,45 +110,14 @@
         <feBlend in="chanR" in2="chanG" mode="screen" result="rg" />
         <feBlend in="rg" in2="chanB" mode="screen" />
       </filter>
-      <!-- Biểu tượng Hổ Vương hình học sắc nét dùng chung cho nền, con dấu & thẻ chủ đạo -->
-      <symbol id="tiger-crest-emblem" viewBox="0 0 200 200">
-        <!-- Outer sculpted royal tiger silhouette & ears -->
-        <path d="M100 18 L128 24 L152 14 L164 40 L178 66 L170 102 L182 124 L158 148 L138 168 L100 188 L62 168 L42 148 L18 124 L30 102 L22 66 L36 40 L48 14 L72 24 Z"
-          fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" />
-        <!-- Inner ear facets -->
-        <path d="M51 24 L62 39 L44 45 Z M149 24 L138 39 L156 45 Z" fill="currentColor" fill-opacity="0.32" />
-        <!-- Iconic "Vương" (王) royal forehead tiger markings -->
-        <path d="M76 42 H124 M82 54 H118 M88 66 H112 M100 38 V72"
-          fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
-        <!-- Sculpted brow ridges -->
-        <path d="M40 74 L76 82 L90 94 M160 74 L124 82 L110 94"
-          fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-        <!-- Piercing slanted tiger eyes -->
-        <path d="M52 88 L81 94 L68 103 Z M148 88 L119 94 L132 103 Z" fill="currentColor" />
-        <!-- Temple & cheek tiger stripes -->
-        <path d="M30 88 L52 96 M28 106 L56 112 M36 126 L62 124 M170 88 L148 96 M172 106 L144 112 M164 126 L138 124"
-          fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity="0.82" />
-        <!-- Nasal bridge & nose -->
-        <path d="M90 96 L85 124 L100 134 L115 124 L110 96"
-          fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" />
-        <path d="M87 124 H113 L100 138 Z" fill="currentColor" fill-opacity="0.88" />
-        <!-- Muzzle, whiskers & sovereign chin -->
-        <path d="M100 138 V152 M72 146 Q86 160 100 152 Q114 160 128 146"
-          fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-        <path d="M70 162 L100 176 L130 162"
-          fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
-      </symbol>
     </defs>
   </svg>
-  <!-- Nền động Hắc Kim Hổ Vương: Đen Obsidian, Vằn Hổ & Vàng 24K -->
+  <!-- Nền động Tranh Hổ Cổ Trung Hoa: Hắc Kim Sơn Mài & Vàng Cổ -->
   <div class="luxury-bg-canvas" aria-hidden="true">
     <span class="luxury-orb luxury-orb--imperial"></span>
     <span class="luxury-orb luxury-orb--amber"></span>
     <span class="luxury-orb luxury-orb--champagne"></span>
-    <span class="luxury-tiger-stripes"></span>
-    <svg class="luxury-tiger-crest" viewBox="0 0 200 200" aria-hidden="true">
-      <use href="#tiger-crest-emblem"></use>
-    </svg>
+    <img class="luxury-tiger-art" src="/assets/imperial-tiger-bg.jpg?v=127" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
     <span class="luxury-silk-sweep"></span>
     <div class="luxury-motes">
       <span class="luxury-mote luxury-mote--1"></span>
@@ -177,7 +146,7 @@
             <img src="/icons/icon-192.png?v=31" alt="Logo Phùng Văn Quyền" class="app-face-logo">
           </div>
           <div class="tiger-royal-seal" aria-hidden="true">
-            <svg viewBox="0 0 200 200" width="16" height="16"><use href="#tiger-crest-emblem"></use></svg>
+            <img class="tiger-seal-img" src="/assets/imperial-tiger-crest.jpg?v=127" alt="" aria-hidden="true" width="22" height="22">
             <span>BẢN LĨNH HỔ VƯƠNG</span>
           </div>
           <h1 class="login-heading">Chào mừng trở lại!</h1>
@@ -259,7 +228,7 @@
                 <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#CCA95C" />
               </svg>
             </span>
-            <svg class="hero-tiger-watermark" viewBox="0 0 200 200" aria-hidden="true"><use href="#tiger-crest-emblem"></use></svg>
+            <img class="hero-tiger-artwork" src="/assets/imperial-tiger-crest.jpg?v=127" alt="" aria-hidden="true" decoding="async">
 
             <div class="daily-score-info">
               <div class="score-title-row">
@@ -1011,7 +980,7 @@
 
           <!-- Thẻ Tổng Kết Ngày & Tháng Tự Động (Bố cục chuẩn App Ngân Hàng - Cố định kết cấu) -->
           <div class="work-summary-hero-card" role="region" aria-label="Tổng kết doanh thu và chi tiêu">
-            <svg class="hero-tiger-watermark" viewBox="0 0 200 200" aria-hidden="true"><use href="#tiger-crest-emblem"></use></svg>
+            <img class="hero-tiger-artwork" src="/assets/imperial-tiger-crest.jpg?v=127" alt="" aria-hidden="true" decoding="async">
             <!-- Hàng 0: Chuyển nhanh chế độ xem Theo Ngày / Cả Tháng + Tổng khách đang nợ -->
             <div class="work-hero-scope-bar">
               <div class="work-hero-scope-toggle" role="group" aria-label="Chế độ xem tổng kết">
@@ -1164,7 +1133,7 @@
 
           <!-- Thẻ Tổng Kết Khoản Nợ -->
           <div class="work-summary-hero-card debt-personal-hero" role="region" aria-label="Tổng hợp khoản nợ của Quyền">
-            <svg class="hero-tiger-watermark" viewBox="0 0 200 200" aria-hidden="true"><use href="#tiger-crest-emblem"></use></svg>
+            <img class="hero-tiger-artwork" src="/assets/imperial-tiger-crest.jpg?v=127" alt="" aria-hidden="true" decoding="async">
             <div class="work-bank-header-row">
               <span class="work-summary-eyebrow">Còn phải trả</span>
             </div>
@@ -2272,7 +2241,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=126"></script>
+  <script src="/app.js?v=127"></script>
 </body>
 
 </html>

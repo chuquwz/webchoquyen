@@ -103,11 +103,11 @@ html[data-theme="dark"] {
     radial-gradient(68% 42% at 46% 98%, rgba(158, 118, 38, 0.10) 0%, rgba(158, 118, 38, 0) 62%),
     linear-gradient(160deg, #020202 0%, #070605 50%, #040403 100%);
 
-  --lg-chrome: rgba(7, 7, 6, 0.82);
-  --lg-surface: rgba(9, 9, 8, 0.78);
-  --lg-surface-list: rgba(11, 11, 10, 0.88);
-  --lg-surface-strong: rgba(16, 15, 13, 0.86);
-  --lg-sheet: rgba(8, 8, 7, 0.90);
+  --lg-chrome: rgba(6, 6, 5, 0.74);
+  --lg-surface: rgba(6, 6, 5, 0.64);
+  --lg-surface-list: rgba(8, 8, 7, 0.78);
+  --lg-surface-strong: rgba(14, 13, 11, 0.80);
+  --lg-sheet: rgba(7, 7, 6, 0.88);
   --lg-field: rgba(11, 11, 9, 0.86);
 
   --lg-border: rgba(188, 152, 74, 0.22);
@@ -115,8 +115,8 @@ html[data-theme="dark"] {
   --lg-control-border: rgba(188, 152, 74, 0.28);
   --lg-field-border: rgba(188, 152, 74, 0.36);
 
-  --lg-blur-chrome: blur(22px) saturate(165%) brightness(1.04);
-  --lg-blur-card: blur(18px) saturate(155%) brightness(1.02);
+  --lg-blur-chrome: blur(16px) saturate(155%) brightness(1.03);
+  --lg-blur-card: blur(10px) saturate(145%) brightness(1.02);
   --lg-blur-list: blur(10px) saturate(145%);
   --lg-blur-sheet: blur(30px) saturate(170%) brightness(1.03);
 
@@ -162,19 +162,17 @@ html[data-theme="dark"] {
   --bg-desktop-canvas: #030303;
   --text-main: #F5F2EB;
   --text-sub: #CCC4B4;
-  --text-muted: #A89E8A;
+  --text-muted: #BDB39E;
 
-  --lg-frame-veil: rgba(2, 2, 2, 0.24);
+  --lg-frame-veil: rgba(2, 2, 2, 0.14);
   --lux-orb-imperial: radial-gradient(circle at 50% 50%, rgba(176, 134, 48, 0.24) 0%, rgba(132, 96, 28, 0.10) 42%, rgba(132, 96, 28, 0) 68%);
   --lux-orb-amber: radial-gradient(circle at 50% 50%, rgba(142, 96, 24, 0.20) 0%, rgba(96, 64, 14, 0.08) 42%, rgba(96, 64, 14, 0) 66%);
   --lux-orb-champagne: radial-gradient(circle at 50% 50%, rgba(196, 156, 70, 0.16) 0%, rgba(138, 102, 34, 0.07) 44%, rgba(138, 102, 34, 0) 68%);
   --lux-sweep: linear-gradient(118deg, rgba(176, 134, 48, 0) 30%, rgba(184, 142, 54, 0.10) 46%, rgba(226, 194, 118, 0.15) 50%, rgba(148, 108, 34, 0.08) 55%, rgba(176, 134, 48, 0) 70%);
-  --lux-stripes-opacity: 0.09;
-  --lux-crest-color: rgba(188, 150, 72, 0.12);
   --lux-mote-bg: radial-gradient(circle, rgba(232, 202, 128, 0.95) 0%, rgba(182, 140, 52, 0.62) 45%, rgba(154, 114, 34, 0) 76%);
   --lux-mote-glow: 0 0 10px rgba(184, 142, 54, 0.52);
   --lux-mote-opacity: 0.72;
-  --lux-vignette: radial-gradient(120% 105% at 50% 42%, rgba(3, 3, 3, 0) 34%, rgba(0, 0, 0, 0.78) 100%);
+  --lux-vignette: radial-gradient(125% 110% at 50% 34%, rgba(3, 3, 3, 0) 44%, rgba(0, 0, 0, 0.72) 100%);
 }
 
 /* --------------------------------------------------------------------------
@@ -260,28 +258,28 @@ body::before {
   background: var(--lux-orb-champagne);
 }
 
-/* Họa tiết vằn hổ uy quyền bằng vàng cổ mờ dọc hai rìa */
-.luxury-tiger-stripes {
+/* Tranh Hổ Cổ Trung Hoa (Sơn mài đen mạ vàng cổ ở Dark / Thủy mặc trên giấy tuyên ở Light) */
+.luxury-tiger-art {
   position: absolute;
-  inset: -40px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
   pointer-events: none;
-  opacity: var(--lux-stripes-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cpath d='M-10 34 Q 44 10 92 40 T 192 26 T 240 44' fill='none' stroke='%23A88434' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M-15 86 Q 38 112 96 82 T 196 98 T 240 80' fill='none' stroke='%23A88434' stroke-width='6' stroke-linecap='round' opacity='0.78'/%3E%3Cpath d='M-10 144 Q 52 118 112 150 T 212 134 T 245 152' fill='none' stroke='%23A88434' stroke-width='11' stroke-linecap='round' opacity='0.9'/%3E%3Cpath d='M-12 198 Q 42 222 104 190 T 204 206 T 242 188' fill='none' stroke='%23A88434' stroke-width='7' stroke-linecap='round' opacity='0.72'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-  -webkit-mask-image: radial-gradient(96% 82% at 50% 46%, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.88) 72%, #000000 100%);
-  mask-image: radial-gradient(96% 82% at 50% 46%, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.88) 72%, #000000 100%);
+  user-select: none;
+  filter: invert(1) sepia(0.32) contrast(1.12);
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+  transform: translate3d(0, 0, 0) scale(1.02);
+  -webkit-mask-image: radial-gradient(108% 92% at 50% 36%, #000000 58%, rgba(0, 0, 0, 0.28) 90%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(108% 92% at 50% 36%, #000000 58%, rgba(0, 0, 0, 0.28) 90%, rgba(0, 0, 0, 0) 100%);
 }
 
-/* Ấn ký Hổ Vương trung tâm tỏa khí chất quyền lực */
-.luxury-tiger-crest {
-  position: absolute;
-  top: 14%;
-  left: 50%;
-  width: min(82vw, 340px);
-  height: auto;
-  color: var(--lux-crest-color);
-  transform: translate3d(-50%, 0, 0);
-  pointer-events: none;
+html[data-theme="dark"] .luxury-tiger-art {
+  filter: contrast(1.12) brightness(1.05);
+  mix-blend-mode: screen;
+  opacity: 0.76;
 }
 
 .luxury-silk-sweep {
@@ -335,9 +333,9 @@ body::before {
     animation: luxOrbChampagne 21s ease-in-out infinite alternate;
   }
 
-  .luxury-tiger-crest {
-    will-change: transform, opacity;
-    animation: luxTigerBreath 18s ease-in-out infinite alternate;
+  .luxury-tiger-art {
+    will-change: transform;
+    animation: luxTigerBreath 20s ease-in-out infinite alternate;
   }
 
   .luxury-silk-sweep {
@@ -398,16 +396,13 @@ body::before {
 
   @keyframes luxTigerBreath {
     0% {
-      transform: translate3d(-50%, 0, 0) scale(1);
-      opacity: 0.78;
+      transform: translate3d(0, 0, 0) scale(1.02);
     }
     50% {
-      transform: translate3d(-50%, -6px, 0) scale(1.035);
-      opacity: 1;
+      transform: translate3d(0, -1.2%, 0) scale(1.06);
     }
     100% {
-      transform: translate3d(-50%, 4px, 0) scale(0.985);
-      opacity: 0.84;
+      transform: translate3d(0, 0.8%, 0) scale(1.03);
     }
   }
 
@@ -726,25 +721,42 @@ html[data-theme="dark"] .mockup-bottom-nav.has-lens .nav-pill-btn.active .nav-ic
   overflow: hidden;
 }
 
-.daily-score-card > *:not(.card-theme-bg):not(.hero-tiger-watermark),
-.work-summary-hero-card > *:not(.hero-tiger-watermark) {
+.daily-score-card > *:not(.card-theme-bg):not(.hero-tiger-artwork),
+.work-summary-hero-card > *:not(.hero-tiger-artwork) {
   position: relative;
   z-index: 1;
 }
 
-.hero-tiger-watermark {
+.hero-tiger-artwork {
   position: absolute;
-  right: -12px;
-  bottom: -14px;
-  width: 128px;
-  height: 128px;
-  color: rgba(154, 118, 42, 0.10);
+  right: -14px;
+  top: 50%;
+  width: 176px;
+  height: 176px;
+  object-fit: cover;
+  transform: translate3d(0, -50%, 0);
   pointer-events: none;
   z-index: 0;
+  filter: invert(1) sepia(0.32) contrast(1.15);
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+  -webkit-mask-image: linear-gradient(to left, #000000 42%, rgba(0, 0, 0, 0.45) 72%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to left, #000000 42%, rgba(0, 0, 0, 0.45) 72%, rgba(0, 0, 0, 0) 100%);
 }
 
-html[data-theme="dark"] .hero-tiger-watermark {
-  color: rgba(184, 146, 68, 0.09);
+html[data-theme="dark"] .hero-tiger-artwork {
+  filter: contrast(1.14) brightness(1.06);
+  mix-blend-mode: screen;
+  opacity: 0.52;
+}
+
+.tiger-seal-img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(196, 158, 76, 0.65);
+  flex-shrink: 0;
 }
 
 .tiger-royal-seal {
@@ -1419,7 +1431,12 @@ html.lg-refract-ok .login-container {
   }
 
   .luxury-bg-canvas {
-    opacity: 0.32;
+    opacity: 0.25;
+  }
+
+  .hero-tiger-artwork,
+  html[data-theme="dark"] .hero-tiger-artwork {
+    opacity: 0.15;
   }
 
   .mockup-bottom-nav::before,
@@ -1441,7 +1458,7 @@ html.lg-refract-ok .login-container {
   }
 
   .luxury-orb,
-  .luxury-tiger-crest,
+  .luxury-tiger-art,
   .luxury-silk-sweep,
   .luxury-mote {
     animation: none !important;
