@@ -234,6 +234,16 @@
     return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   }
 
+  function syncThemeTigerAssets(resolved) {
+    const attr = resolved === 'dark' ? 'data-src-dark' : 'data-src-light';
+    document.querySelectorAll('img[data-src-dark][data-src-light]').forEach(img => {
+      const target = img.getAttribute(attr);
+      if (target && img.getAttribute('src') !== target) {
+        img.setAttribute('src', target);
+      }
+    });
+  }
+
   function applyResolvedTheme(resolved, opts = {}) {
     const root = document.documentElement;
     const current = root.getAttribute('data-theme');
@@ -246,6 +256,7 @@
     }
 
     root.setAttribute('data-theme', resolved);
+    syncThemeTigerAssets(resolved);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#030303' : '#ECEAE4');
     const metaApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
@@ -352,7 +363,7 @@
 
   // Đồng bộ đa thiết bị & Hàng đợi offline (Outbox Queue)
   const SYNC_QUEUE_KEY = 'qh_sync_queue_v1';
-  const SYNC_POLL_MS = 8000;
+  const SYNC_POLL_MS = 60000;
   const syncState = {
     healthRev: 0,
     workRev: 0,
@@ -754,17 +765,28 @@
 
   function startSyncWatcher() {
     stopSyncWatcher();
-    if (!syncState.authenticated) return;
-    syncState.pollTimer = setInterval(() => {
-      if (document.visibilityState === 'visible' && syncState.authenticated) {
-        checkRemoteSyncState({ silent: true });
+    if (!syncState.authenticated || document.visibilityState === 'hidden') return;
+    const scheduleNext = () => {
+      if (!syncState.authenticated || document.visibilityState === 'hidden') {
+        syncState.pollTimer = null;
+        return;
       }
-    }, SYNC_POLL_MS);
+      syncState.pollTimer = setTimeout(async () => {
+        syncState.pollTimer = null;
+        if (document.visibilityState === 'visible' && syncState.authenticated) {
+          await checkRemoteSyncState({ silent: true });
+        }
+        if (syncState.authenticated && document.visibilityState === 'visible' && !syncState.pollTimer) {
+          scheduleNext();
+        }
+      }, SYNC_POLL_MS);
+    };
+    scheduleNext();
   }
 
   function stopSyncWatcher() {
     if (syncState.pollTimer) {
-      clearInterval(syncState.pollTimer);
+      clearTimeout(syncState.pollTimer);
       syncState.pollTimer = null;
     }
   }
@@ -776,15 +798,18 @@
       if (!syncState.authenticated) return;
       if (document.visibilityState === 'hidden') return;
       checkRemoteSyncState({ silent: true, force: true });
+      if (!syncState.pollTimer) startSyncWatcher();
     };
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') onWake();
+      else stopSyncWatcher();
     });
     window.addEventListener('focus', onWake);
     window.addEventListener('pageshow', onWake);
     window.addEventListener('online', () => {
       if (!syncState.authenticated) return;
       checkRemoteSyncState({ silent: false, force: true });
+      if (!syncState.pollTimer) startSyncWatcher();
     });
   }
 
@@ -976,9 +1001,94 @@
 
   let welcomeSplashController = null;
 
+  // FX Gate: tạm dừng animation CSS native khi ngoài màn hình, bị che bởi modal/splash hoặc tab ẩn (không dùng rAF loop)
+  const FxGate = (() => {
+    const CARD_SELECTOR = '.daily-score-card, .summary-stat-card, .funds-royal-vault-hero, .fund-goal-card';
+    const observed = typeof WeakSet === 'function' ? new WeakSet() : null;
+    let io = null;
+    let initialized = false;
+
+    function syncOverlayState() {
+      try {
+        const open = Boolean(document.querySelector('.modal-overlay.open, #funds-fab-backdrop.open'));
+        document.documentElement.classList.toggle('fx-modal-open', open);
+      } catch (_) { }
+    }
+
+    function syncVisibilityState() {
+      try {
+        document.documentElement.classList.toggle('fx-hidden', Boolean(document.hidden));
+      } catch (_) { }
+    }
+
+    function setSplashBlocking(blocking) {
+      try {
+        document.documentElement.classList.toggle('fx-splash-blocking', Boolean(blocking));
+      } catch (_) { }
+    }
+
+    function ensureObserver() {
+      if (io || !('IntersectionObserver' in window)) return io;
+      try {
+        io = new IntersectionObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            if (entry && entry.target) {
+              entry.target.classList.toggle('fx-offscreen', !entry.isIntersecting);
+            }
+          }
+        }, { rootMargin: '40px 0px', threshold: 0 });
+      } catch (_) {
+        io = null;
+      }
+      return io;
+    }
+
+    function observeCards(root) {
+      try {
+        const observer = ensureObserver();
+        if (!observer) return;
+        const scope = root && root.querySelectorAll ? root : document;
+        const nodes = scope.querySelectorAll(CARD_SELECTOR);
+        for (let i = 0; i < nodes.length; i++) {
+          const el = nodes[i];
+          if (observed) {
+            if (observed.has(el)) continue;
+            observed.add(el);
+          } else if (el.dataset && el.dataset.fxObserved === '1') {
+            continue;
+          } else if (el.dataset) {
+            el.dataset.fxObserved = '1';
+          }
+          observer.observe(el);
+        }
+      } catch (_) { }
+    }
+
+    function init() {
+      if (initialized) return;
+      initialized = true;
+      try {
+        document.addEventListener('visibilitychange', syncVisibilityState);
+        syncVisibilityState();
+        if (typeof MutationObserver === 'function') {
+          const mo = new MutationObserver(syncOverlayState);
+          document.querySelectorAll('.modal-overlay, #funds-fab-backdrop').forEach((node) => {
+            mo.observe(node, { attributes: true, attributeFilter: ['class'] });
+          });
+        }
+        syncOverlayState();
+        observeCards(document);
+      } catch (_) { }
+    }
+
+    return { init, observeCards, syncOverlayState, syncVisibilityState, setSplashBlocking };
+  })();
+
   function setupAppWelcomeSplash() {
     const splash = document.getElementById('app-welcome-splash');
     if (!splash) return;
+    FxGate.setSplashBlocking(true);
 
     const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
     const minDuration = prefersReducedMotion() ? 650 : 2150;
@@ -997,6 +1107,7 @@
       if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
 
       splash.classList.add('is-exiting');
+      FxGate.setSplashBlocking(false);
 
       const appEl = document.getElementById('app-view');
       const navEl = document.getElementById('app-bottom-nav');
@@ -1047,6 +1158,7 @@
   // Khởi tạo & Kiểm tra đăng nhập
   async function init() {
     setupAppWelcomeSplash();
+    FxGate.init();
     applyUserRoleUI();
     setupDisableLongPressCopy();
     setupDisablePinchAndDoubleTapZoom();
@@ -1498,6 +1610,7 @@
       direction: dir,
       focusNavBtn: Boolean(opts && opts.focusNavBtn)
     });
+    FxGate.observeCards(document.getElementById('tab-' + tabId));
 
     const scrollContainer = document.querySelector('.app-content-area');
     if (isTabChanged) {
@@ -3817,6 +3930,7 @@
       resetModalSheetState(el);
       el._prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       el.classList.add('open');
+      FxGate.syncOverlayState();
       const firstInput = el.querySelector('input:not([type=hidden]):not([disabled]), button:not(.modal-close):not([disabled])');
       if (firstInput) setTimeout(() => firstInput.focus(), 50);
     }
@@ -3827,6 +3941,7 @@
     if (!el) return;
     resetModalSheetState(el);
     el.classList.remove('open');
+    FxGate.syncOverlayState();
     const prev = el._prevFocus;
     el._prevFocus = null;
     if (prev && prev.isConnected && typeof prev.focus === 'function') {
@@ -3841,6 +3956,7 @@
         else {
           resetModalSheetState(el);
           el.classList.remove('open');
+          FxGate.syncOverlayState();
         }
       }
     });
@@ -8544,6 +8660,9 @@
                 </div>
                 <div class="fund-dial-wrap" aria-label="Tiến độ quỹ ${safeName}: ${f.pctRaw}%">
                   <span class="fund-dial-halo" aria-hidden="true"></span>
+                  <svg class="fund-dial-orbit-svg" viewBox="0 0 88 88" aria-hidden="true">
+                    <circle class="fund-dial-orbit" cx="44" cy="44" r="41" />
+                  </svg>
                   <svg class="fund-dial-svg" viewBox="0 0 88 88" aria-hidden="true">
                     <defs>
                       <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -8551,7 +8670,6 @@
                         <stop offset="100%" stop-color="var(--fund-ring-end, #E5C168)" />
                       </linearGradient>
                     </defs>
-                    <circle class="fund-dial-orbit" cx="44" cy="44" r="41" />
                     <circle class="fund-dial-ticks" cx="44" cy="44" r="38" />
                     <circle class="fund-ring-track" cx="44" cy="44" r="34" />
                     <circle class="fund-ring-fill" cx="44" cy="44" r="34"
@@ -8584,6 +8702,7 @@
     }).join('');
 
     bindFundsLuxuryTilt();
+    FxGate.observeCards(cardsList);
 
     // Hiệu ứng động ăn mừng vừa nạp quỹ (từ vị trí % cũ -> mới + đếm số + sóng xung kích & pháo sao vàng)
     if (hasRecentDepositAnim && anim) {
@@ -8634,6 +8753,7 @@
     if (backdropEl) {
       backdropEl.classList.remove('open');
     }
+    FxGate.syncOverlayState();
     if (fabEl) {
       fabEl.classList.remove('is-open');
       fabEl.setAttribute('aria-expanded', 'false');
@@ -8651,6 +8771,7 @@
     const fabEl = document.getElementById('btn-fab-funds');
     if (!menuEl || !fabEl) return;
     if (backdropEl) backdropEl.classList.add('open');
+    FxGate.syncOverlayState();
     menuEl.hidden = false;
     menuEl.classList.add('open');
     fabEl.classList.add('is-open');

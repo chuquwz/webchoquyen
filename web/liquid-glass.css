@@ -86,7 +86,7 @@
   --lux-orb-imperial: radial-gradient(circle at 50% 50%, rgba(168, 128, 46, 0.18) 0%, rgba(168, 128, 46, 0.08) 42%, rgba(168, 128, 46, 0) 68%);
   --lux-orb-amber: radial-gradient(circle at 50% 50%, rgba(142, 98, 30, 0.15) 0%, rgba(142, 98, 30, 0.06) 42%, rgba(142, 98, 30, 0) 66%);
   --lux-orb-champagne: radial-gradient(circle at 50% 50%, rgba(186, 148, 68, 0.14) 0%, rgba(154, 118, 46, 0.06) 44%, rgba(154, 118, 46, 0) 68%);
-  --lux-sweep: linear-gradient(118deg, rgba(255, 248, 228, 0) 28%, rgba(184, 144, 58, 0.14) 46%, rgba(255, 252, 236, 0.38) 50%, rgba(156, 118, 42, 0.12) 55%, rgba(255, 248, 228, 0) 72%);
+  --lux-sweep: linear-gradient(118deg, rgba(255, 248, 228, 0) 0%, rgba(184, 144, 58, 0.14) 36%, rgba(255, 252, 236, 0.38) 50%, rgba(156, 118, 42, 0.12) 64%, rgba(255, 248, 228, 0) 100%);
   --lux-art-opacity: 0.24;
   --lux-mote-bg: radial-gradient(circle, rgba(196, 152, 54, 0.92) 0%, rgba(162, 120, 38, 0.48) 45%, rgba(162, 120, 38, 0) 76%);
   --lux-mote-glow: 0 0 8px rgba(176, 134, 48, 0.36);
@@ -167,7 +167,7 @@ html[data-theme="dark"] {
   --lux-orb-imperial: radial-gradient(circle at 50% 50%, rgba(176, 134, 48, 0.24) 0%, rgba(132, 96, 28, 0.10) 42%, rgba(132, 96, 28, 0) 68%);
   --lux-orb-amber: radial-gradient(circle at 50% 50%, rgba(142, 96, 24, 0.20) 0%, rgba(96, 64, 14, 0.08) 42%, rgba(96, 64, 14, 0) 66%);
   --lux-orb-champagne: radial-gradient(circle at 50% 50%, rgba(196, 156, 70, 0.16) 0%, rgba(138, 102, 34, 0.07) 44%, rgba(138, 102, 34, 0) 68%);
-  --lux-sweep: linear-gradient(118deg, rgba(176, 134, 48, 0) 30%, rgba(184, 142, 54, 0.10) 46%, rgba(226, 194, 118, 0.15) 50%, rgba(148, 108, 34, 0.08) 55%, rgba(176, 134, 48, 0) 70%);
+  --lux-sweep: linear-gradient(118deg, rgba(176, 134, 48, 0) 0%, rgba(184, 142, 54, 0.10) 36%, rgba(226, 194, 118, 0.15) 50%, rgba(148, 108, 34, 0.08) 64%, rgba(176, 134, 48, 0) 100%);
   --lux-art-opacity: 0.78;
   --lux-mote-bg: radial-gradient(circle, rgba(232, 202, 128, 0.95) 0%, rgba(182, 140, 52, 0.62) 45%, rgba(154, 114, 34, 0) 76%);
   --lux-mote-glow: 0 0 10px rgba(184, 142, 54, 0.52);
@@ -268,7 +268,6 @@ body::before {
   object-position: 50% 22%;
   pointer-events: none;
   user-select: none;
-  filter: invert(1) sepia(0.32) contrast(1.12);
   mix-blend-mode: multiply;
   opacity: 0;
   transform: translate3d(0, 0, 0) scale(1.02);
@@ -290,13 +289,12 @@ body::before {
 }
 
 html[data-theme="dark"] .luxury-tiger-art {
-  filter: contrast(1.12) brightness(1.05);
   mix-blend-mode: screen;
 }
 
 .luxury-silk-sweep {
   position: absolute;
-  inset: -40% -60%;
+  inset: -10% 0%;
   background: var(--lux-sweep);
   opacity: 0.85;
   pointer-events: none;
@@ -419,6 +417,7 @@ html[data-theme="dark"] .luxury-tiger-art {
   @keyframes luxTigerGallery {
     0% {
       opacity: 0;
+      visibility: visible;
       transform: translate3d(0, 1.5%, 0) scale(1.02);
     }
     7% {
@@ -429,28 +428,31 @@ html[data-theme="dark"] .luxury-tiger-art {
     }
     40.33% {
       opacity: 0;
+      visibility: visible;
       transform: translate3d(0, -1.8%, 0) scale(1.07);
     }
+    40.34%,
     100% {
       opacity: 0;
+      visibility: hidden;
       transform: translate3d(0, -1.8%, 0) scale(1.07);
     }
   }
 
   @keyframes luxSilkSweep {
     0% {
-      transform: translate3d(-38%, -12%, 0);
+      transform: translate3d(-92%, -16%, 0);
       opacity: 0;
     }
     25% {
       opacity: 0.96;
     }
     55% {
-      transform: translate3d(14%, 4%, 0);
+      transform: translate3d(28%, 5%, 0);
       opacity: 1;
     }
     100% {
-      transform: translate3d(40%, 12%, 0);
+      transform: translate3d(96%, 16%, 0);
       opacity: 0;
     }
   }
@@ -1156,7 +1158,6 @@ html[data-theme="dark"] .mockup-bottom-nav.has-lens .nav-pill-btn.active .nav-ic
   transform: translate3d(0, -50%, 0);
   pointer-events: none;
   z-index: 0;
-  filter: invert(1) sepia(0.32) contrast(1.15);
   mix-blend-mode: multiply;
   opacity: 0.24;
   -webkit-mask-image: linear-gradient(to left, #000000 42%, rgba(0, 0, 0, 0.45) 72%, rgba(0, 0, 0, 0) 100%);
@@ -1164,7 +1165,6 @@ html[data-theme="dark"] .mockup-bottom-nav.has-lens .nav-pill-btn.active .nav-ic
 }
 
 html[data-theme="dark"] .hero-tiger-artwork {
-  filter: contrast(1.14) brightness(1.06);
   mix-blend-mode: screen;
   opacity: 0.56;
 }
@@ -1428,8 +1428,6 @@ html[data-theme="dark"] .quick-action-tile {
     radial-gradient(110% 65% at 50% 10%, rgba(222, 192, 120, 0.16) 0%, rgba(255, 255, 255, 0) 60%),
     linear-gradient(165deg, #24211A 0%, #0E0D0A 100%);
   color: #DFC078;
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
   border: 1.5px solid rgba(196, 158, 76, 0.52);
   box-shadow:
     0 12px 30px rgba(10, 9, 6, 0.34),
@@ -1444,8 +1442,6 @@ html[data-theme="dark"] .btn-fab-plus {
     radial-gradient(110% 65% at 50% 10%, rgba(255, 246, 214, 0.32) 0%, rgba(255, 255, 255, 0) 60%),
     linear-gradient(165deg, #C29D4C 0%, #A68234 55%, #967229 100%);
   color: #090806;
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
   border: 1.5px solid rgba(226, 194, 118, 0.52);
   box-shadow:
     0 14px 34px rgba(0, 0, 0, 0.72),
@@ -1482,10 +1478,13 @@ html[data-theme="dark"] .btn-giant-meals .giant-meals-icon-box {
 .work-hero-scope-toggle,
 .theme-mode-grid {
   background-color: var(--lg-chrome);
-  -webkit-backdrop-filter: blur(14px) saturate(165%);
-  backdrop-filter: blur(14px) saturate(165%);
   border: 1px solid var(--lg-border);
   box-shadow: var(--lg-specular);
+}
+
+.work-subtab-bar {
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
 }
 
 html[data-theme="dark"] .work-subtab-bar,
@@ -1566,8 +1565,7 @@ html[data-theme="dark"] .btn-chip-tag {
   box-shadow: var(--lg-specular);
 }
 
-.btn-circle-action,
-.hero-time-chip {
+.btn-circle-action {
   -webkit-backdrop-filter: blur(14px) saturate(190%);
   backdrop-filter: blur(14px) saturate(190%);
 }
@@ -1665,7 +1663,6 @@ html.lg-refract-ok .toast {
   backdrop-filter: blur(3px) url(#lg-refract-pill) saturate(215%) brightness(1.08);
 }
 
-html.lg-refract-ok .btn-fab-plus,
 html.lg-refract-ok .btn-circle-action {
   backdrop-filter: blur(2px) url(#lg-refract-orb) saturate(215%) brightness(1.08);
 }
@@ -1907,7 +1904,10 @@ html.lg-refract-ok .login-container {
   .water-wave-layer,
   .water-ripple-ring,
   .water-droplet,
-  .meals-ember {
+  .meals-ember,
+  .weight-sparkle,
+  .score-ecg-svg,
+  .fund-dial-orbit-svg {
     animation: none !important;
     will-change: auto;
   }

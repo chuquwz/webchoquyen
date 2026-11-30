@@ -548,6 +548,7 @@ a:focus-visible,
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  contain: layout style;
   background: linear-gradient(135deg, #FCFCFB 0%, #F4F3F0 100%);
   border-radius: var(--radius-card);
   padding: 22px 24px;
@@ -792,6 +793,7 @@ a:focus-visible,
 
 .summary-stat-card {
   appearance: none;
+  contain: layout style;
   margin: 0;
   color: inherit;
   width: 100%;
@@ -5451,6 +5453,7 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   pointer-events: none;
   overflow: hidden;
   display: block;
+  contain: strict;
 }
 
 /* Luồng ánh lụa kim loại lướt chéo nhẹ trên 5 thẻ */
@@ -5549,14 +5552,44 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   position: absolute;
   right: 2px;
   bottom: 4px;
+  width: 72px;
+  height: 48px;
+  display: block;
   opacity: 0.52;
   z-index: 2;
 }
 
 .water-ripple-ring {
-  transform-box: fill-box;
+  position: absolute;
+  border-radius: 50%;
+  box-sizing: border-box;
   transform-origin: center;
   opacity: 0.45;
+  will-change: transform, opacity;
+}
+
+.water-ripple-ring.ring-1 {
+  left: 32px;
+  top: 25.5px;
+  width: 20px;
+  height: 9px;
+  border: 1.3px solid #A8D4EC;
+}
+
+.water-ripple-ring.ring-2 {
+  left: 23px;
+  top: 21.5px;
+  width: 38px;
+  height: 17px;
+  border: 1.1px solid #7CB6D8;
+}
+
+.water-ripple-ring.ring-3 {
+  left: 15px;
+  top: 18px;
+  width: 54px;
+  height: 24px;
+  border: 0.9px solid #5E98BC;
 }
 
 .water-droplet {
@@ -5625,6 +5658,29 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   display: block;
   width: 68px;
   height: 54px;
+}
+
+.weight-sparkle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.weight-sparkle.sparkle-1 {
+  left: 12.8px;
+  top: 15.8px;
+  width: 4.4px;
+  height: 4.4px;
+  background: #E4A896;
+}
+
+.weight-sparkle.sparkle-2 {
+  left: 53.2px;
+  top: 12.2px;
+  width: 3.6px;
+  height: 3.6px;
+  background: #D8B870;
 }
 
 .weight-needle-svg {
@@ -5800,6 +5856,8 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   z-index: 2;
   opacity: 0.62;
   pointer-events: none;
+  will-change: transform;
+  contain: strict;
 }
 
 .score-ecg-base {
@@ -8619,6 +8677,7 @@ html[data-theme="dark"] .btn-fab-plus {
 
 /* Fund Themes */
 .fund-goal-card {
+  contain: layout style;
   --fund-bg: #F6F5F4;
   --fund-border: #CEBE9B;
   --fund-accent: #78612E;
@@ -8947,13 +9006,22 @@ html[data-theme="dark"] .btn-fab-plus {
   z-index: 1;
 }
 
+.fund-dial-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  transform-origin: center center;
+}
+
 .fund-dial-orbit {
   fill: none;
   stroke: var(--fund-border);
   stroke-width: 1.5;
   stroke-dasharray: 4 6;
   stroke-linecap: round;
-  transform-origin: 44px 44px;
   opacity: 0.78;
 }
 
@@ -9257,7 +9325,8 @@ html[data-theme="dark"] .btn-fab-plus {
     animation: fundVaultSheen 7.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
-  .fund-dial-orbit {
+  .fund-dial-orbit-svg {
+    will-change: transform;
     animation: fundOrbitSpin 24s linear infinite;
   }
 
@@ -9654,6 +9723,7 @@ html[data-theme="dark"] .fund-filter-pill.active {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  contain: layout style;
   aspect-ratio: 85.6 / 53.98;
   display: flex;
   flex-direction: column;
@@ -9683,6 +9753,7 @@ html[data-theme="dark"] .fund-filter-pill.active {
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .royal-guilloche-svg {
@@ -11023,9 +11094,37 @@ html[data-readonly="1"] #tab-today .bento-card {
   contain-intrinsic-size: auto 92px;
 }
 
+html.fx-hidden .luxury-bg-canvas *,
+html.fx-hidden .tab-pane *,
+html.fx-hidden .tab-pane *::before,
+html.fx-hidden .tab-pane *::after,
+html.fx-modal-open .luxury-bg-canvas *,
+html.fx-modal-open .tab-pane *,
+html.fx-modal-open .tab-pane *::before,
+html.fx-modal-open .tab-pane *::after,
+html.fx-splash-blocking .luxury-bg-canvas *,
+html.fx-splash-blocking .tab-pane *,
+html.fx-splash-blocking .tab-pane *::before,
+html.fx-splash-blocking .tab-pane *::after,
+body:has(.modal-overlay.open) .luxury-bg-canvas *,
 body:has(.modal-overlay.open) .tab-pane *,
+body:has(.modal-overlay.open) .tab-pane *::before,
+body:has(.modal-overlay.open) .tab-pane *::after,
+body:has(#funds-fab-backdrop.open) .luxury-bg-canvas *,
+body:has(#funds-fab-backdrop.open) .tab-pane *,
+body:has(#funds-fab-backdrop.open) .tab-pane *::before,
+body:has(#funds-fab-backdrop.open) .tab-pane *::after,
+body:has(.tab-pane.is-swipe-dragging) .luxury-bg-canvas *,
 .tab-pane.is-swipe-dragging *,
-.tab-pane.is-swipe-preview * {
+.tab-pane.is-swipe-dragging *::before,
+.tab-pane.is-swipe-dragging *::after,
+.tab-pane.is-swipe-preview *,
+.tab-pane.is-swipe-preview *::before,
+.tab-pane.is-swipe-preview *::after,
+.fx-offscreen,
+.fx-offscreen *,
+.fx-offscreen *::before,
+.fx-offscreen *::after {
   animation-play-state: paused !important;
 }
 
