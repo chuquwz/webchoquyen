@@ -868,10 +868,117 @@
     });
   }
 
+  function setupDisablePinchAndDoubleTapZoom() {
+    const preventIfCancelable = (e) => {
+      if (e && e.cancelable) e.preventDefault();
+    };
+
+    // Chặn kéo giãn (pinch-to-zoom) trên iOS Safari / PWA (WebKit gesture events)
+    document.addEventListener('gesturestart', preventIfCancelable, { passive: false });
+    document.addEventListener('gesturechange', preventIfCancelable, { passive: false });
+    document.addEventListener('gestureend', preventIfCancelable, { passive: false });
+
+    // Chặn đa chạm phóng to (multi-touch pinch) & bấm 2 lần phóng to (double-tap zoom)
+    const INTERACTIVE_TAP_SELECTOR = 'button, a, input, textarea, select, label, summary, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [contenteditable="true"], [onclick]';
+    const EDITABLE_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
+    let lastTapTime = 0;
+    let lastTapX = 0;
+    let lastTapY = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
+    let multiTouchActive = false;
+
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length > 1) {
+        multiTouchActive = true;
+        preventIfCancelable(e);
+        return;
+      }
+      multiTouchActive = false;
+      touchMoved = false;
+      const t = e.touches && e.touches[0];
+      if (t) {
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+      }
+    }, { passive: false });
+
+    document.addEventListener('touchmove', (e) => {
+      if ((e.touches && e.touches.length > 1) || (typeof e.scale === 'number' && e.scale !== 1)) {
+        multiTouchActive = true;
+        preventIfCancelable(e);
+        return;
+      }
+      if (!touchMoved && e.touches && e.touches.length === 1) {
+        const t = e.touches[0];
+        if (Math.abs(t.clientX - touchStartX) > 10 || Math.abs(t.clientY - touchStartY) > 10) {
+          touchMoved = true;
+        }
+      }
+    }, { passive: false });
+
+    document.addEventListener('touchend', (e) => {
+      if (multiTouchActive) {
+        if (!e.touches || e.touches.length === 0) multiTouchActive = false;
+        lastTapTime = 0;
+        return;
+      }
+      if (touchMoved || (e.touches && e.touches.length > 0)) {
+        lastTapTime = 0;
+        return;
+      }
+
+      const now = Date.now();
+      const t = e.changedTouches && e.changedTouches[0];
+      const x = t ? t.clientX : 0;
+      const y = t ? t.clientY : 0;
+      const isDoubleTap = lastTapTime > 0
+        && (now - lastTapTime) <= 350
+        && Math.abs(x - lastTapX) <= 40
+        && Math.abs(y - lastTapY) <= 40;
+
+      if (isDoubleTap) {
+        const targetEl = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+        const isInteractive = Boolean(targetEl && targetEl.closest && targetEl.closest(INTERACTIVE_TAP_SELECTOR));
+        if (!isInteractive) {
+          preventIfCancelable(e);
+        }
+        lastTapTime = 0;
+        return;
+      }
+
+      lastTapTime = now;
+      lastTapX = x;
+      lastTapY = y;
+    }, { passive: false });
+
+    document.addEventListener('touchcancel', () => {
+      multiTouchActive = false;
+      touchMoved = false;
+      lastTapTime = 0;
+    }, { passive: true });
+
+    document.addEventListener('dblclick', (e) => {
+      const targetEl = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+      const isEditable = Boolean(targetEl && targetEl.closest && targetEl.closest(EDITABLE_SELECTOR));
+      if (!isEditable) {
+        preventIfCancelable(e);
+      }
+    }, { passive: false });
+
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) {
+        preventIfCancelable(e);
+      }
+    }, { passive: false });
+  }
+
   // Khởi tạo & Kiểm tra đăng nhập
   async function init() {
     applyUserRoleUI();
     setupDisableLongPressCopy();
+    setupDisablePinchAndDoubleTapZoom();
     initThemeController();
     registerServiceWorker();
     setupHeroGreetingWatcher();
