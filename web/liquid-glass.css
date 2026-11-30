@@ -9,16 +9,16 @@
 :root {
   --lg-ambient-base: #EFF2EA;
   --lg-ambient:
-    radial-gradient(90% 48% at 10% 4%, rgba(124, 184, 102, 0.22) 0%, rgba(124, 184, 102, 0) 64%),
-    radial-gradient(78% 46% at 94% 12%, rgba(214, 170, 82, 0.22) 0%, rgba(214, 170, 82, 0) 64%),
-    radial-gradient(84% 50% at 44% 98%, rgba(164, 194, 126, 0.20) 0%, rgba(164, 194, 126, 0) 66%),
+    radial-gradient(90% 48% at 10% 4%, rgba(102, 178, 86, 0.30) 0%, rgba(102, 178, 86, 0) 64%),
+    radial-gradient(78% 46% at 94% 12%, rgba(218, 166, 62, 0.30) 0%, rgba(218, 166, 62, 0) 64%),
+    radial-gradient(84% 50% at 44% 98%, rgba(138, 186, 114, 0.26) 0%, rgba(138, 186, 114, 0) 66%),
     linear-gradient(155deg, #EEF2EA 0%, #F6F3EB 48%, #EAEFE6 100%);
 
-  --lg-chrome: rgba(255, 255, 255, 0.54);
-  --lg-surface: rgba(255, 255, 255, 0.64);
-  --lg-surface-list: rgba(255, 255, 255, 0.84);
-  --lg-surface-strong: rgba(255, 255, 255, 0.74);
-  --lg-sheet: rgba(255, 255, 255, 0.76);
+  --lg-chrome: rgba(255, 255, 255, 0.48);
+  --lg-surface: rgba(255, 255, 255, 0.56);
+  --lg-surface-list: rgba(255, 255, 255, 0.78);
+  --lg-surface-strong: rgba(255, 255, 255, 0.68);
+  --lg-sheet: rgba(255, 255, 255, 0.72);
   --lg-field: rgba(255, 255, 255, 0.68);
 
   --lg-border: rgba(255, 255, 255, 0.88);
@@ -78,35 +78,36 @@
   --nav-bottom-pad: calc(16px + env(safe-area-inset-bottom, 0px) * 0.5);
 
   --bg-desktop-canvas: #EFF2EA;
-  --text-main: #131A12;
-  --text-sub: #364235;
-  --text-muted: #455243;
+  --text-main: #121811;
+  --text-sub: #2E382D;
+  --text-muted: #3A4638;
 
-  --lg-frame-veil: rgba(255, 255, 255, 0.10);
-  --lux-orb-emerald: radial-gradient(circle at 50% 50%, rgba(98, 168, 84, 0.24) 0%, rgba(124, 186, 104, 0.11) 44%, rgba(124, 186, 104, 0) 72%);
-  --lux-orb-gold: radial-gradient(circle at 50% 50%, rgba(210, 164, 74, 0.22) 0%, rgba(224, 186, 104, 0.10) 42%, rgba(224, 186, 104, 0) 70%);
-  --lux-orb-jade: radial-gradient(circle at 50% 50%, rgba(132, 186, 112, 0.20) 0%, rgba(206, 168, 86, 0.09) 46%, rgba(132, 186, 112, 0) 72%);
-  --lux-sweep: linear-gradient(118deg, rgba(255, 246, 218, 0) 26%, rgba(224, 184, 96, 0.11) 45%, rgba(255, 250, 232, 0.34) 50%, rgba(154, 206, 124, 0.10) 56%, rgba(255, 246, 218, 0) 74%);
+  --lg-frame-veil: rgba(255, 255, 255, 0.08);
+  --lux-orb-emerald: radial-gradient(circle at 50% 50%, rgba(84, 168, 78, 0.40) 0%, rgba(112, 184, 96, 0.20) 44%, rgba(112, 184, 96, 0) 72%);
+  --lux-orb-gold: radial-gradient(circle at 50% 50%, rgba(218, 166, 62, 0.38) 0%, rgba(232, 190, 92, 0.18) 44%, rgba(232, 190, 92, 0) 70%);
+  --lux-orb-jade: radial-gradient(circle at 50% 50%, rgba(92, 174, 110, 0.34) 0%, rgba(212, 166, 68, 0.16) 48%, rgba(92, 174, 110, 0) 72%);
+  --lux-sweep: linear-gradient(118deg, rgba(255, 246, 218, 0) 24%, rgba(222, 174, 68, 0.22) 44%, rgba(255, 250, 224, 0.56) 50%, rgba(114, 198, 98, 0.20) 57%, rgba(255, 246, 218, 0) 76%);
   --lux-guilloche-line: rgba(156, 122, 48, 0.85);
-  --lux-guilloche-opacity: 0.038;
-  --lux-mote-bg: radial-gradient(circle, rgba(212, 164, 66, 0.92) 0%, rgba(196, 146, 52, 0.42) 48%, rgba(196, 146, 52, 0) 76%);
-  --lux-mote-opacity: 0.34;
+  --lux-guilloche-opacity: 0.075;
+  --lux-mote-bg: radial-gradient(circle, rgba(226, 172, 54, 1) 0%, rgba(206, 152, 42, 0.62) 45%, rgba(206, 152, 42, 0) 76%);
+  --lux-mote-glow: 0 0 12px rgba(218, 166, 62, 0.55);
+  --lux-mote-opacity: 0.72;
   --lux-vignette: radial-gradient(125% 110% at 50% 42%, rgba(239, 242, 234, 0) 48%, rgba(206, 214, 198, 0.42) 100%);
 }
 
 html[data-theme="dark"] {
   --lg-ambient-base: #070C09;
   --lg-ambient:
-    radial-gradient(92% 48% at 8% 4%, rgba(22, 142, 82, 0.26) 0%, rgba(22, 142, 82, 0) 64%),
-    radial-gradient(78% 44% at 94% 14%, rgba(198, 154, 62, 0.18) 0%, rgba(198, 154, 62, 0) 62%),
-    radial-gradient(96% 52% at 46% 98%, rgba(20, 118, 72, 0.22) 0%, rgba(20, 118, 72, 0) 66%),
+    radial-gradient(92% 48% at 8% 4%, rgba(22, 160, 90, 0.36) 0%, rgba(22, 160, 90, 0) 64%),
+    radial-gradient(78% 44% at 94% 14%, rgba(218, 170, 68, 0.28) 0%, rgba(218, 170, 68, 0) 62%),
+    radial-gradient(96% 52% at 46% 98%, rgba(24, 138, 86, 0.30) 0%, rgba(24, 138, 86, 0) 66%),
     linear-gradient(160deg, #060A07 0%, #0A140E 48%, #0C120D 76%, #060A07 100%);
 
-  --lg-chrome: rgba(14, 22, 17, 0.58);
-  --lg-surface: rgba(14, 22, 17, 0.64);
-  --lg-surface-list: rgba(16, 25, 19, 0.82);
-  --lg-surface-strong: rgba(22, 34, 26, 0.74);
-  --lg-sheet: rgba(13, 21, 16, 0.78);
+  --lg-chrome: rgba(12, 20, 15, 0.48);
+  --lg-surface: rgba(12, 20, 15, 0.54);
+  --lg-surface-list: rgba(14, 23, 17, 0.76);
+  --lg-surface-strong: rgba(20, 32, 24, 0.66);
+  --lg-sheet: rgba(12, 20, 15, 0.74);
   --lg-field: rgba(13, 21, 16, 0.72);
 
   --lg-border: rgba(232, 210, 158, 0.22);
@@ -160,18 +161,19 @@ html[data-theme="dark"] {
 
   --bg-desktop-canvas: #070C09;
   --text-main: #F4F7F2;
-  --text-sub: #CAD8C7;
-  --text-muted: #ACBCA9;
+  --text-sub: #D2DECF;
+  --text-muted: #B8C8B4;
 
-  --lg-frame-veil: rgba(6, 10, 7, 0.16);
-  --lux-orb-emerald: radial-gradient(circle at 50% 50%, rgba(22, 148, 86, 0.28) 0%, rgba(16, 108, 66, 0.13) 44%, rgba(16, 108, 66, 0) 72%);
-  --lux-orb-gold: radial-gradient(circle at 50% 50%, rgba(212, 170, 78, 0.22) 0%, rgba(176, 130, 44, 0.09) 42%, rgba(176, 130, 44, 0) 70%);
-  --lux-orb-jade: radial-gradient(circle at 50% 50%, rgba(24, 128, 84, 0.22) 0%, rgba(186, 146, 62, 0.08) 46%, rgba(24, 128, 84, 0) 72%);
-  --lux-sweep: linear-gradient(118deg, rgba(212, 170, 78, 0) 26%, rgba(212, 170, 78, 0.055) 45%, rgba(255, 238, 190, 0.095) 50%, rgba(132, 212, 118, 0.045) 56%, rgba(212, 170, 78, 0) 74%);
+  --lg-frame-veil: rgba(6, 10, 7, 0.12);
+  --lux-orb-emerald: radial-gradient(circle at 50% 50%, rgba(24, 168, 94, 0.48) 0%, rgba(16, 124, 72, 0.24) 44%, rgba(16, 124, 72, 0) 72%);
+  --lux-orb-gold: radial-gradient(circle at 50% 50%, rgba(224, 178, 76, 0.38) 0%, rgba(188, 138, 44, 0.18) 44%, rgba(188, 138, 44, 0) 70%);
+  --lux-orb-jade: radial-gradient(circle at 50% 50%, rgba(26, 148, 96, 0.40) 0%, rgba(204, 158, 60, 0.18) 48%, rgba(26, 148, 96, 0) 72%);
+  --lux-sweep: linear-gradient(118deg, rgba(212, 170, 78, 0) 24%, rgba(232, 188, 92, 0.14) 44%, rgba(255, 240, 186, 0.22) 50%, rgba(116, 224, 134, 0.11) 57%, rgba(212, 170, 78, 0) 76%);
   --lux-guilloche-line: rgba(226, 194, 118, 0.9);
-  --lux-guilloche-opacity: 0.045;
-  --lux-mote-bg: radial-gradient(circle, rgba(255, 236, 178, 0.95) 0%, rgba(212, 170, 78, 0.48) 45%, rgba(212, 170, 78, 0) 75%);
-  --lux-mote-opacity: 0.48;
+  --lux-guilloche-opacity: 0.09;
+  --lux-mote-bg: radial-gradient(circle, rgba(255, 244, 198, 1) 0%, rgba(232, 184, 76, 0.74) 45%, rgba(212, 164, 62, 0) 76%);
+  --lux-mote-glow: 0 0 14px rgba(236, 192, 88, 0.72);
+  --lux-mote-opacity: 0.88;
   --lux-vignette: radial-gradient(125% 110% at 50% 42%, rgba(7, 12, 9, 0) 45%, rgba(4, 8, 5, 0.52) 100%);
 }
 
@@ -235,26 +237,26 @@ body::before {
 }
 
 .luxury-orb--emerald {
-  width: 96vmax;
-  height: 96vmax;
-  top: -30vmax;
-  left: -28vmax;
+  width: 92vmax;
+  height: 92vmax;
+  top: -18vmax;
+  left: -16vmax;
   background: var(--lux-orb-emerald);
 }
 
 .luxury-orb--gold {
-  width: 84vmax;
-  height: 84vmax;
-  top: -12vmax;
-  right: -26vmax;
+  width: 82vmax;
+  height: 82vmax;
+  top: 4vmax;
+  right: -16vmax;
   background: var(--lux-orb-gold);
 }
 
 .luxury-orb--jade {
-  width: 92vmax;
-  height: 92vmax;
-  bottom: -34vmax;
-  left: 8%;
+  width: 90vmax;
+  height: 90vmax;
+  bottom: -20vmax;
+  left: 4%;
   background: var(--lux-orb-jade);
 }
 
@@ -262,7 +264,7 @@ body::before {
   position: absolute;
   inset: -40% -60%;
   background: var(--lux-sweep);
-  opacity: 0.7;
+  opacity: 0.85;
   pointer-events: none;
   transform: translate3d(0, 0, 0);
 }
@@ -275,8 +277,8 @@ body::before {
   background-image:
     repeating-linear-gradient(45deg, var(--lux-guilloche-line) 0 1px, transparent 1px 28px),
     repeating-linear-gradient(-45deg, var(--lux-guilloche-line) 0 1px, transparent 1px 28px);
-  -webkit-mask-image: radial-gradient(100% 85% at 50% 45%, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.85) 70%, #000000 100%);
-  mask-image: radial-gradient(100% 85% at 50% 45%, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.85) 70%, #000000 100%);
+  -webkit-mask-image: radial-gradient(100% 85% at 50% 45%, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.88) 70%, #000000 100%);
+  mask-image: radial-gradient(100% 85% at 50% 45%, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.88) 70%, #000000 100%);
 }
 
 .luxury-motes {
@@ -289,58 +291,67 @@ body::before {
   position: absolute;
   border-radius: 50%;
   background: var(--lux-mote-bg);
+  box-shadow: var(--lux-mote-glow);
   opacity: 0;
   transform: translate3d(0, 0, 0);
 }
 
-.luxury-mote--1 { left: 14%; top: 26%; width: 6px; height: 6px; }
-.luxury-mote--2 { left: 78%; top: 20%; width: 5px; height: 5px; }
-.luxury-mote--3 { left: 32%; top: 64%; width: 7px; height: 7px; }
-.luxury-mote--4 { left: 84%; top: 58%; width: 4px; height: 4px; }
-.luxury-mote--5 { left: 56%; top: 38%; width: 5px; height: 5px; }
-.luxury-mote--6 { left: 22%; top: 82%; width: 6px; height: 6px; }
+.luxury-mote--1 { left: 10%; top: 24%; width: 9px; height: 9px; }
+.luxury-mote--2 { left: 82%; top: 18%; width: 7px; height: 7px; }
+.luxury-mote--3 { left: 26%; top: 62%; width: 11px; height: 11px; }
+.luxury-mote--4 { left: 88%; top: 54%; width: 6px; height: 6px; }
+.luxury-mote--5 { left: 54%; top: 34%; width: 8px; height: 8px; }
+.luxury-mote--6 { left: 18%; top: 82%; width: 9px; height: 9px; }
+.luxury-mote--7 { left: 68%; top: 76%; width: 10px; height: 10px; }
+.luxury-mote--8 { left: 42%; top: 14%; width: 7px; height: 7px; }
+.luxury-mote--9 { left: 91%; top: 82%; width: 8px; height: 8px; }
+.luxury-mote--10 { left: 6%; top: 52%; width: 6px; height: 6px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .luxury-orb--emerald {
     will-change: transform;
-    animation: luxOrbEmerald 26s ease-in-out infinite alternate;
+    animation: luxOrbEmerald 14s ease-in-out infinite alternate;
   }
 
   .luxury-orb--gold {
     will-change: transform;
-    animation: luxOrbGold 32s ease-in-out infinite alternate;
+    animation: luxOrbGold 17s ease-in-out infinite alternate;
   }
 
   .luxury-orb--jade {
     will-change: transform;
-    animation: luxOrbJade 38s ease-in-out infinite alternate;
+    animation: luxOrbJade 21s ease-in-out infinite alternate;
   }
 
   .luxury-silk-sweep {
     will-change: transform, opacity;
-    animation: luxSilkSweep 22s ease-in-out infinite;
+    animation: luxSilkSweep 13s ease-in-out infinite;
   }
 
   .luxury-mote {
     will-change: transform, opacity;
   }
 
-  .luxury-mote--1 { animation: luxMoteRise 19s ease-in-out -3s infinite; }
-  .luxury-mote--2 { animation: luxMoteRise 23s ease-in-out -11s infinite; }
-  .luxury-mote--3 { animation: luxMoteRise 27s ease-in-out -7s infinite; }
-  .luxury-mote--4 { animation: luxMoteRise 21s ease-in-out -15s infinite; }
-  .luxury-mote--5 { animation: luxMoteRise 25s ease-in-out -5s infinite; }
-  .luxury-mote--6 { animation: luxMoteRise 28s ease-in-out -18s infinite; }
+  .luxury-mote--1 { animation: luxMoteRise 11s ease-in-out -2s infinite; }
+  .luxury-mote--2 { animation: luxMoteRise 14s ease-in-out -8s infinite; }
+  .luxury-mote--3 { animation: luxMoteRise 16s ease-in-out -5s infinite; }
+  .luxury-mote--4 { animation: luxMoteRise 12s ease-in-out -9s infinite; }
+  .luxury-mote--5 { animation: luxMoteRise 15s ease-in-out -4s infinite; }
+  .luxury-mote--6 { animation: luxMoteRise 13s ease-in-out -10s infinite; }
+  .luxury-mote--7 { animation: luxMoteRise 14s ease-in-out -3s infinite; }
+  .luxury-mote--8 { animation: luxMoteRise 10s ease-in-out -6s infinite; }
+  .luxury-mote--9 { animation: luxMoteRise 15s ease-in-out -11s infinite; }
+  .luxury-mote--10 { animation: luxMoteRise 12s ease-in-out -1s infinite; }
 
   @keyframes luxOrbEmerald {
     0% {
       transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-      transform: translate3d(8%, 6%, 0) scale(1.09);
+      transform: translate3d(16%, 12%, 0) scale(1.14);
     }
     100% {
-      transform: translate3d(-4%, 11%, 0) scale(0.97);
+      transform: translate3d(-6%, 20%, 0) scale(0.95);
     }
   }
 
@@ -349,10 +360,10 @@ body::before {
       transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-      transform: translate3d(-9%, 8%, 0) scale(1.12);
+      transform: translate3d(-18%, 14%, 0) scale(1.16);
     }
     100% {
-      transform: translate3d(-4%, -5%, 0) scale(0.96);
+      transform: translate3d(-6%, -10%, 0) scale(0.94);
     }
   }
 
@@ -361,44 +372,44 @@ body::before {
       transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-      transform: translate3d(7%, -9%, 0) scale(1.08);
+      transform: translate3d(14%, -16%, 0) scale(1.14);
     }
     100% {
-      transform: translate3d(-6%, -3%, 0) scale(0.98);
+      transform: translate3d(-10%, -6%, 0) scale(0.96);
     }
   }
 
   @keyframes luxSilkSweep {
     0% {
-      transform: translate3d(-32%, -10%, 0);
+      transform: translate3d(-38%, -12%, 0);
       opacity: 0;
     }
     25% {
-      opacity: 0.92;
+      opacity: 0.96;
     }
     55% {
-      transform: translate3d(12%, 4%, 0);
-      opacity: 0.95;
+      transform: translate3d(14%, 4%, 0);
+      opacity: 1;
     }
     100% {
-      transform: translate3d(34%, 10%, 0);
+      transform: translate3d(40%, 12%, 0);
       opacity: 0;
     }
   }
 
   @keyframes luxMoteRise {
     0% {
-      transform: translate3d(0, 12vh, 0) scale(0.85);
+      transform: translate3d(0, 14vh, 0) scale(0.85);
       opacity: 0;
     }
-    25% {
+    22% {
       opacity: var(--lux-mote-opacity);
     }
-    70% {
+    74% {
       opacity: var(--lux-mote-opacity);
     }
     100% {
-      transform: translate3d(18px, -24vh, 0) scale(1.15);
+      transform: translate3d(26px, -30vh, 0) scale(1.2);
       opacity: 0;
     }
   }
