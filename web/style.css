@@ -4204,6 +4204,27 @@ input.work-mobile-input:not(.work-search-input) {
   pointer-events: auto;
 }
 
+.job-swipe-underlay-right-actions {
+  margin-right: auto;
+  display: flex;
+  align-items: stretch;
+  width: 156px;
+  padding: 6px 8px 6px 6px;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease-out;
+}
+
+.job-swipe-row.is-swiping-right .job-swipe-underlay-right-actions,
+.job-swipe-row.is-right-actions-open .job-swipe-underlay-right-actions {
+  opacity: 1;
+}
+
+.job-swipe-row.is-right-actions-open .job-swipe-underlay-right-actions {
+  pointer-events: auto;
+}
+
 .job-swipe-action-btn {
   flex: 1;
   min-width: 0;
@@ -4226,7 +4247,8 @@ input.work-mobile-input:not(.work-search-input) {
   transition: background-color 0.14s ease-out, border-color 0.14s ease-out, transform 0.15s ease-out, filter 0.14s ease-out;
 }
 
-.job-swipe-action-btn.is-mark-paid {
+.job-swipe-action-btn.is-mark-paid,
+.job-swipe-action-btn.is-borrow-more {
   background: linear-gradient(145deg, #CDB47E 0%, #BD9D57 100%);
   border-color: #957A3F;
   color: #161412;
@@ -4239,7 +4261,8 @@ input.work-mobile-input:not(.work-search-input) {
   color: #854D0E;
 }
 
-.job-swipe-action-btn.is-edit {
+.job-swipe-action-btn.is-edit,
+.job-swipe-action-btn.is-borrow-history {
   background-color: #F1EFEC;
   border-color: #D6CDB3;
   color: #1D1B17;
@@ -4266,7 +4289,8 @@ input.work-mobile-input:not(.work-search-input) {
   outline-offset: -2px;
 }
 
-html[data-theme="dark"] .job-swipe-action-btn.is-mark-paid {
+html[data-theme="dark"] .job-swipe-action-btn.is-mark-paid,
+html[data-theme="dark"] .job-swipe-action-btn.is-borrow-more {
   background: rgba(168, 137, 72, 0.28);
   border-color: rgba(200, 170, 106, 0.56);
   color: #D9C599;
@@ -4279,7 +4303,8 @@ html[data-theme="dark"] .job-swipe-action-btn.is-mark-unpaid {
   color: #D4BD8C;
 }
 
-html[data-theme="dark"] .job-swipe-action-btn.is-edit {
+html[data-theme="dark"] .job-swipe-action-btn.is-edit,
+html[data-theme="dark"] .job-swipe-action-btn.is-borrow-history {
   background-color: rgba(41, 38, 32, 0.86);
   border-color: rgba(200, 170, 107, 0.3);
   color: #EBE9E4;
@@ -11228,6 +11253,7 @@ html[data-readonly="1"] .btn-fab-plus,
 html[data-readonly="1"] #funds-fab-menu,
 html[data-readonly="1"] #funds-fab-backdrop,
 html[data-readonly="1"] .job-swipe-underlay-actions,
+html[data-readonly="1"] .job-swipe-underlay-right-actions,
 html[data-readonly="1"] .job-swipe-underlay-pay,
 html[data-readonly="1"] .btn-fund-deposit-sm,
 html[data-readonly="1"] .btn-fund-edit-gear,

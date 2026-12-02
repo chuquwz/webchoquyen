@@ -6525,6 +6525,8 @@
     const EDGE_ZONE_PX = 36;
     const ACTION_TRAY_W = Number(opts.trayWidth) || 204;
     const getRowTrayW = (r) => Number(r && r.dataset && r.dataset.trayW) || ACTION_TRAY_W;
+    const RIGHT_TRAY_W = Number(opts.rightTrayWidth) || 0;
+    const getRowRightTrayW = (r) => Number(r && r.dataset && r.dataset.rightTrayW) || RIGHT_TRAY_W;
     const PAY_TRIGGER_X = 76;
     const PAY_MAX_X = 112;
     const onRightTrigger = typeof opts.onRightTrigger === 'function' ? opts.onRightTrigger : null;
@@ -6540,19 +6542,31 @@
       : Date.now();
 
     let openRow = null;
+    let openSide = null;
     let drag = null;
     let rafId = 0;
     let pendingX = null;
     let suppressClickUntil = 0;
 
-    function setActionsInert(row, isOpen) {
+    function setActionsInert(row, side) {
       const actionsEl = row.querySelector('.job-swipe-underlay-actions');
-      if (!actionsEl) return;
-      actionsEl.inert = !isOpen;
-      actionsEl.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-      actionsEl.querySelectorAll('button').forEach(btn => {
-        btn.setAttribute('tabindex', isOpen ? '0' : '-1');
-      });
+      if (actionsEl) {
+        const isLeftOpen = side === 'left';
+        actionsEl.inert = !isLeftOpen;
+        actionsEl.setAttribute('aria-hidden', isLeftOpen ? 'false' : 'true');
+        actionsEl.querySelectorAll('button').forEach(btn => {
+          btn.setAttribute('tabindex', isLeftOpen ? '0' : '-1');
+        });
+      }
+      const rightActionsEl = row.querySelector('.job-swipe-underlay-right-actions');
+      if (rightActionsEl) {
+        const isRightOpen = side === 'right';
+        rightActionsEl.inert = !isRightOpen;
+        rightActionsEl.setAttribute('aria-hidden', isRightOpen ? 'false' : 'true');
+        rightActionsEl.querySelectorAll('button').forEach(btn => {
+          btn.setAttribute('tabindex', isRightOpen ? '0' : '-1');
+        });
+      }
     }
 
     function clearRowTimer(row) {
@@ -6562,37 +6576,49 @@
       }
     }
 
-    function setRowOpen(row, open) {
+    function setRowOpen(row, openMode) {
       if (!row) return;
+      const side = openMode === 'right' ? 'right' : (openMode ? 'left' : null);
       const surface = row.querySelector('.job-swipe-surface');
       clearRowTimer(row);
-      row.classList.remove('is-swiping-right', 'is-pay-armed');
-      row.classList.toggle('is-actions-open', open);
-      row.classList.toggle('is-swiping-left', open);
-      setActionsInert(row, open);
+      row.classList.remove('is-pay-armed');
+      row.classList.toggle('is-actions-open', side === 'left');
+      row.classList.toggle('is-right-actions-open', side === 'right');
+      row.classList.toggle('is-swiping-left', side === 'left');
+      row.classList.toggle('is-swiping-right', side === 'right');
+      setActionsInert(row, side);
 
-      if (open) {
+      if (side) {
         if (openRow && openRow !== row) setRowOpen(openRow, false);
         openRow = row;
+        openSide = side;
       } else if (openRow === row) {
         openRow = null;
+        openSide = null;
       }
 
       if (surface) {
         const trayW = getRowTrayW(row);
+        const rightTrayW = getRowRightTrayW(row);
         surface.classList.remove('is-dragging');
         surface.classList.add('is-settling');
-        surface.style.transform = open ? `translate3d(-${trayW}px, 0, 0)` : 'translate3d(0, 0, 0)';
+        if (side === 'left') {
+          surface.style.transform = `translate3d(-${trayW}px, 0, 0)`;
+        } else if (side === 'right') {
+          surface.style.transform = `translate3d(${rightTrayW}px, 0, 0)`;
+        } else {
+          surface.style.transform = 'translate3d(0, 0, 0)';
+        }
         if (prefersReducedMotion()) {
           surface.classList.remove('is-settling');
-          if (!open) surface.style.transform = '';
+          if (!side) surface.style.transform = '';
         } else {
           row._swipeTimer = setTimeout(() => {
             row._swipeTimer = null;
             surface.classList.remove('is-settling');
-            if (!open) {
+            if (!side) {
               surface.style.transform = '';
-              row.classList.remove('is-swiping-left');
+              row.classList.remove('is-swiping-left', 'is-swiping-right');
             }
           }, 250);
         }
@@ -6604,6 +6630,7 @@
         setRowOpen(openRow, false);
       } else {
         openRow = null;
+        openSide = null;
       }
     });
 
@@ -6617,10 +6644,16 @@
 
     function applyDragX(x) {
       if (!drag) return;
-      const { row, surface, isUnpaid } = drag;
+      const { row, surface, isUnpaid, rightTrayW } = drag;
       drag.lastAppliedX = x;
       if (surface) {
         surface.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      }
+      if (rightTrayW > 0) {
+        row.classList.toggle('is-swiping-right', x > 4);
+        row.classList.toggle('is-swiping-left', x < -4);
+        row.classList.remove('is-pay-armed');
+        return;
       }
       const swipingRight = isUnpaid && x > 4;
       const swipingLeft = x < -4;
@@ -6683,16 +6716,21 @@
 
       clearRowTimer(row);
       const rowTrayW = getRowTrayW(row);
+      const rowRightTrayW = getRowRightTrayW(row);
+      const baseX = openRow === row
+        ? (openSide === 'right' ? rowRightTrayW : (openSide === 'left' ? -rowTrayW : 0))
+        : 0;
       drag = {
         row,
         surface,
         trayW: rowTrayW,
+        rightTrayW: rowRightTrayW,
         isUnpaid: row.dataset.jobStatus === 'CTT',
-        baseX: openRow === row ? -rowTrayW : 0,
+        baseX,
         startX: touch.clientX,
         startY: touch.clientY,
         originX: touch.clientX,
-        lastAppliedX: openRow === row ? -rowTrayW : 0,
+        lastAppliedX: baseX,
         axis: null,
         hapticFired: false,
         samples: [{ x: touch.clientX, t: nowMs() }]
@@ -6705,7 +6743,7 @@
         const d = drag;
         drag = null;
         cancelDragFrame();
-        setRowOpen(d.row, d.baseX < 0);
+        setRowOpen(d.row, d.baseX < 0 ? 'left' : (d.baseX > 0 ? 'right' : false));
         return;
       }
 
@@ -6746,7 +6784,9 @@
       const rawX = drag.baseX + (touch.clientX - drag.originX);
       let visualX = rawX;
       if (rawX > 0) {
-        if (drag.isUnpaid) {
+        if (drag.rightTrayW > 0) {
+          visualX = rawX <= drag.rightTrayW ? rawX : drag.rightTrayW + (rawX - drag.rightTrayW) * 0.22;
+        } else if (drag.isUnpaid) {
           visualX = rawX <= PAY_MAX_X ? rawX : PAY_MAX_X + (rawX - PAY_MAX_X) * 0.2;
         } else {
           visualX = Math.min(18, rawX * 0.15);
@@ -6793,6 +6833,19 @@
       const vx = computeVelocityX(d.samples);
       const x = d.lastAppliedX;
 
+      if (d.rightTrayW > 0) {
+        if (!isCancel && (x >= 56 || (vx >= 0.3 && x >= 28))) {
+          setRowOpen(d.row, 'right');
+          return;
+        }
+        if (!isCancel && (x <= -56 || (vx <= -0.3 && x <= -28))) {
+          setRowOpen(d.row, 'left');
+          return;
+        }
+        setRowOpen(d.row, false);
+        return;
+      }
+
       if (!isCancel && d.isUnpaid && (x >= PAY_TRIGGER_X || (vx >= 0.35 && x >= 42))) {
         setRowOpen(d.row, false);
         if (onRightTrigger) {
@@ -6801,7 +6854,7 @@
         return;
       }
       if (!isCancel && (x <= -56 || (vx <= -0.3 && x <= -28))) {
-        setRowOpen(d.row, true);
+        setRowOpen(d.row, 'left');
         return;
       }
       setRowOpen(d.row, false);
@@ -6841,7 +6894,7 @@
     });
     setupSwipeListController('borrow-modal-list', {
       trayWidth: 144,
-      onRightTrigger: (id) => window.openRepayBorrowModal(id)
+      rightTrayWidth: 156
     });
     setupSwipeListController('work-unpaid-groups-list', {
       trayWidth: 204,
@@ -8135,12 +8188,21 @@
     const timesBadgeHtml = borrowCount > 1
       ? `<span class="borrow-times-pill font-tabular">${borrowCount} lần vay</span>`
       : '';
-    const histLabel = borrowCount > 1 ? `Lịch sử vay (${borrowCount})` : 'Lịch sử vay';
+    const histLabel = borrowCount > 1 ? `Lịch sử (${borrowCount})` : 'Lịch sử vay';
 
     return `
-        <div class="job-swipe-row" data-no-tab-swipe="1" data-job-id="${Number(item.id)}" data-job-status="${isSettled ? 'TT' : 'CTT'}">
+        <div class="job-swipe-row" data-no-tab-swipe="1" data-tray-w="144" data-right-tray-w="156" data-job-id="${Number(item.id)}" data-job-status="${isSettled ? 'TT' : 'CTT'}">
           <div class="job-swipe-rail">
-            ${!isSettled ? `<div class="job-swipe-underlay job-swipe-underlay-pay" aria-hidden="true"><span class="job-swipe-cue">${workIconSVG('check', 16)} <span>Trả tiền (${formatShortK(remaining)})</span></span></div>` : ''}
+            <div class="job-swipe-underlay job-swipe-underlay-right-actions is-two-actions" aria-hidden="true" inert>
+              <button type="button" class="job-swipe-action-btn is-borrow-more" tabindex="-1" onclick="closeActiveJobSwipeRow(); openBorrowMoreModal(${Number(item.id)})" aria-label="Vay thêm cho ${safeNote}">
+                ${workIconSVG('plus', 16)}
+                <span>Vay thêm</span>
+              </button>
+              <button type="button" class="job-swipe-action-btn is-borrow-history font-tabular" tabindex="-1" onclick="closeActiveJobSwipeRow(); openBorrowHistoryModal(${Number(item.id)})" aria-label="Xem lịch sử vay ${safeNote} (${borrowCount} lần)">
+                ${workIconSVG('history', 16)}
+                <span>${histLabel}</span>
+              </button>
+            </div>
             <div class="job-swipe-underlay job-swipe-underlay-actions is-two-actions" aria-hidden="true" inert>
               ${swipeActionBtnHtml}
               <button type="button" class="job-swipe-action-btn is-delete" tabindex="-1" onclick="closeActiveJobSwipeRow(); deleteWorkLedger(${Number(item.id)}, { isBorrow: true })" aria-label="Xoá khoản nợ ${safeNote}">
@@ -8168,16 +8230,6 @@
               ${statusChipHtml}
             </div>
             ${footHtml}
-            <div class="borrow-card-actions">
-              <button type="button" class="btn-borrow-action is-borrow-more" onclick="openBorrowMoreModal(${Number(item.id)})" aria-label="Vay thêm cho ${safeNote}">
-                ${workIconSVG('plus', 14)}
-                <span>Vay thêm</span>
-              </button>
-              <button type="button" class="btn-borrow-action is-borrow-history font-tabular" onclick="openBorrowHistoryModal(${Number(item.id)})" aria-label="Xem lịch sử vay ${safeNote} (${borrowCount} lần)">
-                ${workIconSVG('history', 14)}
-                <span>${histLabel}</span>
-              </button>
-            </div>
           </div>
         </div>
       `;

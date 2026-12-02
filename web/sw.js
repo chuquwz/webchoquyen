@@ -1,17 +1,17 @@
-const CACHE_NAME = 'quyenanh-v133';
+const CACHE_NAME = 'quyenanh-v134';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/style.css?v=133',
-  '/liquid-glass.css?v=133',
-  '/app.js?v=133',
-  '/assets/imperial-tiger-bg-dark.jpg?v=133',
-  '/assets/imperial-tiger-bg-2-dark.jpg?v=133',
-  '/assets/imperial-tiger-bg-3-dark.jpg?v=133',
-  '/assets/imperial-tiger-bg-light.jpg?v=133',
-  '/assets/imperial-tiger-bg-2-light.jpg?v=133',
-  '/assets/imperial-tiger-bg-3-light.jpg?v=133',
-  '/assets/imperial-tiger-crest.jpg?v=133',
+  '/style.css?v=134',
+  '/liquid-glass.css?v=134',
+  '/app.js?v=134',
+  '/assets/imperial-tiger-bg-dark.jpg?v=134',
+  '/assets/imperial-tiger-bg-2-dark.jpg?v=134',
+  '/assets/imperial-tiger-bg-3-dark.jpg?v=134',
+  '/assets/imperial-tiger-bg-light.jpg?v=134',
+  '/assets/imperial-tiger-bg-2-light.jpg?v=134',
+  '/assets/imperial-tiger-bg-3-light.jpg?v=134',
+  '/assets/imperial-tiger-crest.jpg?v=134',
   '/manifest.webmanifest',
   '/icons/icon-192.png?v=31',
   '/icons/icon-512.png?v=31'
