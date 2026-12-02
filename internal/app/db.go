@@ -148,6 +148,9 @@ func migrateSchema(db *sql.DB) error {
 	}
 	_, _ = db.Exec(`DROP TABLE IF EXISTS glucose_log`)
 	_, _ = db.Exec(`DELETE FROM settings WHERE key IN ('start_weight','activity','deficit','snack','remind_on')`)
+	if err := consolidateDuplicateBorrowsDB(db); err != nil {
+		return err
+	}
 	return nil
 }
 

@@ -257,6 +257,192 @@ func workLedgerSig(date, category string, amount int, note string, ts int64) str
 	)
 }
 
+func normalizeBorrowNameKey(note string) string {
+	return strings.ToLower(strings.Join(strings.Fields(note), " "))
+}
+
+func consolidateDuplicateBorrowsTx(tx *sql.Tx, nowSec int64) (int, error) {
+	if nowSec <= 0 {
+		nowSec = time.Now().Unix()
+	}
+	type borrowRow struct {
+		id        int64
+		uid       string
+		date      string
+		amount    int
+		note      string
+		ts        int64
+		updatedAt int64
+	}
+	rows, err := tx.Query(`SELECT id, COALESCE(uid, ''), date, amount, note, ts, COALESCE(updated_at, 0) FROM work_ledger WHERE category='borrow' ORDER BY date ASC, ts ASC, id ASC`)
+	if err != nil {
+		return 0, err
+	}
+	var all []borrowRow
+	for rows.Next() {
+		var r borrowRow
+		if err := rows.Scan(&r.id, &r.uid, &r.date, &r.amount, &r.note, &r.ts, &r.updatedAt); err != nil {
+			rows.Close()
+			return 0, err
+		}
+		all = append(all, r)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return 0, err
+	}
+	rows.Close()
+
+	groups := map[string][]borrowRow{}
+	var orderKeys []string
+	for _, r := range all {
+		key := normalizeBorrowNameKey(r.note)
+		if key == "" {
+			continue
+		}
+		if _, ok := groups[key]; !ok {
+			orderKeys = append(orderKeys, key)
+		}
+		groups[key] = append(groups[key], r)
+	}
+
+	mergedCount := 0
+	for _, key := range orderKeys {
+		grp := groups[key]
+		if len(grp) <= 1 {
+			continue
+		}
+		primary := grp[0]
+
+		existingAddUID := map[string]bool{}
+		existingAddSig := map[string]bool{}
+		parows, err := tx.Query(`SELECT COALESCE(uid, ''), date, amount, note, ts FROM work_ledger_additions WHERE ledger_id=?`, primary.id)
+		if err != nil {
+			return 0, err
+		}
+		for parows.Next() {
+			var auid, ad, anote string
+			var aamt int
+			var ats int64
+			if parows.Scan(&auid, &ad, &aamt, &anote, &ats) == nil {
+				if auid != "" {
+					existingAddUID[auid] = true
+				}
+				existingAddSig[installmentSig(ad, aamt, anote, ats)] = true
+			}
+		}
+		if err := parows.Err(); err != nil {
+			parows.Close()
+			return 0, err
+		}
+		parows.Close()
+
+		maxUpd := primary.updatedAt
+		if nowSec > maxUpd {
+			maxUpd = nowSec
+		}
+
+		for _, dup := range grp[1:] {
+			var addUID string
+			if dup.uid != "" {
+				addUID = sanitizeSyncUID("ladd_m_" + dup.uid)
+			} else {
+				addUID = sanitizeSyncUID(fmt.Sprintf("ladd_m_%s_%d_%d_%d", dup.date, dup.amount, dup.ts, dup.id))
+			}
+			sig := installmentSig(dup.date, dup.amount, "", dup.ts)
+			isDupAdd := (dup.uid != "" && existingAddUID[addUID]) || (dup.uid == "" && existingAddSig[sig])
+			if !isDupAdd {
+				if _, err := tx.Exec(
+					`INSERT INTO work_ledger_additions(uid, ledger_id, date, amount, note, ts) VALUES(?,?,?,?,?,?)`,
+					addUID, primary.id, dup.date, dup.amount, "", dup.ts,
+				); err != nil {
+					return 0, err
+				}
+				existingAddUID[addUID] = true
+				existingAddSig[sig] = true
+			}
+
+			type childAdd struct {
+				id     int64
+				uid    string
+				date   string
+				amount int
+				note   string
+				ts     int64
+			}
+			var children []childAdd
+			crows, err := tx.Query(`SELECT id, COALESCE(uid, ''), date, amount, note, ts FROM work_ledger_additions WHERE ledger_id=?`, dup.id)
+			if err != nil {
+				return 0, err
+			}
+			for crows.Next() {
+				var c childAdd
+				if crows.Scan(&c.id, &c.uid, &c.date, &c.amount, &c.note, &c.ts) == nil {
+					children = append(children, c)
+				}
+			}
+			if err := crows.Err(); err != nil {
+				crows.Close()
+				return 0, err
+			}
+			crows.Close()
+
+			for _, c := range children {
+				csig := installmentSig(c.date, c.amount, c.note, c.ts)
+				dupChild := (c.uid != "" && existingAddUID[c.uid]) || (c.uid == "" && existingAddSig[csig])
+				if dupChild {
+					if _, err := tx.Exec(`DELETE FROM work_ledger_additions WHERE id=?`, c.id); err != nil {
+						return 0, err
+					}
+				} else {
+					if _, err := tx.Exec(`UPDATE work_ledger_additions SET ledger_id=? WHERE id=?`, primary.id, c.id); err != nil {
+						return 0, err
+					}
+					if c.uid != "" {
+						existingAddUID[c.uid] = true
+					}
+					existingAddSig[csig] = true
+				}
+			}
+
+			if _, err := tx.Exec(`UPDATE work_ledger_repayments SET ledger_id=? WHERE ledger_id=?`, primary.id, dup.id); err != nil {
+				return 0, err
+			}
+			if err := recordTombstoneTx(tx, "ledger", dup.uid, workLedgerSig(dup.date, "borrow", dup.amount, dup.note, dup.ts), nowSec); err != nil {
+				return 0, err
+			}
+			if _, err := tx.Exec(`DELETE FROM work_ledger WHERE id=?`, dup.id); err != nil {
+				return 0, err
+			}
+			if dup.updatedAt > maxUpd {
+				maxUpd = dup.updatedAt
+			}
+			mergedCount++
+		}
+
+		if _, err := tx.Exec(`UPDATE work_ledger SET updated_at=? WHERE id=?`, maxUpd, primary.id); err != nil {
+			return 0, err
+		}
+	}
+
+	if mergedCount > 0 {
+		pruneTombstonesTx(tx, nowSec)
+	}
+	return mergedCount, nil
+}
+
+func consolidateDuplicateBorrowsDB(db *sql.DB) error {
+	tx, err := db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := consolidateDuplicateBorrowsTx(tx, time.Now().Unix()); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
 func installmentSig(date string, amt int, note string, ts int64) string {
 	return fmt.Sprintf("%s|%d|%s|%d", date, amt, strings.ToLower(strings.TrimSpace(note)), ts)
 }
@@ -1673,6 +1859,16 @@ func (s *Server) handlePostWorkLedger(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, 200, map[string]any{"ok": true, "id": existingID, "uid": uid, "work_rev": s.workRev.Load()})
 			return
 		}
+		if in.Category == "borrow" {
+			addUIDCheck := sanitizeSyncUID("ladd_m_" + uid)
+			var exAddID, exLedgerID int64
+			if s.db.QueryRow(`SELECT id, ledger_id FROM work_ledger_additions WHERE uid=?`, addUIDCheck).Scan(&exAddID, &exLedgerID) == nil && exAddID > 0 {
+				var exLedgerUID string
+				_ = s.db.QueryRow(`SELECT COALESCE(uid, '') FROM work_ledger WHERE id=?`, exLedgerID).Scan(&exLedgerUID)
+				writeJSON(w, 200, map[string]any{"ok": true, "id": exLedgerID, "uid": exLedgerUID, "merged": true, "addition_id": exAddID, "work_rev": s.workRev.Load()})
+				return
+			}
+		}
 	} else {
 		uid = s.nextUID("ldg")
 	}
@@ -1681,6 +1877,52 @@ func (s *Server) handlePostWorkLedger(w http.ResponseWriter, r *http.Request) {
 	ts := nowSec
 	if in.Ts > 0 && in.Ts <= nowSec+300 {
 		ts = in.Ts
+	}
+
+	if in.Category == "borrow" {
+		if key := normalizeBorrowNameKey(note); key != "" {
+			var matchID int64
+			var matchUID string
+			brows, bErr := s.db.Query(`SELECT id, COALESCE(uid, ''), note FROM work_ledger WHERE category='borrow' ORDER BY date ASC, ts ASC, id ASC`)
+			if bErr == nil {
+				for brows.Next() {
+					var cid int64
+					var cuid, cnote string
+					if brows.Scan(&cid, &cuid, &cnote) == nil && normalizeBorrowNameKey(cnote) == key {
+						matchID = cid
+						matchUID = cuid
+						break
+					}
+				}
+				brows.Close()
+			}
+			if matchID > 0 {
+				addUID := s.nextUID("ladd")
+				if in.UID != "" {
+					addUID = sanitizeSyncUID("ladd_m_" + uid)
+				}
+				res, err := s.db.Exec(
+					`INSERT INTO work_ledger_additions(uid, ledger_id, date, amount, note, ts) VALUES(?,?,?,?,?,?)`,
+					addUID, matchID, in.Date, amt, "", ts,
+				)
+				if err != nil {
+					serverErr(w, err)
+					return
+				}
+				addID, _ := res.LastInsertId()
+				_, _ = s.db.Exec(`UPDATE work_ledger SET updated_at=? WHERE id=?`, nowSec, matchID)
+				rev := s.bumpWorkRev()
+				writeJSON(w, 200, map[string]any{
+					"ok":          true,
+					"id":          matchID,
+					"uid":         matchUID,
+					"merged":      true,
+					"addition_id": addID,
+					"work_rev":    rev,
+				})
+				return
+			}
+		}
 	}
 
 	res, err := s.db.Exec(
@@ -3451,6 +3693,11 @@ func (s *Server) handleSyncWorkVault(w http.ResponseWriter, r *http.Request) {
 		}
 
 		pruneTombstonesTx(tx, nowSec)
+	}
+
+	if _, err := consolidateDuplicateBorrowsTx(tx, nowSec); err != nil {
+		serverErr(w, err)
+		return
 	}
 
 	if err := tx.Commit(); err != nil {

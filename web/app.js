@@ -7963,6 +7963,7 @@
       note,
       ts: nowTs
     };
+    const normalizeBorrowNameKey = (s) => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
     try {
       const res = await api('/api/work/ledger', {
         method: 'POST',
@@ -7976,11 +7977,51 @@
       document.getElementById('work-ledger-note').value = '';
       updateWorkLedgerAmountPreview('');
       closeModal('modal-add-work-ledger');
-      showToast('Đã lưu khoản nợ mới');
+      showToast(res && res.merged
+        ? `Đã gộp +${formatShortK(amount)} vào khoản nợ "${note}"`
+        : 'Đã lưu khoản nợ mới');
       await loadWorkData(workState.date || ledgerDate, { month: workState.calendarMonth });
     } catch (err) {
       if (!isQueueableSyncError(err)) return;
       const v = readFinanceVaultSync();
+      const targetKey = normalizeBorrowNameKey(note);
+      const match = targetKey
+        ? (v.ledger || []).find(l => l && l.category === 'borrow' && !isLedgerPendingDelete(l) && normalizeBorrowNameKey(l.note) === targetKey)
+        : null;
+      if (match) {
+        const addUid = genClientUID('ladd');
+        const offlineAdd = {
+          id: Date.now(),
+          uid: addUid,
+          ledger_id: match.id,
+          date: ledgerDate,
+          amount,
+          note: '',
+          ts: nowTs
+        };
+        addAdditionToLocalVault(match.id, offlineAdd, { dirty: false });
+        enqueueSyncOp({
+          domain: 'work',
+          op: 'work_addition_add',
+          ledger_id: Number(match.id) || 0,
+          ledger_uid: match.uid || '',
+          payload: {
+            uid: addUid,
+            ledger_uid: match.uid || undefined,
+            date: ledgerDate,
+            amount,
+            note: '',
+            ts: nowTs
+          }
+        });
+        document.getElementById('work-ledger-amount').value = '';
+        document.getElementById('work-ledger-note').value = '';
+        updateWorkLedgerAmountPreview('');
+        closeModal('modal-add-work-ledger');
+        showToast(`Đã gộp +${formatShortK(amount)} vào "${match.note}" trên máy (chờ đồng bộ)`);
+        computeWorkFromLocalVault(workState.date || ledgerDate, workState.calendarMonth);
+        return;
+      }
       v.ledger.push({
         id: Date.now(),
         uid: clientUid,

@@ -1292,6 +1292,145 @@ func TestBorrowMoreHistoryAndVaultSync(t *testing.T) {
 	}
 }
 
+func TestConsolidateDuplicateBorrows(t *testing.T) {
+	srv := newTestServer(t)
+	h := srv.Handler()
+	today := srv.today()
+	d1 := "2026-11-21"
+	d2 := "2026-11-24"
+
+	// 1. Chèn trực tiếp 2 khoản vay trùng tên ("quan dep trai" & " Quan  Dep Trai ") kèm các lần trả trên DB
+	res1, err := srv.db.Exec(
+		`INSERT INTO work_ledger(uid, date, category, amount, note, ts, updated_at) VALUES(?,?,?,?,?,?,?)`,
+		"ldg_dup_1", d1, "borrow", 1050000, "quan dep trai", 1700000100, 1700000100,
+	)
+	if err != nil {
+		t.Fatalf("insert dup 1: %v", err)
+	}
+	id1, _ := res1.LastInsertId()
+	if _, err := srv.db.Exec(
+		`INSERT INTO work_ledger_repayments(uid, ledger_id, date, amount, note, ts) VALUES(?,?,?,?,?,?)`,
+		"lrep_dup_1", id1, d1, 200000, "Trả lần 1", 1700000200,
+	); err != nil {
+		t.Fatalf("insert repay 1: %v", err)
+	}
+
+	res2, err := srv.db.Exec(
+		`INSERT INTO work_ledger(uid, date, category, amount, note, ts, updated_at) VALUES(?,?,?,?,?,?,?)`,
+		"ldg_dup_2", d2, "borrow", 120000, " Quan  Dep Trai ", 1700000300, 1700000300,
+	)
+	if err != nil {
+		t.Fatalf("insert dup 2: %v", err)
+	}
+	id2, _ := res2.LastInsertId()
+	if _, err := srv.db.Exec(
+		`INSERT INTO work_ledger_repayments(uid, ledger_id, date, amount, note, ts) VALUES(?,?,?,?,?,?)`,
+		"lrep_dup_2", id2, d2, 50000, "Trả lần 2", 1700000400,
+	); err != nil {
+		t.Fatalf("insert repay 2: %v", err)
+	}
+
+	if err := consolidateDuplicateBorrowsDB(srv.db); err != nil {
+		t.Fatalf("consolidateDuplicateBorrowsDB: %v", err)
+	}
+
+	// Kiểm tra chỉ còn 1 khoản với 1 addition (120k), 2 repayments (250k), remaining = 920k và có tombstone
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "GET", "/api/work/vault", nil))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 GET /api/work/vault, got %d", w.Code)
+	}
+	var vault1 struct {
+		Ledger     []workLedger    `json:"ledger"`
+		Tombstones []workTombstone `json:"tombstones"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &vault1)
+	if len(vault1.Ledger) != 1 {
+		t.Fatalf("expected 1 consolidated borrow row, got %+v", vault1.Ledger)
+	}
+	got := vault1.Ledger[0]
+	if got.Amount != 1050000 || got.AddedAmount != 120000 || len(got.Additions) != 1 || got.PaidAmount != 250000 || got.RemainingAmount != 920000 || len(got.Repayments) != 2 {
+		t.Fatalf("unexpected consolidated borrow row: %+v", got)
+	}
+	foundTombstone := false
+	for _, tb := range vault1.Tombstones {
+		if tb.Kind == "ledger" && tb.UID == "ldg_dup_2" {
+			foundTombstone = true
+		}
+	}
+	if !foundTombstone {
+		t.Fatalf("expected tombstone for merged-away ldg_dup_2, got %+v", vault1.Tombstones)
+	}
+
+	// 2. POST /api/work/ledger tạo thêm khoản mượn trùng tên -> tự gộp thành addition
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/ledger", map[string]any{
+		"date":     today,
+		"category": "borrow",
+		"amount":   80000,
+		"note":     "quan dep trai",
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 POST /api/work/ledger merged, got %d: %s", w.Code, w.Body.String())
+	}
+	var postResp struct {
+		ID     int64 `json:"id"`
+		Merged bool  `json:"merged"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &postResp)
+	if !postResp.Merged || postResp.ID != got.ID {
+		t.Fatalf("expected merged=true into id %d, got %+v", got.ID, postResp)
+	}
+
+	// 3. POST /api/work/vault (mode: merge) chứa 2 khoản trùng tên chưa gộp -> trả về 1 khoản đã gộp
+	freshSrv := newTestServer(t)
+	freshH := freshSrv.Handler()
+	w = httptest.NewRecorder()
+	freshH.ServeHTTP(w, authedReq(freshSrv, "POST", "/api/work/vault", map[string]any{
+		"mode": "merge",
+		"jobs": []workJob{},
+		"ledger": []workLedger{
+			{UID: "v_1", Date: d1, Category: "borrow", Amount: 1050000, Note: "quan dep trai", Ts: 1700000100},
+			{UID: "v_2", Date: d2, Category: "borrow", Amount: 120000, Note: "quan dep trai", Ts: 1700000300},
+		},
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 POST /api/work/vault merge, got %d: %s", w.Code, w.Body.String())
+	}
+	var vaultMergeResp struct {
+		Ledger     []workLedger    `json:"ledger"`
+		Tombstones []workTombstone `json:"tombstones"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &vaultMergeResp)
+	if len(vaultMergeResp.Ledger) != 1 || vaultMergeResp.Ledger[0].Amount != 1050000 || vaultMergeResp.Ledger[0].AddedAmount != 120000 || len(vaultMergeResp.Ledger[0].Additions) != 1 {
+		t.Fatalf("expected 1 consolidated row from vault merge, got %+v", vaultMergeResp.Ledger)
+	}
+
+	// 4. POST /api/restore chứa 2 khoản trùng tên -> tự gộp sạch
+	restoreSrv := newTestServer(t)
+	restoreH := restoreSrv.Handler()
+	w = httptest.NewRecorder()
+	restoreH.ServeHTTP(w, authedReq(restoreSrv, "POST", "/api/restore", map[string]any{
+		"version": 1,
+		"work_ledger": []backupWorkLedger{
+			{UID: "r_1", Date: d1, Category: "borrow", Amount: 1050000, Note: "quan dep trai", Ts: 1700000100},
+			{UID: "r_2", Date: d2, Category: "borrow", Amount: 120000, Note: "QUAN DEP TRAI", Ts: 1700000300},
+		},
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 POST /api/restore, got %d: %s", w.Code, w.Body.String())
+	}
+	w = httptest.NewRecorder()
+	restoreH.ServeHTTP(w, authedReq(restoreSrv, "GET", "/api/work/vault", nil))
+	var restoredVault struct {
+		Ledger []workLedger `json:"ledger"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &restoredVault)
+	if len(restoredVault.Ledger) != 1 || restoredVault.Ledger[0].Amount != 1050000 || restoredVault.Ledger[0].AddedAmount != 120000 {
+		t.Fatalf("expected 1 consolidated row after restore, got %+v", restoredVault.Ledger)
+	}
+}
+
 func strconvItoa64(v int64) string {
 	return strings.TrimSpace(jsonNumber(v))
 }

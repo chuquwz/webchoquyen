@@ -483,6 +483,11 @@ func (s *Server) handleRestore(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	if _, err := consolidateDuplicateBorrowsTx(tx, s.now().Unix()); err != nil {
+		serverErr(w, err)
+		return
+	}
+
 	if err := tx.Commit(); err != nil {
 		serverErr(w, err)
 		return
