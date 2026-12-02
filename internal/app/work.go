@@ -50,14 +50,26 @@ type workLedgerRepayment struct {
 	Ts       int64  `json:"ts"`
 }
 
+type workLedgerAddition struct {
+	ID       int64  `json:"id"`
+	UID      string `json:"uid,omitempty"`
+	LedgerID int64  `json:"ledger_id"`
+	Date     string `json:"date"`
+	Amount   int    `json:"amount"`
+	Note     string `json:"note"`
+	Ts       int64  `json:"ts"`
+}
+
 type workLedger struct {
 	ID              int64                 `json:"id"`
 	UID             string                `json:"uid,omitempty"`
 	Date            string                `json:"date"`
 	Category        string                `json:"category"` // "expense" | "fund_in" | "fund_bal" | "borrow" | "repay"
 	Amount          int                   `json:"amount"`
+	AddedAmount     int                   `json:"added_amount,omitempty"`
 	PaidAmount      int                   `json:"paid_amount"`
 	RemainingAmount int                   `json:"remaining_amount"`
+	Additions       []workLedgerAddition  `json:"additions,omitempty"`
 	Repayments      []workLedgerRepayment `json:"repayments,omitempty"`
 	Note            string                `json:"note"`
 	Ts              int64                 `json:"ts"`
@@ -218,7 +230,7 @@ func sanitizeSyncUID(v string) string {
 
 func validTombstoneKind(kind string) bool {
 	switch kind {
-	case "job", "job_payment", "ledger", "repayment":
+	case "job", "job_payment", "ledger", "repayment", "addition":
 		return true
 	}
 	return false
@@ -385,6 +397,8 @@ func (s *Server) attachLedgerRepaymentsMode(out []workLedger, all bool) error {
 	idxByID := make(map[int64]int)
 	for i := range out {
 		if out[i].Category == "borrow" {
+			out[i].AddedAmount = 0
+			out[i].Additions = nil
 			out[i].Repayments = []workLedgerRepayment{}
 			out[i].PaidAmount = 0
 			out[i].RemainingAmount = out[i].Amount
@@ -398,18 +412,50 @@ func (s *Server) attachLedgerRepaymentsMode(out []workLedger, all bool) error {
 		return nil
 	}
 
-	var rows *sql.Rows
+	var placeholders string
+	var inArgs []any
+	if !all {
+		placeholders = strings.Repeat("?,", len(borrowIDs)-1) + "?"
+		inArgs = make([]any, len(borrowIDs))
+		for i, id := range borrowIDs {
+			inArgs[i] = id
+		}
+	}
+
+	var arows *sql.Rows
 	var err error
+	if all {
+		arows, err = s.db.Query(`SELECT id, COALESCE(uid, ''), ledger_id, date, amount, note, ts FROM work_ledger_additions ORDER BY date ASC, id ASC`)
+	} else {
+		q := `SELECT id, COALESCE(uid, ''), ledger_id, date, amount, note, ts FROM work_ledger_additions WHERE ledger_id IN (` + placeholders + `) ORDER BY date ASC, id ASC`
+		arows, err = s.db.Query(q, inArgs...)
+	}
+	if err != nil {
+		return err
+	}
+	for arows.Next() {
+		var add workLedgerAddition
+		if err := arows.Scan(&add.ID, &add.UID, &add.LedgerID, &add.Date, &add.Amount, &add.Note, &add.Ts); err != nil {
+			arows.Close()
+			return err
+		}
+		if idx, ok := idxByID[add.LedgerID]; ok {
+			out[idx].Additions = append(out[idx].Additions, add)
+			out[idx].AddedAmount += add.Amount
+		}
+	}
+	if err := arows.Err(); err != nil {
+		arows.Close()
+		return err
+	}
+	arows.Close()
+
+	var rows *sql.Rows
 	if all {
 		rows, err = s.db.Query(`SELECT id, COALESCE(uid, ''), ledger_id, date, amount, note, ts FROM work_ledger_repayments ORDER BY date ASC, id ASC`)
 	} else {
-		placeholders := strings.Repeat("?,", len(borrowIDs)-1) + "?"
-		args := make([]any, len(borrowIDs))
-		for i, id := range borrowIDs {
-			args[i] = id
-		}
 		q := `SELECT id, COALESCE(uid, ''), ledger_id, date, amount, note, ts FROM work_ledger_repayments WHERE ledger_id IN (` + placeholders + `) ORDER BY date ASC, id ASC`
-		rows, err = s.db.Query(q, args...)
+		rows, err = s.db.Query(q, inArgs...)
 	}
 	if err != nil {
 		return err
@@ -430,7 +476,8 @@ func (s *Server) attachLedgerRepaymentsMode(out []workLedger, all bool) error {
 		return err
 	}
 	for _, i := range idxByID {
-		rem := out[i].Amount - out[i].PaidAmount
+		totalOrig := out[i].Amount + out[i].AddedAmount
+		rem := totalOrig - out[i].PaidAmount
 		if rem < 0 {
 			rem = 0
 		}
@@ -503,13 +550,15 @@ func (s *Server) computeWorkSummary(datePrefix string, exactDate bool) workSumma
 	}
 
 	lrows, err := s.db.Query(`
-		SELECT wl.category, wl.amount, COALESCE((SELECT SUM(r.amount) FROM work_ledger_repayments r WHERE r.ledger_id = wl.id), 0)
+		SELECT wl.category, wl.amount,
+		       COALESCE((SELECT SUM(a.amount) FROM work_ledger_additions a WHERE a.ledger_id = wl.id), 0),
+		       COALESCE((SELECT SUM(r.amount) FROM work_ledger_repayments r WHERE r.ledger_id = wl.id), 0)
 		FROM work_ledger wl `+ledgerWhere+` ORDER BY wl.id ASC`, args...)
 	if err == nil {
 		for lrows.Next() {
 			var cat string
-			var amt, repaid int
-			if lrows.Scan(&cat, &amt, &repaid) == nil {
+			var amt, added, repaid int
+			if lrows.Scan(&cat, &amt, &added, &repaid) == nil {
 				switch cat {
 				case "expense":
 					sum.ExpenseAmount += amt
@@ -518,7 +567,7 @@ func (s *Server) computeWorkSummary(datePrefix string, exactDate bool) workSumma
 				case "fund_bal":
 					sum.FundBal = amt // Số dư quỹ lấy bản ghi cập nhật mới nhất
 				case "borrow":
-					rem := amt - repaid
+					rem := (amt + added) - repaid
 					if rem < 0 {
 						rem = 0
 					}
@@ -1676,6 +1725,28 @@ func (s *Server) handleDelWorkLedger(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if qErr == nil {
+		arows, aErr := tx.Query(`SELECT COALESCE(uid, ''), date, amount, note, ts FROM work_ledger_additions WHERE ledger_id=?`, l.ID)
+		if aErr == nil {
+			type addInfo struct {
+				uid, date, note string
+				amt             int
+				ts              int64
+			}
+			var aList []addInfo
+			for arows.Next() {
+				var add addInfo
+				if arows.Scan(&add.uid, &add.date, &add.amt, &add.note, &add.ts) == nil {
+					aList = append(aList, add)
+				}
+			}
+			arows.Close()
+			for _, add := range aList {
+				if err := recordTombstoneTx(tx, "addition", add.uid, installmentSig(add.date, add.amt, add.note, add.ts), nowSec); err != nil {
+					serverErr(w, err)
+					return
+				}
+			}
+		}
 		rrows, rErr := tx.Query(`SELECT COALESCE(uid, ''), date, amount, note, ts FROM work_ledger_repayments WHERE ledger_id=?`, l.ID)
 		if rErr == nil {
 			type repInfo struct {
@@ -1797,6 +1868,13 @@ func (s *Server) handleRepayWorkLedger(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	var addedAmt int
+	if err := tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_additions WHERE ledger_id=?`, ledgerID).Scan(&addedAmt); err != nil {
+		serverErr(w, err)
+		return
+	}
+	totalBorrow := borrowAmt + addedAmt
+
 	repUID := sanitizeSyncUID(in.UID)
 	if repUID != "" {
 		var exRep workLedgerRepayment
@@ -1804,11 +1882,11 @@ func (s *Server) handleRepayWorkLedger(w http.ResponseWriter, r *http.Request) {
 			Scan(&exRep.ID, &exRep.UID, &exRep.LedgerID, &exRep.Date, &exRep.Amount, &exRep.Note, &exRep.Ts) == nil {
 			var curPaid int
 			_ = tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_repayments WHERE ledger_id=?`, ledgerID).Scan(&curPaid)
-			curRem := borrowAmt - curPaid
+			curRem := totalBorrow - curPaid
 			if curRem < 0 {
 				curRem = 0
 			}
-			over := curPaid - borrowAmt
+			over := curPaid - totalBorrow
 			if over < 0 {
 				over = 0
 			}
@@ -1833,7 +1911,7 @@ func (s *Server) handleRepayWorkLedger(w http.ResponseWriter, r *http.Request) {
 		serverErr(w, err)
 		return
 	}
-	remBefore := borrowAmt - paid
+	remBefore := totalBorrow - paid
 	if remBefore < 0 {
 		remBefore = 0
 	}
@@ -1866,11 +1944,11 @@ func (s *Server) handleRepayWorkLedger(w http.ResponseWriter, r *http.Request) {
 	rev := s.bumpWorkRev()
 
 	newPaid := paid + payAmt
-	newRemaining := borrowAmt - newPaid
+	newRemaining := totalBorrow - newPaid
 	if newRemaining < 0 {
 		newRemaining = 0
 	}
-	overpaid := newPaid - borrowAmt
+	overpaid := newPaid - totalBorrow
 	if overpaid < 0 {
 		overpaid = 0
 	}
@@ -1952,6 +2030,240 @@ func (s *Server) handleDelWorkLedgerRepayment(w http.ResponseWriter, r *http.Req
 	}
 	s.bumpWorkRev()
 	writeJSON(w, 200, map[string]any{"ok": true})
+}
+
+// POST /api/work/ledger/{id}/borrow-more
+func (s *Server) handleBorrowMoreWorkLedger(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	if err != nil || id < 0 {
+		httpErr(w, 400, "Mã khoản mượn không hợp lệ")
+		return
+	}
+	var in struct {
+		UID       string `json:"uid"`
+		LedgerUID string `json:"ledger_uid"`
+		Date      string `json:"date"`
+		Amount    int    `json:"amount"`
+		Note      string `json:"note"`
+		Ts        int64  `json:"ts"`
+	}
+	if !readJSON(w, r, &in) {
+		return
+	}
+	ledgerUID := sanitizeSyncUID(in.LedgerUID)
+	if ledgerUID == "" {
+		ledgerUID = sanitizeSyncUID(r.URL.Query().Get("ledger_uid"))
+	}
+	if id == 0 && ledgerUID == "" {
+		httpErr(w, 400, "Mã khoản mượn không hợp lệ")
+		return
+	}
+	if in.Date == "" {
+		in.Date = s.today()
+	}
+	if !validDate(in.Date) {
+		httpErr(w, 400, "Ngày vay thêm không hợp lệ (YYYY-MM-DD)")
+		return
+	}
+	note := strings.TrimSpace(in.Note)
+	if utf8.RuneCountInString(note) > 300 {
+		httpErr(w, 400, "Ghi chú tối đa 300 ký tự")
+		return
+	}
+	addAmt := normalizeVND(in.Amount)
+	if addAmt < 1000 || addAmt > 500000000 {
+		httpErr(w, 400, "Số tiền vay thêm phải từ 1.000đ đến 500.000.000đ")
+		return
+	}
+
+	tx, err := s.db.Begin()
+	if err != nil {
+		serverErr(w, err)
+		return
+	}
+	defer tx.Rollback()
+
+	var ledgerID int64
+	var cat string
+	var baseAmt int
+	err = sql.ErrNoRows
+	if id > 0 {
+		err = tx.QueryRow(`SELECT id, category, amount FROM work_ledger WHERE id=?`, id).Scan(&ledgerID, &cat, &baseAmt)
+	}
+	if err == sql.ErrNoRows && ledgerUID != "" {
+		err = tx.QueryRow(`SELECT id, category, amount FROM work_ledger WHERE uid=?`, ledgerUID).Scan(&ledgerID, &cat, &baseAmt)
+	}
+	if err == sql.ErrNoRows {
+		httpErr(w, 404, "Không tìm thấy khoản mượn này")
+		return
+	}
+	if err != nil {
+		serverErr(w, err)
+		return
+	}
+	if cat != "borrow" {
+		httpErr(w, 400, "Chỉ áp dụng vay thêm cho khoản mục Mượn")
+		return
+	}
+
+	addUID := sanitizeSyncUID(in.UID)
+	if addUID != "" {
+		var exAdd workLedgerAddition
+		if tx.QueryRow(`SELECT id, COALESCE(uid, ''), ledger_id, date, amount, note, ts FROM work_ledger_additions WHERE uid=?`, addUID).
+			Scan(&exAdd.ID, &exAdd.UID, &exAdd.LedgerID, &exAdd.Date, &exAdd.Amount, &exAdd.Note, &exAdd.Ts) == nil {
+			var curAdded, curPaid int
+			_ = tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_additions WHERE ledger_id=?`, ledgerID).Scan(&curAdded)
+			_ = tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_repayments WHERE ledger_id=?`, ledgerID).Scan(&curPaid)
+			totalBorrow := baseAmt + curAdded
+			curRem := totalBorrow - curPaid
+			if curRem < 0 {
+				curRem = 0
+			}
+			over := curPaid - totalBorrow
+			if over < 0 {
+				over = 0
+			}
+			writeJSON(w, 200, map[string]any{
+				"ok":               true,
+				"addition_id":      exAdd.ID,
+				"ledger_id":        ledgerID,
+				"base_amount":      baseAmt,
+				"added_amount":     curAdded,
+				"total_amount":     totalBorrow,
+				"paid_amount":      curPaid,
+				"remaining_amount": curRem,
+				"overpaid_amount":  over,
+				"settled":          curRem == 0,
+				"addition":         exAdd,
+			})
+			return
+		}
+	} else {
+		addUID = s.nextUID("ladd")
+	}
+
+	nowSec := s.now().Unix()
+	ts := nowSec
+	if in.Ts > 0 && in.Ts <= nowSec+300 {
+		ts = in.Ts
+	}
+	res, err := tx.Exec(
+		`INSERT INTO work_ledger_additions(uid, ledger_id, date, amount, note, ts) VALUES(?,?,?,?,?,?)`,
+		addUID, ledgerID, in.Date, addAmt, note, ts,
+	)
+	if err != nil {
+		serverErr(w, err)
+		return
+	}
+	additionID, _ := res.LastInsertId()
+	_, _ = tx.Exec(`UPDATE work_ledger SET updated_at=? WHERE id=?`, nowSec, ledgerID)
+
+	var addedSum, paidSum int
+	if err := tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_additions WHERE ledger_id=?`, ledgerID).Scan(&addedSum); err != nil {
+		serverErr(w, err)
+		return
+	}
+	if err := tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_repayments WHERE ledger_id=?`, ledgerID).Scan(&paidSum); err != nil {
+		serverErr(w, err)
+		return
+	}
+
+	if err := tx.Commit(); err != nil {
+		serverErr(w, err)
+		return
+	}
+	rev := s.bumpWorkRev()
+
+	totalBorrow := baseAmt + addedSum
+	newRemaining := totalBorrow - paidSum
+	if newRemaining < 0 {
+		newRemaining = 0
+	}
+	overpaid := paidSum - totalBorrow
+	if overpaid < 0 {
+		overpaid = 0
+	}
+	writeJSON(w, 200, map[string]any{
+		"ok":               true,
+		"work_rev":         rev,
+		"addition_id":      additionID,
+		"ledger_id":        ledgerID,
+		"base_amount":      baseAmt,
+		"added_amount":     addedSum,
+		"total_amount":     totalBorrow,
+		"paid_amount":      paidSum,
+		"remaining_amount": newRemaining,
+		"overpaid_amount":  overpaid,
+		"settled":          newRemaining == 0,
+		"addition": workLedgerAddition{
+			ID:       additionID,
+			UID:      addUID,
+			LedgerID: ledgerID,
+			Date:     in.Date,
+			Amount:   addAmt,
+			Note:     note,
+			Ts:       ts,
+		},
+	})
+}
+
+// DELETE /api/work/addition/{id}
+func (s *Server) handleDelWorkLedgerAddition(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	reqUID := sanitizeSyncUID(r.URL.Query().Get("uid"))
+	reqSig := strings.TrimSpace(r.URL.Query().Get("sig"))
+	if err != nil || id < 0 || (id == 0 && reqUID == "" && reqSig == "") {
+		httpErr(w, 400, "Mã lần vay thêm không hợp lệ")
+		return
+	}
+	tx, err := s.db.Begin()
+	if err != nil {
+		serverErr(w, err)
+		return
+	}
+	defer tx.Rollback()
+
+	nowSec := s.now().Unix()
+	var add workLedgerAddition
+	qErr := sql.ErrNoRows
+	if id > 0 {
+		qErr = tx.QueryRow(`SELECT id, COALESCE(uid, ''), ledger_id, date, amount, note, ts FROM work_ledger_additions WHERE id=?`, id).
+			Scan(&add.ID, &add.UID, &add.LedgerID, &add.Date, &add.Amount, &add.Note, &add.Ts)
+	}
+	if qErr == sql.ErrNoRows && reqUID != "" {
+		qErr = tx.QueryRow(`SELECT id, COALESCE(uid, ''), ledger_id, date, amount, note, ts FROM work_ledger_additions WHERE uid=?`, reqUID).
+			Scan(&add.ID, &add.UID, &add.LedgerID, &add.Date, &add.Amount, &add.Note, &add.Ts)
+	}
+
+	if qErr == nil {
+		if err := recordTombstoneTx(tx, "addition", add.UID, installmentSig(add.Date, add.Amount, add.Note, add.Ts), nowSec); err != nil {
+			serverErr(w, err)
+			return
+		}
+		if _, err := tx.Exec(`DELETE FROM work_ledger_additions WHERE id=?`, add.ID); err != nil {
+			serverErr(w, err)
+			return
+		}
+		_, _ = tx.Exec(`UPDATE work_ledger SET updated_at=? WHERE id=?`, nowSec, add.LedgerID)
+	} else if qErr == sql.ErrNoRows {
+		if reqUID != "" || reqSig != "" {
+			if err := recordTombstoneTx(tx, "addition", reqUID, reqSig, nowSec); err != nil {
+				serverErr(w, err)
+				return
+			}
+		}
+	} else {
+		serverErr(w, qErr)
+		return
+	}
+
+	pruneTombstonesTx(tx, nowSec)
+	if err := tx.Commit(); err != nil {
+		serverErr(w, err)
+		return
+	}
+	rev := s.bumpWorkRev()
+	writeJSON(w, 200, map[string]any{"ok": true, "work_rev": rev})
 }
 
 // GET /api/work/export?month=YYYY-MM
@@ -2087,6 +2399,19 @@ func (s *Server) handleExportWorkCSV(w http.ResponseWriter, r *http.Request) {
 		lrows.Close()
 	}
 
+	addedByBorrowID := map[int64]int{}
+	arows, err := s.db.Query(`SELECT ledger_id, COALESCE(SUM(amount), 0) FROM work_ledger_additions GROUP BY ledger_id`)
+	if err == nil {
+		for arows.Next() {
+			var lid int64
+			var added int
+			if arows.Scan(&lid, &added) == nil {
+				addedByBorrowID[lid] = added
+			}
+		}
+		arows.Close()
+	}
+
 	paidByBorrowID := map[int64]int{}
 	prows, err := s.db.Query(`SELECT ledger_id, COALESCE(SUM(amount), 0) FROM work_ledger_repayments GROUP BY ledger_id`)
 	if err == nil {
@@ -2104,21 +2429,60 @@ func (s *Server) handleExportWorkCSV(w http.ResponseWriter, r *http.Request) {
 		amtOut := r.amt
 		noteOut := r.note
 		if r.cat == "borrow" {
+			added := addedByBorrowID[r.id]
+			totalBorrow := r.amt + added
 			paid := paidByBorrowID[r.id]
-			rem := r.amt - paid
+			rem := totalBorrow - paid
 			if rem < 0 {
 				rem = 0
 			}
 			amtOut = rem
-			if paid > r.amt {
-				noteOut = fmt.Sprintf("%s (Đã trả xong - Mượn gốc %dđ, đã trả %dđ, trả thừa %dđ)", r.note, r.amt, paid, paid-r.amt)
+			origDesc := fmt.Sprintf("Mượn gốc %dđ", totalBorrow)
+			if added > 0 {
+				origDesc = fmt.Sprintf("Gốc ban đầu %dđ + vay thêm %dđ = %dđ", r.amt, added, totalBorrow)
+			}
+			if paid > totalBorrow {
+				noteOut = fmt.Sprintf("%s (Đã trả xong - %s, đã trả %dđ, trả thừa %dđ)", r.note, origDesc, paid, paid-totalBorrow)
 			} else if rem == 0 && paid > 0 {
-				noteOut = fmt.Sprintf("%s (Đã trả xong - Mượn gốc %dđ)", r.note, r.amt)
+				noteOut = fmt.Sprintf("%s (Đã trả xong - %s)", r.note, origDesc)
 			} else if paid > 0 {
-				noteOut = fmt.Sprintf("%s (Mượn gốc %dđ, đã trả %dđ)", r.note, r.amt, paid)
+				noteOut = fmt.Sprintf("%s (%s, đã trả %dđ)", r.note, origDesc, paid)
+			} else if added > 0 {
+				noteOut = fmt.Sprintf("%s (%s)", r.note, origDesc)
 			}
 		}
 		_ = cw.Write([]string{r.d, categoryLabelVN(r.cat), strconv.Itoa(amtOut), noteOut})
+	}
+
+	type csvAdditionRow struct {
+		d          string
+		amt        int
+		note       string
+		borrowDate string
+		borrowNote string
+	}
+	var additionRows []csvAdditionRow
+	addRows, err := s.db.Query(`
+		SELECT a.date, a.amount, a.note, wl.date, wl.note
+		FROM work_ledger_additions a
+		JOIN work_ledger wl ON wl.id = a.ledger_id
+		WHERE a.date >= ? AND a.date < ?
+		ORDER BY a.date ASC, a.id ASC`, start, end)
+	if err == nil {
+		for addRows.Next() {
+			var x csvAdditionRow
+			if addRows.Scan(&x.d, &x.amt, &x.note, &x.borrowDate, &x.borrowNote) == nil {
+				additionRows = append(additionRows, x)
+			}
+		}
+		addRows.Close()
+	}
+	for _, x := range additionRows {
+		desc := fmt.Sprintf("Vay thêm: %s (mượn gốc %s)", x.borrowNote, x.borrowDate)
+		if x.note != "" {
+			desc += " - " + x.note
+		}
+		_ = cw.Write([]string{x.d, categoryLabelVN("borrow"), strconv.Itoa(x.amt), desc})
 	}
 
 	type csvRepayRow struct {
@@ -2329,6 +2693,66 @@ func (s *Server) insertVaultJobPaymentsFiltered(
 	return nil
 }
 
+func (s *Server) insertVaultAdditions(tx *sql.Tx, ledgerID int64, fallbackTs int64, adds []workLedgerAddition, existing map[string]bool) error {
+	return s.insertVaultAdditionsFiltered(tx, ledgerID, fallbackTs, adds, nil, existing, nil, nil)
+}
+
+func (s *Server) insertVaultAdditionsFiltered(
+	tx *sql.Tx,
+	ledgerID int64,
+	fallbackTs int64,
+	adds []workLedgerAddition,
+	existingUID map[string]bool,
+	existingSig map[string]bool,
+	deadUID map[string]int64,
+	deadSig map[string]int64,
+) error {
+	if len(adds) == 0 {
+		return nil
+	}
+	for _, add := range adds {
+		if !validDate(add.Date) {
+			continue
+		}
+		addTs := add.Ts
+		if addTs <= 0 {
+			addTs = fallbackTs
+		}
+		addNote := strings.TrimSpace(add.Note)
+		addUID := sanitizeSyncUID(add.UID)
+		addAmt := normalizeVND(add.Amount)
+		if addAmt < 1000 {
+			continue
+		}
+		sig := installmentSig(add.Date, addAmt, addNote, addTs)
+		if tombstoneBlocksItem(deadUID, deadSig, addUID, sig, addTs) {
+			continue
+		}
+		if addUID != "" && existingUID != nil && existingUID[addUID] {
+			continue
+		}
+		if existingSig != nil && existingSig[sig] {
+			continue
+		}
+		if addUID == "" {
+			addUID = s.nextUID("ladd")
+		}
+		if _, err := tx.Exec(
+			`INSERT INTO work_ledger_additions(uid, ledger_id, date, amount, note, ts) VALUES(?,?,?,?,?,?)`,
+			addUID, ledgerID, add.Date, addAmt, addNote, addTs,
+		); err != nil {
+			return err
+		}
+		if existingUID != nil {
+			existingUID[addUID] = true
+		}
+		if existingSig != nil {
+			existingSig[sig] = true
+		}
+	}
+	return nil
+}
+
 func (s *Server) insertVaultRepayments(tx *sql.Tx, ledgerID int64, borrowAmt int, fallbackTs int64, reps []workLedgerRepayment, existing map[string]bool) error {
 	return s.insertVaultRepaymentsFiltered(tx, ledgerID, borrowAmt, fallbackTs, reps, nil, existing, nil, nil)
 }
@@ -2440,6 +2864,10 @@ func (s *Server) handleSyncWorkVault(w http.ResponseWriter, r *http.Request) {
 			serverErr(w, err)
 			return
 		}
+		if _, err := tx.Exec(`DELETE FROM work_ledger_additions`); err != nil {
+			serverErr(w, err)
+			return
+		}
 		if _, err := tx.Exec(`DELETE FROM work_ledger_repayments`); err != nil {
 			serverErr(w, err)
 			return
@@ -2512,11 +2940,21 @@ func (s *Server) handleSyncWorkVault(w http.ResponseWriter, r *http.Request) {
 				serverErr(w, err)
 				return
 			}
-			if l.Category == "borrow" && len(l.Repayments) > 0 {
+			if l.Category == "borrow" && (len(l.Additions) > 0 || len(l.Repayments) > 0) {
 				ledgerID, _ := res.LastInsertId()
-				if err := s.insertVaultRepayments(tx, ledgerID, amt, ts, l.Repayments, nil); err != nil {
-					serverErr(w, err)
-					return
+				if len(l.Additions) > 0 {
+					if err := s.insertVaultAdditions(tx, ledgerID, ts, l.Additions, nil); err != nil {
+						serverErr(w, err)
+						return
+					}
+				}
+				if len(l.Repayments) > 0 {
+					var addedSum int
+					_ = tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_additions WHERE ledger_id=?`, ledgerID).Scan(&addedSum)
+					if err := s.insertVaultRepayments(tx, ledgerID, amt+addedSum, ts, l.Repayments, nil); err != nil {
+						serverErr(w, err)
+						return
+					}
 				}
 			}
 		}
@@ -2637,6 +3075,27 @@ func (s *Server) handleSyncWorkVault(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 
+		if len(deadUID["addition"]) > 0 || len(deadSig["addition"]) > 0 {
+			var delAddIDs []int64
+			adelRows, err := tx.Query(`SELECT id, COALESCE(uid,''), date, amount, note, ts FROM work_ledger_additions`)
+			if err == nil {
+				for adelRows.Next() {
+					var id, ts int64
+					var uid, d, note string
+					var amt int
+					if adelRows.Scan(&id, &uid, &d, &amt, &note, &ts) == nil {
+						if tombstoneBlocksItem(deadUID["addition"], deadSig["addition"], uid, installmentSig(d, amt, note, ts), ts) {
+							delAddIDs = append(delAddIDs, id)
+						}
+					}
+				}
+				adelRows.Close()
+			}
+			for _, id := range delAddIDs {
+				_, _ = tx.Exec(`DELETE FROM work_ledger_additions WHERE id=?`, id)
+			}
+		}
+
 		if len(deadUID["repayment"]) > 0 || len(deadSig["repayment"]) > 0 {
 			var delRepIDs []int64
 			rdelRows, err := tx.Query(`SELECT id, COALESCE(uid,''), date, amount, note, ts FROM work_ledger_repayments`)
@@ -2679,6 +3138,7 @@ func (s *Server) handleSyncWorkVault(w http.ResponseWriter, r *http.Request) {
 				ldelRows.Close()
 			}
 			for _, id := range delLedgerIDs {
+				_, _ = tx.Exec(`DELETE FROM work_ledger_additions WHERE ledger_id=?`, id)
 				_, _ = tx.Exec(`DELETE FROM work_ledger_repayments WHERE ledger_id=?`, id)
 				_, _ = tx.Exec(`DELETE FROM work_ledger WHERE id=?`, id)
 			}
@@ -2846,6 +3306,30 @@ func (s *Server) handleSyncWorkVault(w http.ResponseWriter, r *http.Request) {
 			lrows.Close()
 		}
 
+		existingAddUID := map[int64]map[string]bool{}
+		existingAddSig := map[int64]map[string]bool{}
+		arows, err := tx.Query(`SELECT COALESCE(uid,''), ledger_id, date, amount, note, ts FROM work_ledger_additions`)
+		if err == nil {
+			for arows.Next() {
+				var lid, ats int64
+				var auid, ad, anote string
+				var aamt int
+				if arows.Scan(&auid, &lid, &ad, &aamt, &anote, &ats) == nil {
+					if existingAddUID[lid] == nil {
+						existingAddUID[lid] = map[string]bool{}
+					}
+					if existingAddSig[lid] == nil {
+						existingAddSig[lid] = map[string]bool{}
+					}
+					if auid != "" {
+						existingAddUID[lid][auid] = true
+					}
+					existingAddSig[lid][installmentSig(ad, aamt, anote, ats)] = true
+				}
+			}
+			arows.Close()
+		}
+
 		existingRepUID := map[int64]map[string]bool{}
 		existingRepSig := map[int64]map[string]bool{}
 		rrows, err := tx.Query(`SELECT COALESCE(uid,''), ledger_id, date, amount, note, ts FROM work_ledger_repayments`)
@@ -2930,6 +3414,22 @@ func (s *Server) handleSyncWorkVault(w http.ResponseWriter, r *http.Request) {
 				existingLedgerByUID[uid] = info
 				existingLedgerBySig[sig] = info
 			}
+			if l.Category == "borrow" && len(l.Additions) > 0 {
+				if existingAddUID[targetID] == nil {
+					existingAddUID[targetID] = map[string]bool{}
+				}
+				if existingAddSig[targetID] == nil {
+					existingAddSig[targetID] = map[string]bool{}
+				}
+				if err := s.insertVaultAdditionsFiltered(
+					tx, targetID, ts, l.Additions,
+					existingAddUID[targetID], existingAddSig[targetID],
+					deadUID["addition"], deadSig["addition"],
+				); err != nil {
+					serverErr(w, err)
+					return
+				}
+			}
 			if l.Category == "borrow" && len(l.Repayments) > 0 {
 				if existingRepUID[targetID] == nil {
 					existingRepUID[targetID] = map[string]bool{}
@@ -2937,8 +3437,10 @@ func (s *Server) handleSyncWorkVault(w http.ResponseWriter, r *http.Request) {
 				if existingRepSig[targetID] == nil {
 					existingRepSig[targetID] = map[string]bool{}
 				}
+				var addedSum int
+				_ = tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_additions WHERE ledger_id=?`, targetID).Scan(&addedSum)
 				if err := s.insertVaultRepaymentsFiltered(
-					tx, targetID, amt, ts, l.Repayments,
+					tx, targetID, amt+addedSum, ts, l.Repayments,
 					existingRepUID[targetID], existingRepSig[targetID],
 					deadUID["repayment"], deadSig["repayment"],
 				); err != nil {

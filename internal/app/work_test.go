@@ -1042,6 +1042,256 @@ func TestWorkIdempotentUIDAndLastWriteWins(t *testing.T) {
 	}
 }
 
+func TestBorrowMoreHistoryAndVaultSync(t *testing.T) {
+	srv := newTestServer(t)
+	h := srv.Handler()
+	today := srv.today()
+	nextDay := addDays(today, 1)
+
+	// 1. Tạo khoản Mượn 1.050.000đ ("quan dep trai")
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/ledger", map[string]any{
+		"date":     today,
+		"category": "borrow",
+		"amount":   1050000,
+		"note":     "quan dep trai",
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 creating borrow, got %d: %s", w.Code, w.Body.String())
+	}
+	var createResp struct {
+		ID  int64  `json:"id"`
+		UID string `json:"uid"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &createResp)
+	if createResp.ID <= 0 {
+		t.Fatalf("expected valid ledger id, got %+v", createResp)
+	}
+
+	// 2. Vay thêm 120 (tự nhân 1000 = 120.000đ) -> tổng 1.170.000đ
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/ledger/"+strconvItoa64(createResp.ID)+"/borrow-more", map[string]any{
+		"uid":    "add_uid_1",
+		"date":   today,
+		"amount": 120,
+		"note":   "Vay thêm tiền ăn",
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 borrow-more 1, got %d: %s", w.Code, w.Body.String())
+	}
+	var add1Resp struct {
+		AdditionID      int64 `json:"addition_id"`
+		BaseAmount      int   `json:"base_amount"`
+		AddedAmount     int   `json:"added_amount"`
+		TotalAmount     int   `json:"total_amount"`
+		RemainingAmount int   `json:"remaining_amount"`
+		Settled         bool  `json:"settled"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &add1Resp)
+	if add1Resp.BaseAmount != 1050000 || add1Resp.AddedAmount != 120000 || add1Resp.TotalAmount != 1170000 || add1Resp.RemainingAmount != 1170000 || add1Resp.Settled {
+		t.Fatalf("unexpected borrow-more 1 totals: %+v", add1Resp)
+	}
+
+	// Idempotent retry với cùng uid
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/ledger/"+strconvItoa64(createResp.ID)+"/borrow-more", map[string]any{
+		"uid":    "add_uid_1",
+		"date":   today,
+		"amount": 120,
+		"note":   "Vay thêm tiền ăn",
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 idempotent borrow-more, got %d", w.Code)
+	}
+	var addRetryResp struct {
+		AdditionID  int64 `json:"addition_id"`
+		AddedAmount int   `json:"added_amount"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &addRetryResp)
+	if addRetryResp.AdditionID != add1Resp.AdditionID || addRetryResp.AddedAmount != 120000 {
+		t.Fatalf("expected idempotent retry, got %+v", addRetryResp)
+	}
+
+	// 3. Trả 500k rồi 670k -> Đã trả xong
+	for _, amt := range []int{500000, 670000} {
+		w = httptest.NewRecorder()
+		h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/ledger/"+strconvItoa64(createResp.ID)+"/repay", map[string]any{
+			"date":   today,
+			"amount": amt,
+		}))
+		if w.Code != 200 {
+			t.Fatalf("expected 200 repay %d, got %d: %s", amt, w.Code, w.Body.String())
+		}
+	}
+	var repaySettled struct {
+		RemainingAmount int  `json:"remaining_amount"`
+		Settled         bool `json:"settled"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &repaySettled)
+	if !repaySettled.Settled || repaySettled.RemainingAmount != 0 {
+		t.Fatalf("expected settled after paying 1.170.000đ, got %+v", repaySettled)
+	}
+
+	// 4. Vay thêm 200k sau khi đã trả xong -> mở lại nợ còn 200.000đ, tổng vay 1.370.000đ
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/ledger/"+strconvItoa64(createResp.ID)+"/borrow-more", map[string]any{
+		"date":   nextDay,
+		"amount": 200000,
+		"note":   "Vay thêm đợt 2",
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 borrow-more 2, got %d: %s", w.Code, w.Body.String())
+	}
+	var add2Resp struct {
+		AdditionID      int64 `json:"addition_id"`
+		AddedAmount     int   `json:"added_amount"`
+		TotalAmount     int   `json:"total_amount"`
+		PaidAmount      int   `json:"paid_amount"`
+		RemainingAmount int   `json:"remaining_amount"`
+		Settled         bool  `json:"settled"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &add2Resp)
+	if add2Resp.Settled || add2Resp.AddedAmount != 320000 || add2Resp.TotalAmount != 1370000 || add2Resp.PaidAmount != 1170000 || add2Resp.RemainingAmount != 200000 {
+		t.Fatalf("unexpected borrow-more 2 totals: %+v", add2Resp)
+	}
+
+	// 5. GET /api/work?date=today phản ánh đúng additions & remaining_amount
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "GET", "/api/work?date="+today, nil))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 GET /api/work, got %d", w.Code)
+	}
+	var workResp struct {
+		Ledger     []workLedger `json:"ledger"`
+		DaySummary workSummary  `json:"day_summary"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &workResp)
+	if len(workResp.Ledger) != 1 || len(workResp.Ledger[0].Additions) != 2 || workResp.Ledger[0].AddedAmount != 320000 || workResp.Ledger[0].RemainingAmount != 200000 {
+		t.Fatalf("unexpected GET /api/work ledger state: %+v", workResp.Ledger)
+	}
+	if workResp.DaySummary.BorrowAmount != 200000 {
+		t.Fatalf("expected day_summary.borrow_amount 200000, got %+v", workResp.DaySummary)
+	}
+
+	// 6. Kiểm tra đồng bộ Vault & Backup/Restore sang server mới
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "GET", "/api/work/vault", nil))
+	var vault struct {
+		Jobs       []workJob       `json:"jobs"`
+		Ledger     []workLedger    `json:"ledger"`
+		Tombstones []workTombstone `json:"tombstones"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &vault)
+
+	freshSrv := newTestServer(t)
+	freshH := freshSrv.Handler()
+	w = httptest.NewRecorder()
+	freshH.ServeHTTP(w, authedReq(freshSrv, "POST", "/api/work/vault", map[string]any{
+		"mode":   "merge",
+		"jobs":   vault.Jobs,
+		"ledger": vault.Ledger,
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 vault merge, got %d: %s", w.Code, w.Body.String())
+	}
+	w = httptest.NewRecorder()
+	freshH.ServeHTTP(w, authedReq(freshSrv, "GET", "/api/work?date="+today, nil))
+	_ = json.Unmarshal(w.Body.Bytes(), &workResp)
+	if len(workResp.Ledger) != 1 || len(workResp.Ledger[0].Additions) != 2 || workResp.Ledger[0].RemainingAmount != 200000 {
+		t.Fatalf("expected additions preserved after vault merge, got %+v", workResp.Ledger)
+	}
+
+	// Backup & Restore
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "GET", "/api/backup", nil))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 GET /api/backup, got %d", w.Code)
+	}
+	backupRaw := w.Body.Bytes()
+	restoreSrv := newTestServer(t)
+	restoreH := restoreSrv.Handler()
+	reqRestore := httptest.NewRequest("POST", "/api/restore", bytes.NewReader(backupRaw))
+	reqRestore.Header.Set("Content-Type", "application/json")
+	reqRestore.AddCookie(&http.Cookie{Name: "qh", Value: restoreSrv.sessionToken()})
+	w = httptest.NewRecorder()
+	restoreH.ServeHTTP(w, reqRestore)
+	if w.Code != 200 {
+		t.Fatalf("expected 200 POST /api/restore, got %d: %s", w.Code, w.Body.String())
+	}
+	w = httptest.NewRecorder()
+	restoreH.ServeHTTP(w, authedReq(restoreSrv, "GET", "/api/work?date="+today, nil))
+	_ = json.Unmarshal(w.Body.Bytes(), &workResp)
+	if len(workResp.Ledger) != 1 || len(workResp.Ledger[0].Additions) != 2 || workResp.Ledger[0].RemainingAmount != 200000 {
+		t.Fatalf("expected additions preserved after backup/restore, got %+v", workResp.Ledger)
+	}
+
+	// 7. Xoá lần vay thêm 2 trên server gốc -> remaining về 0, tombstone chặn hồi sinh khi vault merge
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "DELETE", "/api/work/addition/"+strconvItoa64(add2Resp.AdditionID), nil))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 delete addition, got %d: %s", w.Code, w.Body.String())
+	}
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "GET", "/api/work/vault", nil))
+	var afterDelVault struct {
+		Jobs       []workJob       `json:"jobs"`
+		Ledger     []workLedger    `json:"ledger"`
+		Tombstones []workTombstone `json:"tombstones"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &afterDelVault)
+	if len(afterDelVault.Ledger) != 1 || len(afterDelVault.Ledger[0].Additions) != 1 || afterDelVault.Ledger[0].RemainingAmount != 0 {
+		t.Fatalf("expected 1 addition and 0 remaining after delete, got %+v", afterDelVault.Ledger)
+	}
+
+	// Merge lại với vault cũ (vẫn chứa 2 additions) + tombstones mới -> không hồi sinh addition đã xoá
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/vault", map[string]any{
+		"mode":       "merge",
+		"jobs":       vault.Jobs,
+		"ledger":     vault.Ledger,
+		"tombstones": afterDelVault.Tombstones,
+	}))
+	if w.Code != 200 {
+		t.Fatalf("expected 200 vault merge with addition tombstone, got %d", w.Code)
+	}
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "GET", "/api/work?date="+today, nil))
+	_ = json.Unmarshal(w.Body.Bytes(), &workResp)
+	if len(workResp.Ledger[0].Additions) != 1 || workResp.Ledger[0].RemainingAmount != 0 {
+		t.Fatalf("expected tombstone to prevent deleted addition resurrection, got %+v", workResp.Ledger[0])
+	}
+
+	// 8. Validation: không cho vay thêm vào khoản chi tiêu (expense) & chặn tài khoản chỉ xem (dev)
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/ledger", map[string]any{
+		"date":     today,
+		"category": "expense",
+		"amount":   50000,
+		"note":     "Chi vặt",
+	}))
+	var expResp struct {
+		ID int64 `json:"id"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &expResp)
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, authedReq(srv, "POST", "/api/work/ledger/"+strconvItoa64(expResp.ID)+"/borrow-more", map[string]any{
+		"date":   today,
+		"amount": 10000,
+	}))
+	if w.Code != 400 {
+		t.Fatalf("expected 400 borrow-more on expense, got %d: %s", w.Code, w.Body.String())
+	}
+
+	devReq := httptest.NewRequest("POST", "/api/work/ledger/"+strconvItoa64(createResp.ID)+"/borrow-more", strings.NewReader(`{"amount":50000}`))
+	devReq.Header.Set("Content-Type", "application/json")
+	devReq.AddCookie(&http.Cookie{Name: "qh", Value: srv.sessionTokenFor("dev")})
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, devReq)
+	if w.Code != 403 {
+		t.Fatalf("expected 403 borrow-more for dev read-only user, got %d: %s", w.Code, w.Body.String())
+	}
+}
+
 func strconvItoa64(v int64) string {
 	return strings.TrimSpace(jsonNumber(v))
 }

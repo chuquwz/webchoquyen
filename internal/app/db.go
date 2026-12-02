@@ -72,6 +72,17 @@ CREATE TABLE IF NOT EXISTS work_ledger_repayments (
   FOREIGN KEY(ledger_id) REFERENCES work_ledger(id) ON DELETE CASCADE);
 CREATE INDEX IF NOT EXISTS idx_work_ledger_repay_ledger ON work_ledger_repayments(ledger_id);
 CREATE INDEX IF NOT EXISTS idx_work_ledger_repay_date ON work_ledger_repayments(date);
+CREATE TABLE IF NOT EXISTS work_ledger_additions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  uid TEXT NOT NULL DEFAULT '',
+  ledger_id INTEGER NOT NULL,
+  date TEXT NOT NULL,
+  amount INTEGER NOT NULL,
+  note TEXT NOT NULL DEFAULT '',
+  ts INTEGER NOT NULL,
+  FOREIGN KEY(ledger_id) REFERENCES work_ledger(id) ON DELETE CASCADE);
+CREATE INDEX IF NOT EXISTS idx_work_ledger_add_ledger ON work_ledger_additions(ledger_id);
+CREATE INDEX IF NOT EXISTS idx_work_ledger_add_date ON work_ledger_additions(date);
 CREATE TABLE IF NOT EXISTS work_tombstones (
   uid TEXT PRIMARY KEY,
   kind TEXT NOT NULL,
@@ -116,6 +127,7 @@ func migrateSchema(db *sql.DB) error {
 		{"work_ledger", "uid", "TEXT NOT NULL DEFAULT ''"},
 		{"work_ledger", "updated_at", "INTEGER NOT NULL DEFAULT 0"},
 		{"work_ledger_repayments", "uid", "TEXT NOT NULL DEFAULT ''"},
+		{"work_ledger_additions", "uid", "TEXT NOT NULL DEFAULT ''"},
 	}
 	for _, m := range migrations {
 		if err := ensureTableColumn(db, m[0], m[1], m[2]); err != nil {
@@ -127,6 +139,7 @@ func migrateSchema(db *sql.DB) error {
 		`CREATE INDEX IF NOT EXISTS idx_work_job_pay_uid ON work_job_payments(uid)`,
 		`CREATE INDEX IF NOT EXISTS idx_work_ledger_uid ON work_ledger(uid)`,
 		`CREATE INDEX IF NOT EXISTS idx_work_ledger_repay_uid ON work_ledger_repayments(uid)`,
+		`CREATE INDEX IF NOT EXISTS idx_work_ledger_add_uid ON work_ledger_additions(uid)`,
 	}
 	for _, idxSQL := range indexes {
 		if _, err := db.Exec(idxSQL); err != nil {

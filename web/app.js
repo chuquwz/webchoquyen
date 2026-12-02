@@ -495,10 +495,13 @@
     } else if (item.op === 'work_ledger_del' && item.target_uid) {
       queue = queue.filter(q => !(
         (q.op === 'work_ledger_add' && q.payload && q.payload.uid === item.target_uid) ||
+        (q.op === 'work_addition_add' && q.ledger_uid === item.target_uid) ||
         (q.op === 'work_repay_add' && q.ledger_uid === item.target_uid)
       ));
     } else if (item.op === 'work_job_pay_del' && item.target_uid) {
       queue = queue.filter(q => !(q.op === 'work_job_pay' && q.payload && q.payload.uid === item.target_uid));
+    } else if (item.op === 'work_addition_del' && item.target_uid) {
+      queue = queue.filter(q => !(q.op === 'work_addition_add' && q.payload && q.payload.uid === item.target_uid));
     } else if (item.op === 'work_repay_del' && item.target_uid) {
       queue = queue.filter(q => !(q.op === 'work_repay_add' && q.payload && q.payload.uid === item.target_uid));
     }
@@ -568,6 +571,17 @@
         return await api('/api/work/ledger', { method: 'POST', body: JSON.stringify(qItem.payload || {}), silent: true });
       case 'work_ledger_del':
         return await api(`/api/work/ledger/${Number(qItem.target_id) || 0}?uid=${encodeURIComponent(qItem.target_uid || '')}&sig=${encodeURIComponent(qItem.sig || '')}`, {
+          method: 'DELETE',
+          silent: true
+        });
+      case 'work_addition_add':
+        return await api(`/api/work/ledger/${Number(qItem.ledger_id) || 0}/borrow-more?ledger_uid=${encodeURIComponent(qItem.ledger_uid || '')}`, {
+          method: 'POST',
+          body: JSON.stringify(qItem.payload || {}),
+          silent: true
+        });
+      case 'work_addition_del':
+        return await api(`/api/work/addition/${Number(qItem.target_id) || 0}?uid=${encodeURIComponent(qItem.target_uid || '')}&sig=${encodeURIComponent(qItem.sig || '')}`, {
           method: 'DELETE',
           silent: true
         });
@@ -4425,8 +4439,40 @@
   }
 
   function getBorrowTotals(item) {
-    const t = getInstallmentTotals(item && item.amount, item && item.repayments, item && item.paid_amount);
-    return { orig: t.orig, paid: t.paid, remaining: t.remaining, overpaid: t.overpaid, repayments: t.installments };
+    const baseOrig = Math.max(0, Number(item && item.amount) || 0);
+    const additions = Array.isArray(item && item.additions) ? item.additions : [];
+    const added = additions.length > 0
+      ? additions.reduce((s, a) => s + Math.max(0, Number(a && a.amount) || 0), 0)
+      : Math.max(0, Number(item && item.added_amount) || 0);
+    const totalOrig = baseOrig + added;
+    const t = getInstallmentTotals(totalOrig, item && item.repayments, item && item.paid_amount);
+    return {
+      baseOrig,
+      added,
+      orig: t.orig,
+      paid: t.paid,
+      remaining: t.remaining,
+      overpaid: t.overpaid,
+      additions,
+      borrowCount: 1 + additions.length,
+      repayments: t.installments
+    };
+  }
+
+  function getBorrowLatestActivity(item) {
+    let bestDate = String((item && item.date) || '');
+    let bestTs = Number(item && item.ts) || 0;
+    const adds = Array.isArray(item && item.additions) ? item.additions : [];
+    for (const a of adds) {
+      if (!a) continue;
+      const ad = String(a.date || '');
+      const ats = Number(a.ts) || 0;
+      if (ad > bestDate || (ad === bestDate && ats > bestTs)) {
+        bestDate = ad;
+        bestTs = ats;
+      }
+    }
+    return { date: bestDate, ts: bestTs };
   }
 
   function getDebtJobTotals(job) {
@@ -4638,6 +4684,8 @@
       fund_bal: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
       borrow: '<line x1="17" y1="7" x2="7" y2="17"/><polyline points="17 17 7 17 7 7"/>',
       repay: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+      plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
       shield_ok: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'
     };
     const body = paths[name] || '';
@@ -5023,9 +5071,103 @@
     const cur = readFinanceVaultSync();
     const targetItem = (cur.ledger || []).find(l => Number(l.id) === Number(ledgerId));
     if (opts.tombstone && targetItem) {
+      if (Array.isArray(targetItem.additions)) {
+        targetItem.additions.forEach(a => {
+          if (a) appendTombstoneToVault(cur, 'addition', a.uid || '', computeInstallmentSig(a));
+        });
+      }
+      if (Array.isArray(targetItem.repayments)) {
+        targetItem.repayments.forEach(r => {
+          if (r) appendTombstoneToVault(cur, 'repayment', r.uid || '', computeInstallmentSig(r));
+        });
+      }
       appendTombstoneToVault(cur, 'ledger', targetItem.uid || '', computeWorkLedgerSig(targetItem));
     }
     cur.ledger = (cur.ledger || []).filter(l => Number(l.id) !== Number(ledgerId));
+    if (opts.dirty) cur.dirty = true;
+    saveFinanceVaultToDevice(cur);
+  }
+
+  function addAdditionToLocalVault(ledgerId, addition, opts = {}) {
+    const cur = readFinanceVaultSync();
+    const targetId = Number(ledgerId);
+    const list = cur.ledger || [];
+    let found = false;
+    const updated = list.map(l => {
+      if (Number(l.id) !== targetId) return l;
+      found = true;
+      const nextAdds = Array.isArray(l.additions) ? [...l.additions] : [];
+      const addId = Number(addition.id);
+      const addUid = addition.uid || '';
+      const dup = (addUid && nextAdds.some(a => a.uid === addUid)) || (addId && nextAdds.some(a => Number(a.id) === addId));
+      if (!dup) {
+        nextAdds.push(addition);
+      }
+      nextAdds.sort((a, b) => (a.date === b.date ? (Number(a.id) - Number(b.id)) : (a.date < b.date ? -1 : 1)));
+      const added = nextAdds.reduce((s, a) => s + Math.max(0, Number(a.amount) || 0), 0);
+      const reps = Array.isArray(l.repayments) ? l.repayments : [];
+      const paid = reps.length > 0
+        ? reps.reduce((s, r) => s + Math.max(0, Number(r.amount) || 0), 0)
+        : Math.max(0, Number(l.paid_amount) || 0);
+      const totalOrig = Math.max(0, Number(l.amount) || 0) + added;
+      return {
+        ...l,
+        additions: nextAdds,
+        added_amount: added,
+        paid_amount: paid,
+        remaining_amount: Math.max(0, totalOrig - paid)
+      };
+    });
+    if (!found) {
+      const fallback = findBorrowLedgerItem(targetId);
+      if (fallback) {
+        const nextAdds = Array.isArray(fallback.additions) ? [...fallback.additions, addition] : [addition];
+        const added = nextAdds.reduce((s, a) => s + Math.max(0, Number(a.amount) || 0), 0);
+        const reps = Array.isArray(fallback.repayments) ? fallback.repayments : [];
+        const paid = reps.length > 0
+          ? reps.reduce((s, r) => s + Math.max(0, Number(r.amount) || 0), 0)
+          : Math.max(0, Number(fallback.paid_amount) || 0);
+        const totalOrig = Math.max(0, Number(fallback.amount) || 0) + added;
+        updated.push({
+          ...fallback,
+          additions: nextAdds,
+          added_amount: added,
+          paid_amount: paid,
+          remaining_amount: Math.max(0, totalOrig - paid)
+        });
+      }
+    }
+    cur.ledger = updated;
+    if (opts.dirty) cur.dirty = true;
+    saveFinanceVaultToDevice(cur);
+  }
+
+  function removeAdditionFromLocalVault(additionId, opts = {}) {
+    const cur = readFinanceVaultSync();
+    const targetAddId = Number(additionId);
+    cur.ledger = (cur.ledger || []).map(l => {
+      if (!Array.isArray(l.additions) || !l.additions.some(a => Number(a.id) === targetAddId)) {
+        return l;
+      }
+      const victim = l.additions.find(a => Number(a.id) === targetAddId);
+      if (opts.tombstone && victim) {
+        appendTombstoneToVault(cur, 'addition', victim.uid || '', computeInstallmentSig(victim));
+      }
+      const nextAdds = l.additions.filter(a => Number(a.id) !== targetAddId);
+      const added = nextAdds.reduce((s, a) => s + Math.max(0, Number(a.amount) || 0), 0);
+      const reps = Array.isArray(l.repayments) ? l.repayments : [];
+      const paid = reps.length > 0
+        ? reps.reduce((s, r) => s + Math.max(0, Number(r.amount) || 0), 0)
+        : Math.max(0, Number(l.paid_amount) || 0);
+      const totalOrig = Math.max(0, Number(l.amount) || 0) + added;
+      return {
+        ...l,
+        additions: nextAdds,
+        added_amount: added,
+        paid_amount: paid,
+        remaining_amount: Math.max(0, totalOrig - paid)
+      };
+    });
     if (opts.dirty) cur.dirty = true;
     saveFinanceVaultToDevice(cur);
   }
@@ -5047,7 +5189,10 @@
       }
       nextReps.sort((a, b) => (a.date === b.date ? (Number(a.id) - Number(b.id)) : (a.date < b.date ? -1 : 1)));
       const paid = nextReps.reduce((s, r) => s + Math.max(0, Number(r.amount) || 0), 0);
-      const orig = Math.max(0, Number(l.amount) || 0);
+      const added = Array.isArray(l.additions)
+        ? l.additions.reduce((s, a) => s + Math.max(0, Number(a && a.amount) || 0), 0)
+        : Math.max(0, Number(l.added_amount) || 0);
+      const orig = Math.max(0, Number(l.amount) || 0) + added;
       return {
         ...l,
         repayments: nextReps,
@@ -5060,7 +5205,10 @@
       if (fallback) {
         const nextReps = Array.isArray(fallback.repayments) ? [...fallback.repayments, repayment] : [repayment];
         const paid = nextReps.reduce((s, r) => s + Math.max(0, Number(r.amount) || 0), 0);
-        const orig = Math.max(0, Number(fallback.amount) || 0);
+        const added = Array.isArray(fallback.additions)
+          ? fallback.additions.reduce((s, a) => s + Math.max(0, Number(a && a.amount) || 0), 0)
+          : Math.max(0, Number(fallback.added_amount) || 0);
+        const orig = Math.max(0, Number(fallback.amount) || 0) + added;
         updated.push({
           ...fallback,
           repayments: nextReps,
@@ -5087,7 +5235,10 @@
       }
       const nextReps = l.repayments.filter(r => Number(r.id) !== targetRepId);
       const paid = nextReps.reduce((s, r) => s + Math.max(0, Number(r.amount) || 0), 0);
-      const orig = Math.max(0, Number(l.amount) || 0);
+      const added = Array.isArray(l.additions)
+        ? l.additions.reduce((s, a) => s + Math.max(0, Number(a && a.amount) || 0), 0)
+        : Math.max(0, Number(l.added_amount) || 0);
+      const orig = Math.max(0, Number(l.amount) || 0) + added;
       return {
         ...l,
         repayments: nextReps,
@@ -7914,8 +8065,9 @@
   }
 
   function buildBorrowCardHTML(item) {
-    const { orig, paid, remaining, overpaid, repayments } = getBorrowTotals(item);
+    const { baseOrig, added, orig, paid, remaining, overpaid, additions, borrowCount, repayments } = getBorrowTotals(item);
     const isSettled = remaining <= 0 && orig > 0;
+    const latest = getBorrowLatestActivity(item);
     const footHtml = buildInstallmentFootHTML(orig, paid, remaining, overpaid, repayments, item.date);
     const safeNote = escapeHTML(item.note);
     const statusChipHtml = isSettled
@@ -7930,6 +8082,19 @@
           ${workIconSVG('check', 16)}
           <span>Trả tiền</span>
         </button>`;
+    let amtSubHtml = '';
+    if (paid > 0) {
+      amtSubHtml = `<span class="work-borrow-orig-sub">Gốc ${formatShortK(orig)}${overpaid > 0 ? ` • Thừa +${formatShortK(overpaid)}` : ''}</span>`;
+    } else if (added > 0) {
+      amtSubHtml = `<span class="work-borrow-orig-sub">Ban đầu ${formatShortK(baseOrig)} + thêm ${formatShortK(added)}</span>`;
+    }
+    const dateLine = additions.length > 0
+      ? `Gần nhất ${formatBorrowDateTime(latest.date, latest.ts)}`
+      : formatBorrowDateTime(item.date, item.ts);
+    const timesBadgeHtml = borrowCount > 1
+      ? `<span class="borrow-times-pill font-tabular">${borrowCount} lần vay</span>`
+      : '';
+    const histLabel = borrowCount > 1 ? `Lịch sử vay (${borrowCount})` : 'Lịch sử vay';
 
     return `
         <div class="job-swipe-row" data-no-tab-swipe="1" data-job-id="${Number(item.id)}" data-job-status="${isSettled ? 'TT' : 'CTT'}">
@@ -7948,19 +8113,30 @@
               <div style="min-width: 0; flex: 1;">
                 <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                   <span class="work-stt-badge">${getLedgerCatLabel('borrow')}</span>
+                  ${timesBadgeHtml}
                 </div>
                 <div class="work-job-cust-name work-ledger-note">${safeNote}</div>
               </div>
               <div class="work-ledger-amt-col font-tabular">
                 <span class="work-job-price-val font-tabular${isSettled ? ' is-settled-amt' : ''}">${formatVND(remaining)}</span>
-                ${paid > 0 ? `<span class="work-borrow-orig-sub">Gốc ${formatShortK(orig)}${overpaid > 0 ? ` • Thừa +${formatShortK(overpaid)}` : ''}</span>` : ''}
+                ${amtSubHtml}
               </div>
             </div>
             <div class="work-job-meta-row">
-              <span class="font-tabular" style="font-size: 11.5px; color: var(--text-sub);">${escapeHTML(formatBorrowDateTime(item.date, item.ts))}</span>
+              <span class="font-tabular" style="font-size: 11.5px; color: var(--text-sub);">${escapeHTML(dateLine)}</span>
               ${statusChipHtml}
             </div>
             ${footHtml}
+            <div class="borrow-card-actions">
+              <button type="button" class="btn-borrow-action is-borrow-more" onclick="openBorrowMoreModal(${Number(item.id)})" aria-label="Vay thêm cho ${safeNote}">
+                ${workIconSVG('plus', 14)}
+                <span>Vay thêm</span>
+              </button>
+              <button type="button" class="btn-borrow-action is-borrow-history font-tabular" onclick="openBorrowHistoryModal(${Number(item.id)})" aria-label="Xem lịch sử vay ${safeNote} (${borrowCount} lần)">
+                ${workIconSVG('history', 14)}
+                <span>${histLabel}</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -8049,15 +8225,16 @@
       const ra = getBorrowTotals(a).remaining > 0 ? 0 : 1;
       const rb = getBorrowTotals(b).remaining > 0 ? 0 : 1;
       if (ra !== rb) return ra - rb;
-      const da = a.date || '';
-      const db = b.date || '';
-      if (da !== db) return da < db ? 1 : -1;
+      const la = getBorrowLatestActivity(a);
+      const lb = getBorrowLatestActivity(b);
+      if (la.date !== lb.date) return la.date < lb.date ? 1 : -1;
+      if (la.ts !== lb.ts) return lb.ts - la.ts;
       return (Number(b.id) || 0) - (Number(a.id) || 0);
     });
 
     const rawQuery = (workState.borrowSearchQuery || '').trim();
     const queryMatched = rawQuery
-      ? sorted.filter(item => matchesTokenizedQuery(rawQuery, [item.note]))
+      ? sorted.filter(item => matchesTokenizedQuery(rawQuery, [item.note, ...(item.additions || []).map(a => a.note || '')]))
       : sorted;
 
     let matchedUnpaidCount = 0;
@@ -9429,7 +9606,7 @@
   }
 
   function renderRepayBorrowModal(item) {
-    const { orig, paid, remaining, overpaid, repayments } = getBorrowTotals(item);
+    const { orig, paid, remaining, overpaid, borrowCount, repayments } = getBorrowTotals(item);
     const isSettled = remaining <= 0 && orig > 0;
 
     const setTxt = (id, val) => {
@@ -9442,7 +9619,9 @@
     if (hiddenId) hiddenId.value = String(item.id);
 
     setTxt('repay-borrow-note', item.note || 'Khoản mượn');
-    setTxt('repay-borrow-date', `Mượn ngày ${formatVNDate(item.date || workState.date)}`);
+    setTxt('repay-borrow-date', borrowCount > 1
+      ? `${borrowCount} lần vay • Từ ${formatVNDate(item.date || workState.date)}`
+      : `Mượn ngày ${formatVNDate(item.date || workState.date)}`);
     setTxt('repay-orig-amount', formatVND(orig));
     setTxt('repay-paid-amount', formatVND(paid));
     setTxt('repay-rem-amount', formatVND(remaining));
@@ -9737,6 +9916,8 @@
       }
       removeLedgerFromLocalVault(id, { dirty: false, tombstone: true });
       if (opts.closeRepayModal) closeModal('modal-repay-borrow');
+      if (Number(activeBorrowHistoryLedgerId) === Number(id)) closeModal('modal-borrow-history');
+      if (Number(activeBorrowMoreLedgerId) === Number(id)) closeModal('modal-borrow-more');
       showToast(opts.isBorrow ? 'Đã xoá khoản mượn' : 'Đã xoá khoản mục');
       await loadWorkData(workState.date);
     } catch (err) {
@@ -9750,8 +9931,384 @@
         sig: ldgSig
       });
       if (opts.closeRepayModal) closeModal('modal-repay-borrow');
+      if (Number(activeBorrowHistoryLedgerId) === Number(id)) closeModal('modal-borrow-history');
+      if (Number(activeBorrowMoreLedgerId) === Number(id)) closeModal('modal-borrow-more');
       showToast(opts.isBorrow ? 'Đã xoá khoản mượn trên máy (chờ đồng bộ)' : 'Đã xoá khoản mục trên máy (chờ đồng bộ)');
       computeWorkFromLocalVault(workState.date);
+    }
+  };
+
+  // ================= VAY THÊM & LỊCH SỬ VAY CHO KHOẢN NỢ =================
+  let activeBorrowMoreLedgerId = null;
+  let borrowMoreSubmitting = false;
+  let activeBorrowHistoryLedgerId = null;
+
+  function setBorrowMoreError(msg) {
+    setInstallmentError('borrow-more-amount', 'borrow-more-error', 'borrow-more-after', msg);
+  }
+
+  function renderBorrowMoreModal(item) {
+    const { orig, paid, remaining, borrowCount } = getBorrowTotals(item);
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    activeBorrowMoreLedgerId = Number(item.id);
+    const hiddenId = document.getElementById('borrow-more-ledger-id');
+    if (hiddenId) hiddenId.value = String(item.id);
+
+    setTxt('borrow-more-name', item.note || 'Khoản mượn');
+    setTxt('borrow-more-count', `${borrowCount} lần vay • Từ ${formatVNDate(item.date || workState.date)}`);
+    setTxt('borrow-more-orig', formatVND(orig));
+    setTxt('borrow-more-paid', formatVND(paid));
+    setTxt('borrow-more-rem', formatVND(remaining));
+
+    const remEl = document.getElementById('borrow-more-rem');
+    if (remEl) {
+      const isSettled = remaining <= 0 && orig > 0;
+      remEl.classList.toggle('is-paid', isSettled);
+      remEl.classList.toggle('is-remaining', !isSettled);
+    }
+  }
+
+  window.openBorrowMoreModal = function (ledgerId) {
+    if (!guardWriteAction()) return;
+    const item = findBorrowLedgerItem(ledgerId);
+    if (!item) {
+      showToast('Không tìm thấy khoản mượn này', true);
+      return;
+    }
+
+    const amtInput = document.getElementById('borrow-more-amount');
+    const dateInput = document.getElementById('borrow-more-date');
+    const noteInput = document.getElementById('borrow-more-note');
+    const previewEl = document.getElementById('borrow-more-amount-preview');
+    const afterEl = document.getElementById('borrow-more-after');
+
+    if (amtInput) amtInput.value = '';
+    if (noteInput) noteInput.value = '';
+    if (dateInput) dateInput.value = state.today || workState.today || workState.date || new Date().toISOString().slice(0, 10);
+    if (previewEl) previewEl.textContent = '';
+    if (afterEl) afterEl.textContent = '';
+    setBorrowMoreError('');
+
+    renderBorrowMoreModal(item);
+    openModal('modal-borrow-more');
+
+    if (amtInput) {
+      setTimeout(() => amtInput.focus(), 80);
+    }
+  };
+
+  window.updateBorrowMorePreview = function () {
+    const idEl = document.getElementById('borrow-more-ledger-id');
+    const ledgerId = Number((idEl && idEl.value) || activeBorrowMoreLedgerId);
+    const item = findBorrowLedgerItem(ledgerId);
+    const { orig, paid } = item ? getBorrowTotals(item) : { orig: 0, paid: 0 };
+
+    const amtInput = document.getElementById('borrow-more-amount');
+    const previewEl = document.getElementById('borrow-more-amount-preview');
+    const afterEl = document.getElementById('borrow-more-after');
+    const rawStr = amtInput ? amtInput.value.trim() : '';
+
+    if (!rawStr) {
+      if (previewEl) previewEl.textContent = '';
+      if (afterEl) afterEl.textContent = '';
+      setBorrowMoreError('');
+      return 0;
+    }
+
+    const amount = parseMoneyInputVND(rawStr);
+    if (!amount || amount < 1000 || amount > 500000000) {
+      if (previewEl) previewEl.textContent = amount > 0 ? ('= ' + formatVND(amount)) : '';
+      if (afterEl) afterEl.textContent = '';
+      setBorrowMoreError('Số tiền vay thêm phải từ 1.000đ đến 500.000.000đ.');
+      return 0;
+    }
+
+    if (previewEl) previewEl.textContent = '= ' + formatVND(amount);
+    setBorrowMoreError('');
+    if (afterEl) {
+      const nextOrig = orig + amount;
+      const nextRem = Math.max(0, nextOrig - paid);
+      afterEl.textContent = `Sau khi vay thêm: Tổng vay ${formatVND(nextOrig)} • Còn nợ ${formatVND(nextRem)}`;
+    }
+    return amount;
+  };
+
+  window.submitBorrowMore = async function (e) {
+    e.preventDefault();
+    if (borrowMoreSubmitting) return;
+    if (!guardWriteAction()) return;
+
+    const idEl = document.getElementById('borrow-more-ledger-id');
+    const ledgerId = Number((idEl && idEl.value) || activeBorrowMoreLedgerId);
+    const item = findBorrowLedgerItem(ledgerId);
+    if (!item) {
+      showToast('Không tìm thấy khoản mượn này', true);
+      return;
+    }
+
+    const amtInput = document.getElementById('borrow-more-amount');
+    const amount = window.updateBorrowMorePreview();
+    if (!amount || amount <= 0) {
+      if (amtInput && !amtInput.value.trim()) {
+        setBorrowMoreError('Nhập số tiền vay thêm (ví dụ: 120 = 120.000đ).');
+      }
+      if (amtInput) amtInput.focus();
+      return;
+    }
+
+    const addDate = ((document.getElementById('borrow-more-date') || {}).value || '').trim()
+      || state.today
+      || workState.date
+      || new Date().toISOString().slice(0, 10);
+    const note = ((document.getElementById('borrow-more-note') || {}).value || '').trim();
+
+    const submitBtn = document.getElementById('btn-borrow-more-submit');
+    borrowMoreSubmitting = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang lưu...';
+    }
+
+    const ledgerUid = item.uid ? item.uid : '';
+    const addUid = genClientUID('ladd');
+    const nowTs = Math.floor(Date.now() / 1000);
+    const bodyPayload = {
+      uid: addUid,
+      ledger_uid: ledgerUid || undefined,
+      date: addDate,
+      amount,
+      note,
+      ts: nowTs
+    };
+    const qs = ledgerUid ? `?ledger_uid=${encodeURIComponent(ledgerUid)}` : '';
+
+    const resetFormFields = () => {
+      if (amtInput) amtInput.value = '';
+      const noteEl = document.getElementById('borrow-more-note');
+      if (noteEl) noteEl.value = '';
+      const prevEl = document.getElementById('borrow-more-amount-preview');
+      if (prevEl) prevEl.textContent = '';
+      const afterEl = document.getElementById('borrow-more-after');
+      if (afterEl) afterEl.textContent = '';
+      setBorrowMoreError('');
+    };
+
+    const refreshOtherOpenModals = () => {
+      const refreshed = findBorrowLedgerItem(ledgerId);
+      if (!refreshed) return;
+      const histModal = document.getElementById('modal-borrow-history');
+      if (histModal && histModal.classList.contains('open') && Number(activeBorrowHistoryLedgerId) === Number(ledgerId)) {
+        renderBorrowHistoryModal(refreshed);
+      }
+      const repayModal = document.getElementById('modal-repay-borrow');
+      if (repayModal && repayModal.classList.contains('open') && Number(activeRepayLedgerId) === Number(ledgerId)) {
+        renderRepayBorrowModal(refreshed);
+      }
+    };
+
+    try {
+      const res = await api(`/api/work/ledger/${ledgerId}/borrow-more${qs}`, {
+        method: 'POST',
+        deferQueueToast: true,
+        body: JSON.stringify(bodyPayload)
+      });
+      if (res && typeof res.work_rev === 'number') {
+        syncState.workRev = Math.max(syncState.workRev, res.work_rev);
+      }
+      if (res && res.addition) {
+        addAdditionToLocalVault(ledgerId, res.addition, { dirty: false });
+      }
+      resetFormFields();
+      closeModal('modal-borrow-more');
+      const { remaining } = getBorrowTotals(findBorrowLedgerItem(ledgerId) || item);
+      const nextRem = typeof (res && res.remaining_amount) === 'number' ? res.remaining_amount : remaining;
+      showToast(`Đã vay thêm ${formatShortK(amount)} • Còn nợ ${formatShortK(nextRem)}`);
+      await loadWorkData(workState.date);
+      refreshOtherOpenModals();
+    } catch (err) {
+      if (!isQueueableSyncError(err)) {
+        setBorrowMoreError(err.message || 'Không thể lưu lần vay thêm này');
+        return;
+      }
+      const offlineAdd = {
+        id: Date.now(),
+        uid: addUid,
+        ledger_id: ledgerId,
+        date: addDate,
+        amount,
+        note,
+        ts: nowTs
+      };
+      addAdditionToLocalVault(ledgerId, offlineAdd, { dirty: false });
+      enqueueSyncOp({
+        domain: 'work',
+        op: 'work_addition_add',
+        ledger_id: Number(ledgerId) || 0,
+        ledger_uid: ledgerUid,
+        payload: bodyPayload
+      });
+      resetFormFields();
+      closeModal('modal-borrow-more');
+      showToast(`Đã lưu vay thêm ${formatShortK(amount)} trên máy (chờ đồng bộ)`);
+      computeWorkFromLocalVault(workState.date);
+      refreshOtherOpenModals();
+    } finally {
+      borrowMoreSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Xác nhận vay thêm';
+      }
+    }
+  };
+
+  function renderBorrowHistoryModal(item) {
+    const { baseOrig, orig, paid, remaining, additions, borrowCount } = getBorrowTotals(item);
+    const isSettled = remaining <= 0 && orig > 0;
+    const isReadOnly = isReadOnlyUser();
+
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    activeBorrowHistoryLedgerId = Number(item.id);
+    setTxt('borrow-hist-name', item.note || 'Khoản mượn');
+    setTxt('borrow-hist-times', `${borrowCount} lần vay`);
+    setTxt('borrow-hist-orig', formatVND(orig));
+    setTxt('borrow-hist-paid', formatVND(paid));
+    setTxt('borrow-hist-rem', formatVND(remaining));
+    setTxt('borrow-hist-count', `${borrowCount} lần`);
+
+    const remEl = document.getElementById('borrow-hist-rem');
+    if (remEl) {
+      remEl.classList.toggle('is-paid', isSettled);
+      remEl.classList.toggle('is-remaining', !isSettled);
+    }
+
+    const addBtn = document.getElementById('btn-borrow-hist-add');
+    const repayBtn = document.getElementById('btn-borrow-hist-repay');
+    if (addBtn) addBtn.hidden = isReadOnly;
+    if (repayBtn) {
+      repayBtn.hidden = isReadOnly;
+      repayBtn.textContent = isSettled ? 'Lịch sử trả' : 'Trả tiền';
+    }
+
+    const listEl = document.getElementById('borrow-hist-list');
+    if (!listEl) return;
+
+    const entries = [
+      {
+        kind: 'init',
+        id: item.id,
+        date: item.date,
+        ts: item.ts,
+        amount: baseOrig,
+        note: 'Khoản vay ban đầu'
+      },
+      ...additions.map(a => ({
+        kind: 'add',
+        id: a.id,
+        date: a.date,
+        ts: a.ts,
+        amount: a.amount,
+        note: (a.note || '').trim()
+      }))
+    ];
+
+    listEl.innerHTML = entries.map((entry, idx) => {
+      const dateLabel = formatBorrowDateTime(entry.date || workState.date, entry.ts);
+      const isInit = entry.kind === 'init';
+      const rightCtrl = isInit
+        ? `<span class="borrow-init-badge">Ban đầu</span>`
+        : (!isReadOnly
+          ? `<button type="button" class="btn-job-icon btn-del" onclick="deleteBorrowAddition(${Number(entry.id)}, ${Number(item.id)})" aria-label="Xoá lần vay ${idx + 1} ngày ${escapeHTML(formatDayMonth(entry.date))}">Xoá</button>`
+          : '');
+      return `
+          <div class="repay-history-row">
+            <div class="repay-history-info">
+              <div class="repay-history-date font-tabular">Lần ${idx + 1} &bull; ${escapeHTML(dateLabel)}</div>
+              ${entry.note ? `<div class="repay-history-note">${escapeHTML(entry.note)}</div>` : ''}
+            </div>
+            <div class="repay-history-right font-tabular">
+              <span class="borrow-history-amt">+${formatVND(entry.amount)}</span>
+              ${rightCtrl}
+            </div>
+          </div>
+        `;
+    }).join('');
+  }
+
+  window.openBorrowHistoryModal = function (ledgerId) {
+    const item = findBorrowLedgerItem(ledgerId);
+    if (!item) {
+      showToast('Không tìm thấy khoản mượn này', true);
+      return;
+    }
+    renderBorrowHistoryModal(item);
+    openModal('modal-borrow-history');
+    const closeBtn = document.querySelector('#modal-borrow-history .modal-close');
+    if (closeBtn) setTimeout(() => closeBtn.focus(), 80);
+  };
+
+  window.openBorrowMoreFromHistoryModal = function () {
+    const id = activeBorrowHistoryLedgerId;
+    if (!id) return;
+    window.openBorrowMoreModal(id);
+  };
+
+  window.openRepayFromHistoryModal = function () {
+    const id = activeBorrowHistoryLedgerId;
+    if (!id) return;
+    closeModal('modal-borrow-history');
+    window.openRepayBorrowModal(id);
+  };
+
+  window.deleteBorrowAddition = async function (additionId, ledgerId) {
+    if (!guardWriteAction()) return;
+    if (!confirm('Xoá lần vay thêm này? Tổng tiền nợ sẽ được trừ lại tương ứng.')) return;
+    const targetLedgerId = Number(ledgerId || activeBorrowHistoryLedgerId);
+    const borrowItem = targetLedgerId ? findBorrowLedgerItem(targetLedgerId) : null;
+    const addItem = borrowItem && Array.isArray(borrowItem.additions)
+      ? borrowItem.additions.find(a => Number(a.id) === Number(additionId))
+      : null;
+    const addUid = addItem && addItem.uid ? addItem.uid : '';
+    const addSig = computeInstallmentSig(addItem);
+    const qs = `?uid=${encodeURIComponent(addUid)}&sig=${encodeURIComponent(addSig)}`;
+
+    try {
+      const res = await api('/api/work/addition/' + additionId + qs, { method: 'DELETE', deferQueueToast: true });
+      if (res && typeof res.work_rev === 'number') {
+        syncState.workRev = Math.max(syncState.workRev, res.work_rev);
+      }
+      removeAdditionFromLocalVault(additionId, { dirty: false, tombstone: true });
+      showToast('Đã xoá lần vay thêm');
+      await loadWorkData(workState.date);
+    } catch (err) {
+      if (!isQueueableSyncError(err)) return;
+      removeAdditionFromLocalVault(additionId, { dirty: false, tombstone: true });
+      enqueueSyncOp({
+        domain: 'work',
+        op: 'work_addition_del',
+        target_id: Number(additionId) || 0,
+        target_uid: addUid,
+        sig: addSig
+      });
+      showToast('Đã xoá lần vay thêm trên máy (chờ đồng bộ)');
+      computeWorkFromLocalVault(workState.date);
+    }
+
+    const refreshed = targetLedgerId ? findBorrowLedgerItem(targetLedgerId) : null;
+    if (refreshed) {
+      const histModal = document.getElementById('modal-borrow-history');
+      if (histModal && histModal.classList.contains('open')) renderBorrowHistoryModal(refreshed);
+      const repayModal = document.getElementById('modal-repay-borrow');
+      if (repayModal && repayModal.classList.contains('open')) renderRepayBorrowModal(refreshed);
+      const moreModal = document.getElementById('modal-borrow-more');
+      if (moreModal && moreModal.classList.contains('open')) renderBorrowMoreModal(refreshed);
     }
   };
 

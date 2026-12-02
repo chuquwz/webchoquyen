@@ -6806,6 +6806,115 @@ html[data-theme="dark"] .work-debt-group-shell.is-debt-settled .btn-debt-items-t
   transform: scale(0.96);
 }
 
+/* Nút & badge đa lần vay cho Khoản nợ của Quyền */
+.borrow-times-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #F4EFE4;
+  border: 1px solid #CBB27A;
+  color: #4A3B1E;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.borrow-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #E9E7E3;
+}
+
+.borrow-history-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn-borrow-action {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out;
+  white-space: nowrap;
+}
+
+.btn-borrow-action.is-borrow-more {
+  background-color: #F4EFE4;
+  border: 1.5px solid #BDA063;
+  color: #1B1916;
+}
+
+.btn-borrow-action.is-borrow-history {
+  background-color: #FAF8F5;
+  border: 1.5px solid #DFDACD;
+  color: #4A3E24;
+}
+
+.btn-borrow-action:focus-visible {
+  outline: 2px solid #312D26;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-borrow-action:not(:disabled):active {
+    transform: scale(0.96);
+  }
+}
+
+@media (hover: hover) {
+  .btn-borrow-action.is-borrow-more:hover {
+    background-color: #EBE3D1;
+    border-color: #A78947;
+  }
+
+  .btn-borrow-action.is-borrow-history:hover {
+    background-color: #F1EFE9;
+    border-color: #CAB68B;
+  }
+}
+
+.borrow-history-amt {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #9A3412;
+}
+
+.borrow-init-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background-color: #F2EFE9;
+  border: 1px solid #E2DDD2;
+  color: #675631;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 350px) {
+  .btn-borrow-action {
+    font-size: 11.5px;
+    padding: 6px 6px;
+    gap: 4px;
+  }
+}
+
 /* ==========================================================================
    NÚT GOM & POPUP DANH SÁCH MƯỢN CỦA QUYỀN (TOÀN THỜI GIAN)
    ========================================================================== */
@@ -8163,9 +8272,54 @@ html[data-theme="dark"] .work-month-bank-footer,
 html[data-theme="dark"] .work-hero-scope-bar,
 html[data-theme="dark"] .work-job-bottom,
 html[data-theme="dark"] .borrow-repay-card-foot,
+html[data-theme="dark"] .borrow-card-actions,
 html[data-theme="dark"] .repay-history-section,
 html[data-theme="dark"] .repay-danger-zone {
   border-color: #292621;
+}
+
+html[data-theme="dark"] .borrow-times-pill {
+  background-color: rgba(197, 166, 99, 0.14);
+  border-color: #7A6434;
+  color: #DFC383;
+}
+
+html[data-theme="dark"] .btn-borrow-action.is-borrow-more {
+  background-color: rgba(197, 166, 99, 0.14);
+  border-color: #8E743C;
+  color: #E4C987;
+}
+
+html[data-theme="dark"] .btn-borrow-action.is-borrow-history {
+  background-color: #1E1C18;
+  border-color: #4A3F29;
+  color: #D8CEBC;
+}
+
+html[data-theme="dark"] .btn-borrow-action:focus-visible {
+  outline-color: #C5A663;
+}
+
+@media (hover: hover) {
+  html[data-theme="dark"] .btn-borrow-action.is-borrow-more:hover {
+    background-color: rgba(197, 166, 99, 0.22);
+    border-color: #B0914C;
+  }
+
+  html[data-theme="dark"] .btn-borrow-action.is-borrow-history:hover {
+    background-color: #27241E;
+    border-color: #7A6434;
+  }
+}
+
+html[data-theme="dark"] .borrow-history-amt {
+  color: #E2BE72;
+}
+
+html[data-theme="dark"] .borrow-init-badge {
+  background-color: #26231E;
+  border-color: #4A3F29;
+  color: var(--text-sub);
 }
 
 html[data-theme="dark"] .work-cal-day-btn.is-selected {

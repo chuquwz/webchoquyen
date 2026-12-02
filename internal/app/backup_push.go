@@ -52,6 +52,14 @@ type backupWorkJob struct {
 	Payments  []backupWorkJobPayment `json:"payments,omitempty"`
 }
 
+type backupWorkLedgerAddition struct {
+	UID    string `json:"uid,omitempty"`
+	Date   string `json:"date"`
+	Amount int    `json:"amount"`
+	Note   string `json:"note"`
+	Ts     int64  `json:"ts"`
+}
+
 type backupWorkLedgerRepayment struct {
 	UID    string `json:"uid,omitempty"`
 	Date   string `json:"date"`
@@ -68,6 +76,7 @@ type backupWorkLedger struct {
 	Note       string                      `json:"note"`
 	Ts         int64                       `json:"ts"`
 	UpdatedAt  int64                       `json:"updated_at,omitempty"`
+	Additions  []backupWorkLedgerAddition  `json:"additions,omitempty"`
 	Repayments []backupWorkLedgerRepayment `json:"repayments,omitempty"`
 }
 
@@ -202,6 +211,18 @@ func (s *Server) handleBackup(w http.ResponseWriter, r *http.Request) {
 		idxByID := map[int64]int{}
 		for i, id := range ledgerIDs {
 			idxByID[id] = i
+		}
+		if arows, err := s.db.Query(`SELECT ledger_id, COALESCE(uid, ''), date, amount, note, ts FROM work_ledger_additions ORDER BY date ASC, id ASC`); err == nil {
+			for arows.Next() {
+				var lid int64
+				var add backupWorkLedgerAddition
+				if arows.Scan(&lid, &add.UID, &add.Date, &add.Amount, &add.Note, &add.Ts) == nil {
+					if idx, ok := idxByID[lid]; ok {
+						b.WorkLedger[idx].Additions = append(b.WorkLedger[idx].Additions, add)
+					}
+				}
+			}
+			arows.Close()
 		}
 		if rrows, err := s.db.Query(`SELECT ledger_id, COALESCE(uid, ''), date, amount, note, ts FROM work_ledger_repayments ORDER BY date ASC, id ASC`); err == nil {
 			for rrows.Next() {
@@ -378,6 +399,10 @@ func (s *Server) handleRestore(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if b.WorkLedger != nil {
+		if _, err := tx.Exec(`DELETE FROM work_ledger_additions`); err != nil {
+			serverErr(w, err)
+			return
+		}
 		if _, err := tx.Exec(`DELETE FROM work_ledger_repayments`); err != nil {
 			serverErr(w, err)
 			return
@@ -405,21 +430,41 @@ func (s *Server) handleRestore(w http.ResponseWriter, r *http.Request) {
 				serverErr(w, err)
 				return
 			}
-			if x.Category == "borrow" && len(x.Repayments) > 0 {
+			if x.Category == "borrow" && (len(x.Additions) > 0 || len(x.Repayments) > 0) {
 				lid, _ := res.LastInsertId()
-				reps := make([]workLedgerRepayment, 0, len(x.Repayments))
-				for _, r := range x.Repayments {
-					reps = append(reps, workLedgerRepayment{
-						UID:    r.UID,
-						Date:   r.Date,
-						Amount: r.Amount,
-						Note:   r.Note,
-						Ts:     r.Ts,
-					})
+				addedSum := 0
+				if len(x.Additions) > 0 {
+					adds := make([]workLedgerAddition, 0, len(x.Additions))
+					for _, a := range x.Additions {
+						adds = append(adds, workLedgerAddition{
+							UID:    a.UID,
+							Date:   a.Date,
+							Amount: a.Amount,
+							Note:   a.Note,
+							Ts:     a.Ts,
+						})
+					}
+					if err := s.insertVaultAdditions(tx, lid, x.Ts, adds, nil); err != nil {
+						serverErr(w, err)
+						return
+					}
+					_ = tx.QueryRow(`SELECT COALESCE(SUM(amount), 0) FROM work_ledger_additions WHERE ledger_id=?`, lid).Scan(&addedSum)
 				}
-				if err := s.insertVaultRepayments(tx, lid, amt, x.Ts, reps, nil); err != nil {
-					serverErr(w, err)
-					return
+				if len(x.Repayments) > 0 {
+					reps := make([]workLedgerRepayment, 0, len(x.Repayments))
+					for _, r := range x.Repayments {
+						reps = append(reps, workLedgerRepayment{
+							UID:    r.UID,
+							Date:   r.Date,
+							Amount: r.Amount,
+							Note:   r.Note,
+							Ts:     r.Ts,
+						})
+					}
+					if err := s.insertVaultRepayments(tx, lid, amt+addedSum, x.Ts, reps, nil); err != nil {
+						serverErr(w, err)
+						return
+					}
 				}
 			}
 		}
